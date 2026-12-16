@@ -1,233 +1,551 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, Github } from 'lucide-react';
-import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 
-const heroImage = 'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/5ddb514c-6763-47b2-b427-43b30c04e368_rw_1920.png?h=dc55af7e63875ebd0d8d1a11fa952d4c';
+import {
+  ArrowLeft,
+  ArrowRight,
+  ExternalLink,
+  Github,
+} from 'lucide-react';
+
+import { ImageWithFallback } from '../components/figma/ImageWithFallback';
+import { ProjectTools } from '../components/ProjectTools';
+import { ProjectNavigation } from '../components/ProjectNavigation';
+
+
+const heroImage =
+  'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/5ddb514c-6763-47b2-b427-43b30c04e368_rw_1920.png?h=dc55af7e63875ebd0d8d1a11fa952d4c';
+
+const gradientText =
+  'bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent';
+
+const glass =
+  'bg-white/40 dark:bg-white/5 backdrop-blur-xl border border-white/50 dark:border-white/10 rounded-3xl';
+
+const heading =
+  'text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-5';
+
+const paragraph =
+  'text-base md:text-lg leading-relaxed text-gray-700 dark:text-gray-300';
+
+const pinkButton =
+  'inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-lg shadow-rose-500/25 hover:scale-105 transition-all duration-300';
+
+const secondaryButton =
+  'inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white/50 dark:bg-white/10 border border-white/40 dark:border-white/20 text-gray-800 dark:text-white hover:scale-105 transition-all duration-300';
+
+
+const tags = [
+  'Product Design',
+  'UI/UX',
+  'User Research',
+  'Web Development',
+];
+
+
+const tools = [
+  'Figma',
+  'Canva',
+  'Procreate',
+  'React',
+  'Tailwind CSS',
+  'Supabase',
+  'Vite',
+  'Vercel',
+];
+
+
+const metrics = [
+  {
+    value: '1,000+',
+    label: 'Careers to explore',
+  },
+  {
+    value: '2',
+    label: 'External APIs integrated',
+  },
+  {
+    value: 'Live',
+    label: 'Deployed web application',
+  },
+];
+
 
 export function ProjectMajorDecisions() {
-  const projectData = {
-    title: 'Major Decisions',
-    subtitle: 'Structured Decision-Making Platform',
-    tags: ['UI/UX', 'Decision Making', 'Web App', 'User Research'],
-    videoUrl: 'https://www.youtube.com/embed/1jx_7iQbWgw',
-    githubUrl: 'https://github.com/cidetholiva/major-decisions',
-    devpostUrl: 'https://major-decisions.vercel.app/',
-    heroImage: heroImage,
-    demoLink: null,
-    problem: 'Choosing a college major is often framed as a defining life decision, yet many students are expected to make this choice with limited visibility into how majors connect to real careers. At the University of Maryland, many students know the types of jobs they\'re interested in but struggle to identify which majors and courses align with those roles. Research from Student Research Group shows that around 80% of college students switch majors at least once, often due to unclear career alignment, academic difficulty, or insufficient advising.\n\nThis problem disproportionately impacts undergraduate and transfer students, who face intense pressure to decide quickly in order to graduate on time—often leading to wasted time, money, and emotional stress.',
-    solution: 'Major Decisions is an interactive web application that reframes academic decision-making around careers rather than degree titles. Instead of asking "What should I major in?", the platform asks "What kind of work do I want to do?"\n\nStudents can explore job titles, skills, and interests, then see which UMD majors and courses align with those roles. By organizing career data into an intuitive, filterable interface, the system reduces cognitive overload and helps students make informed, confident decisions based on real outcomes.',
-    designProcess: [
-      {
-        title: 'Research & Problem Definition',
-        description: 'Identified major switching as a widespread issue caused by unclear connections between coursework and careers. Focused on undergraduates and transfer students navigating high-stakes academic decisions with limited advising resources.'
-      },
-      {
-        title: 'Low-Fidelity Wireframing',
-        description: 'Created early wireframes in Canva and Procreate to quickly explore layout, hierarchy, and user flows. This low-friction approach allowed for rapid iteration before committing to technical implementation.'
-      },
-      {
-        title: 'High-Fidelity Prototyping & Development',
-        description: 'Built a fully functioning prototype using modern front-end technologies. Designed responsive, accessible interfaces while integrating real job and academic data through public APIs.'
-      },
-      {
-        title: 'Testing & Refinement',
-        description: 'Refined interactions, filters, and information density to reduce cognitive load. Iterated on clarity, accessibility, and performance to ensure the experience remained intuitive for first-time users.'
-      }
-    ],
-    outcome: 'The project resulted in a fully functional prototype that connects real-world job data to University of Maryland majors and courses, giving students a clearer view of how academic paths align with career outcomes. By centralizing career, skill, and course information into a single experience, the platform reduces the need for students to manually research across multiple websites and resources. The system was designed with scalability in mind, creating a foundation that can expand to additional universities and career datasets in the future. Overall, Major Decisions demonstrates a thoughtful balance between front-end UX design and backend data integration, highlighting both usability and technical execution.',
-    reflection: 'This project reminded me how important it is to design around what users actually need, not how institutions organize information. By focusing on careers instead of degree requirements, Major Decisions helps students make decisions that feel more concrete and relevant to their future goals. Working with real job and course data also pushed me to turn complex information into something clear and easy to use, strengthening my ability to build practical, user-centered experiences.\n\nThis project highlighted the importance of designing for clarity and reducing cognitive load when users are already feeling stressed about important decisions. Future iterations could explore AI-powered suggestions and community-based decision insights.',
-    role: 'UX/UI Designer & Full Stack Developer,  Built responsive UI components and integrated APIs',
-    tools: 'Figma, Procreate, Vite, React, Tailwind CSS, HTML, Javascript, Supabase, OpenWebNinja API, umd.io API, Vercel',
-    duration: '2 months',
-  };
-
   return (
     <section className="min-h-screen pt-32 pb-20 px-6">
-      <div className="max-w-5xl mx-auto">
+
+      <div className="max-w-6xl mx-auto">
+
         {/* Back Button */}
-        <Link 
-          to="/ui-ux"
-          className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full backdrop-blur-xl bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/20 hover:bg-white/50 dark:hover:bg-white/20 transition-all duration-300 text-gray-700 dark:text-gray-300 hover:text-rose-500 dark:hover:text-rose-400"
+
+        <Link
+          to="/#work"
+          className={`${secondaryButton} mb-8`}
         >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to UI/UX Design</span>
+          <ArrowLeft size={18} />
+          Back to My Work
         </Link>
 
-        {/* Project Header */}
-        <div className="mb-12">
-          <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent mb-4">
-            {projectData.title}
+
+        {/* Project Introduction */}
+
+        <div className="mb-8">
+
+          <h1
+            className={`text-5xl md:text-6xl font-bold tracking-tight mb-4 ${gradientText}`}
+          >
+            Major Decisions
           </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-400 mb-4">
-            {projectData.subtitle}
+
+          <p className={`${paragraph} mb-6`}>
+            A full-stack web application that helps students find
+            majors and courses based on the careers they want to pursue.
           </p>
-          <div className="flex flex-wrap items-center gap-2">
-            {projectData.tags.map((tag, index) => (
+
+          <div className="flex flex-wrap items-center gap-3">
+
+            {tags.map((tag) => (
               <span
-                key={index}
-                className="px-3 py-1 rounded-full bg-gradient-to-r from-rose-400/20 to-pink-400/20 border border-rose-300/30 dark:border-rose-400/30 text-rose-600 dark:text-rose-300 backdrop-blur-sm text-xs"
+                key={tag}
+                className="px-4 py-2 rounded-full bg-rose-400/15 text-rose-600 dark:text-rose-300 text-sm"
               >
                 {tag}
               </span>
             ))}
+
             <a
-              href={projectData.githubUrl}
+              href="https://github.com/cidetholiva/major-decisions"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-lg shadow-rose-500/30 hover:shadow-rose-500/50 hover:scale-105 transition-all text-sm"
+              className={pinkButton}
             >
-              <Github className="w-4 h-4" />
-              <span>GitHub</span>
+              <Github size={17} />
+              GitHub
             </a>
+
             <a
-              href={projectData.devpostUrl}
+              href="https://major-decisions.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-lg shadow-rose-500/30 hover:shadow-rose-500/50 hover:scale-105 transition-all text-sm"
+              className={pinkButton}
             >
-              <ExternalLink className="w-4 h-4" />
-              <span>Live Demo</span>
+              <ExternalLink size={17} />
+              Live Demo
             </a>
+
           </div>
+
         </div>
 
-        {/* Hero Image */}
-        <div className="mb-12 rounded-3xl overflow-hidden backdrop-blur-xl bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/20 shadow-xl">
-          {projectData.demoLink ? (
-            <a href={projectData.demoLink} target="_blank" rel="noopener noreferrer" className="block group relative">
-              <ImageWithFallback
-                src={projectData.heroImage}
-                alt={projectData.title}
-                className="w-full aspect-video object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-br from-rose-500/0 to-pink-500/0 group-hover:from-rose-500/20 group-hover:to-pink-500/20 transition-all duration-300 flex items-center justify-center">
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-2 text-white bg-rose-500/90 px-6 py-3 rounded-full">
-                  <ExternalLink className="w-5 h-5" />
-                  <span>View Demo</span>
+
+        {/* Cover Image */}
+
+        <div className="rounded-3xl overflow-hidden mb-8 shadow-lg">
+
+          <ImageWithFallback
+            src={heroImage}
+            alt="Major Decisions website homepage"
+            className="w-full aspect-video object-cover"
+          />
+
+        </div>
+
+
+        {/* Project Information */}
+
+        <div className="grid grid-cols-1 md:grid-cols-[1fr_0.65fr_1.5fr] gap-5 mb-12">
+
+          {/* Role */}
+
+          <div className={`${glass} p-6`}>
+
+            <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3">
+              My Role
+            </h3>
+
+            <p className="text-base md:text-lg font-medium text-gray-900 dark:text-white leading-relaxed">
+              UX/UI Designer & Full-Stack Developer
+            </p>
+
+          </div>
+
+
+          {/* Timeline */}
+
+          <div className={`${glass} p-6`}>
+
+            <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3">
+              Timeline
+            </h3>
+
+            <p className="text-base md:text-lg font-medium text-gray-900 dark:text-white">
+              October – December 2025
+            </p>
+
+          </div>
+
+
+          {/* Tools & Technologies */}
+
+          <div className={`${glass} p-6 relative z-10`}>
+
+            <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-4">
+              Tools & Technologies
+            </h3>
+
+            <ProjectTools tools={tools} />
+
+          </div>
+
+        </div>
+
+
+        {/* Main Case Study */}
+
+        <div className="space-y-14">
+
+          {/* Problem & Solution */}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+            <div className={`${glass} p-7`}>
+
+              <h2
+                className={`text-2xl md:text-3xl font-bold mb-4 ${gradientText}`}
+              >
+                The Problem
+              </h2>
+
+              <p className={paragraph}>
+                Choosing a major can feel overwhelming, especially
+                when you're unsure how it connects to the career you
+                want. Students often have to look through multiple
+                resources to figure out which path makes sense for them.
+              </p>
+
+            </div>
+
+
+            <div className={`${glass} p-7`}>
+
+              <h2
+                className={`text-2xl md:text-3xl font-bold mb-4 ${gradientText}`}
+              >
+                The Solution
+              </h2>
+
+              <p className={paragraph}>
+                I wanted to make it easier for UMD students to start
+                with a career they're interested in and work backward
+                to find relevant skills, majors, and courses.
+              </p>
+
+            </div>
+
+          </div>
+
+
+          {/* Design Reframe */}
+
+          <section>
+
+            <h2 className={heading}>
+              Rethinking the question
+            </h2>
+
+            <div className="rounded-3xl bg-gradient-to-r from-rose-400/10 to-pink-400/10 border border-rose-300/20 dark:border-pink-400/20 p-7 md:p-10">
+
+              <div className="grid grid-cols-1 md:grid-cols-[1fr_48px_1fr] items-center gap-5">
+
+                <div className="text-center md:text-left">
+
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
+                    Major-first approach
+                  </p>
+
+                  <h3 className="text-2xl font-semibold leading-snug text-gray-800 dark:text-white">
+                    What should I major in?
+                  </h3>
+
                 </div>
+
+
+                <div className="flex justify-center text-rose-500">
+
+                  <ArrowRight
+                    size={30}
+                    className="rotate-90 md:rotate-0"
+                  />
+
+                </div>
+
+
+                <div className="text-center md:text-left">
+
+                  <p className="text-sm text-rose-600 dark:text-rose-300 mb-3">
+                    Career-first approach
+                  </p>
+
+                  <h3
+                    className={`text-2xl font-semibold leading-snug ${gradientText}`}
+                  >
+                    What career interests me?
+                  </h3>
+
+                </div>
+
               </div>
-            </a>
-          ) : (
-            <ImageWithFallback
-              src={projectData.heroImage}
-              alt={projectData.title}
-              className="w-full aspect-video object-cover"
-            />
-          )}
-        </div>
 
-        {/* Project Details Grid */}
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
-          <div className="backdrop-blur-xl bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/20 rounded-3xl p-6">
-            <h3 className="text-sm text-gray-500 dark:text-gray-400 mb-2">My Role</h3>
-            <p className="text-gray-900 dark:text-white">{projectData.role}</p>
-          </div>
-          <div className="backdrop-blur-xl bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/20 rounded-3xl p-6">
-            <h3 className="text-sm text-gray-500 dark:text-gray-400 mb-2">Tools & Tech</h3>
-            <p className="text-gray-900 dark:text-white">{projectData.tools}</p>
-          </div>
-          <div className="backdrop-blur-xl bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/20 rounded-3xl p-6">
-            <h3 className="text-sm text-gray-500 dark:text-gray-400 mb-2">Duration</h3>
-            <p className="text-gray-900 dark:text-white">{projectData.duration}</p>
-          </div>
-        </div>
+            </div>
 
-        {/* Project Content */}
-        <div className="space-y-12">
-          {/* Problem */}
-          <div className="backdrop-blur-xl bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/20 rounded-3xl p-8">
-            <h2 className="text-3xl font-bold bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent mb-4">
-              The Problem
+          </section>
+
+
+          {/* User Flow */}
+
+          <section>
+
+            <h2 className={heading}>
+              How it works
             </h2>
-            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              {projectData.problem}
-            </p>
-          </div>
 
-          {/* Solution */}
-          <div className="backdrop-blur-xl bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/20 rounded-3xl p-8">
-            <h2 className="text-3xl font-bold bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent mb-4">
-              The Solution
-            </h2>
-            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              {projectData.solution}
-            </p>
-          </div>
+            <div className="flex flex-col md:flex-row items-stretch gap-4">
+
+              <div className={`${glass} flex-1 p-6 text-center flex flex-col justify-center`}>
+
+                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                  Explore careers
+                </h3>
+
+                <p className="text-base text-gray-600 dark:text-gray-400">
+                  Search interests and job titles
+                </p>
+
+              </div>
+
+
+              <div className="flex items-center justify-center text-rose-500">
+
+                <ArrowRight
+                  size={25}
+                  className="rotate-90 md:rotate-0"
+                />
+
+              </div>
+
+
+              <div className={`${glass} flex-1 p-6 text-center flex flex-col justify-center`}>
+
+                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
+                  Discover skills
+                </h3>
+
+                <p className="text-base text-gray-600 dark:text-gray-400">
+                  Explore career requirements
+                </p>
+
+              </div>
+
+
+              <div className="flex items-center justify-center text-rose-500">
+
+                <ArrowRight
+                  size={25}
+                  className="rotate-90 md:rotate-0"
+                />
+
+              </div>
+
+
+              <div className="flex-1 rounded-3xl bg-rose-400/15 dark:bg-rose-400/10 border border-rose-300/30 p-6 text-center flex flex-col justify-center">
+
+                <h3 className="text-xl font-semibold text-rose-600 dark:text-rose-300 mb-2">
+                  Find academic options
+                </h3>
+
+                <p className="text-base text-gray-700 dark:text-gray-300">
+                  Relevant UMD majors and courses
+                </p>
+
+              </div>
+
+            </div>
+
+          </section>
+
 
           {/* Design Process */}
-          <div className="backdrop-blur-xl bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/20 rounded-3xl p-8">
-            <h2 className="text-3xl font-bold bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent mb-4">
+
+          <section>
+
+            <h2 className={heading}>
               Design Process
             </h2>
-            <div className="space-y-6">
-              {projectData.designProcess.map((step, index) => (
-                <div key={index} className="flex gap-4">
-                  <div className="flex-shrink-0 w-8 h-8 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 flex items-center justify-center text-white font-semibold">
-                    {index + 1}
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
-                      {step.title}
-                    </h3>
-                    <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                      {step.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
+
+              <div>
+
+                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                  Exploring the experience
+                </h3>
+
+                <p className={paragraph}>
+                  I started by looking at how students explore career
+                  and academic options. From there, I sketched out
+                  different ways to organize the information without
+                  overwhelming users.
+                </p>
+
+              </div>
+
+
+              <div>
+
+                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
+                  Bringing it to life
+                </h3>
+
+                <p className={paragraph}>
+                  I turned my initial wireframes into a working web
+                  application, refining the search, filters, and
+                  navigation as I integrated real career and course data.
+                </p>
+
+              </div>
+
             </div>
-          </div>
 
-          {/* Project Video */}
-          <div style={{ position: 'relative', width: '100%', height: 0, paddingTop: '56.2500%', paddingBottom: 0, boxShadow: '0 2px 8px 0 rgba(63,69,81,0.16)', marginTop: '1.6em', marginBottom: '0.9em', overflow: 'hidden', borderRadius: '8px', willChange: 'transform' }}>
-            <iframe loading="lazy" style={{ position: 'absolute', width: '100%', height: '100%', top: 0, left: 0, border: 'none', padding: 0, margin: 0 }}
-              src="https://www.canva.com/design/DAG_v3dBHgE/XKqPSodQznTBhwyplztUWQ/view?embed" allowFullScreen allow="fullscreen"
-            />
-          </div>
-          <a href="https://www.canva.com/design/DAG_v3dBHgE/XKqPSodQznTBhwyplztUWQ/view?utm_content=DAG_v3dBHgE&utm_campaign=designshare&utm_medium=embeds&utm_source=link" target="_blank" rel="noopener" className="text-rose-500 dark:text-rose-400 hover:underline inline-block mb-8">Major Decisions  Wireframes</a> by colivamo
 
-          <div className="rounded-3xl overflow-hidden backdrop-blur-xl bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/20 shadow-xl">
-            <iframe
-              src={projectData.videoUrl}
-              className="w-full aspect-video"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              title="Major Decisions Demo Video"
-            />
-          </div>
+            <div className="rounded-2xl overflow-hidden shadow-lg">
+
+              <iframe
+                loading="lazy"
+                src="https://www.canva.com/design/DAG_v3dBHgE/XKqPSodQznTBhwyplztUWQ/view?embed"
+                className="w-full aspect-video border-0"
+                title="Major Decisions Wireframes"
+                allowFullScreen
+                allow="fullscreen"
+              />
+
+            </div>
+
+
+          </section>
+
+
+          {/* Final Product */}
+
+          <section>
+
+            <h2 className={heading}>
+              Final Product
+            </h2>
+
+            <div className="rounded-2xl overflow-hidden shadow-lg">
+
+              <iframe
+                src="https://www.youtube.com/embed/1jx_7iQbWgw"
+                className="w-full aspect-video border-0"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                title="Major Decisions Demo Video"
+              />
+
+            </div>
+
+
+          </section>
+
 
           {/* Outcome */}
-          <div className="backdrop-blur-xl bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/20 rounded-3xl p-8">
-            <h2 className="text-3xl font-bold bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent mb-4">
-              The Outcome
+
+          <section>
+
+            <h2 className={heading}>
+              What I Built
             </h2>
-            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              {projectData.outcome}
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
+
+              {metrics.map((metric) => (
+
+                <div
+                  key={metric.label}
+                  className={`${glass} p-7 text-center`}
+                >
+
+                  <h3
+                    className={`text-4xl md:text-5xl font-bold mb-3 ${gradientText}`}
+                  >
+                    {metric.value}
+                  </h3>
+
+                  <p className="text-base text-gray-600 dark:text-gray-300">
+                    {metric.label}
+                  </p>
+
+                </div>
+
+              ))}
+
+            </div>
+
+            <p className={paragraph}>
+              Major Decisions brings career and academic information
+              together in a single platform. I integrated the
+              OpenWebNinja and umd.io APIs to connect career exploration
+              with UMD's academic offerings.
             </p>
-          </div>
+
+          </section>
+
 
           {/* Reflection */}
-          <div className="backdrop-blur-xl bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/20 rounded-3xl p-8">
-            <h2 className="text-3xl font-bold bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent mb-4">
+
+          <section className="border-t border-gray-900/10 dark:border-white/10 pt-8">
+
+            <h2 className={heading}>
               Reflection
             </h2>
-            <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-              {projectData.reflection}
+
+            <p className={`${paragraph} max-w-4xl`}>
+              One of my biggest takeaways was that changing how we
+              approach a problem can make a difference in the user
+              experience. Instead of starting with a list of majors,
+              I wanted students to have a clearer picture of what
+              those majors could lead to.
             </p>
-          </div>
+
+          </section>
+
+
+          {/* What's Next */}
+
+          <section>
+
+            <h2 className={heading}>
+              What's Next?
+            </h2>
+
+            <p className={`${paragraph} max-w-4xl`}>
+              I'd love to test the platform with more students,
+              improve the recommendations, and eventually expand it
+              to other universities.
+            </p>
+
+          </section>
+
         </div>
 
-        {/* Back to Projects */}
-        <div className="mt-16 text-center">
-          <Link
-            to="/ui-ux"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-xl shadow-rose-500/40 hover:shadow-rose-500/60 hover:scale-105 transition-all"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            Back to Projects
-          </Link>
-        </div>
+
+        {/* Bottom Navigation */}
+
+        <ProjectNavigation />
+
       </div>
+
     </section>
   );
 }

@@ -1,6 +1,6 @@
 import { Hero } from '../components/Hero';
 import { AboutPreview } from '../components/AboutPreview';
-import { WorkGrid } from '../components/WorkGrid';
+import { WorkSection } from '../components/WorkSection';
 import { Contact } from '../components/Contact';
 import { Resume } from '../components/Resume';
 
@@ -9,7 +9,10 @@ interface HomePageProps {
   setShowResume: (show: boolean) => void;
 }
 
-export function HomePage({ showResume, setShowResume }: HomePageProps) {
+export function HomePage({
+  showResume,
+  setShowResume,
+}: HomePageProps) {
   const handleShowResume = () => {
     setShowResume(true);
   };
@@ -22,26 +25,61 @@ export function HomePage({ showResume, setShowResume }: HomePageProps) {
     <>
       <Hero />
       <AboutPreview />
-      <WorkGrid />
-      <Resume isVisible={showResume} onClose={handleCloseResume} />
+      <WorkSection />
+
+      <Resume
+        isVisible={showResume}
+        onClose={handleCloseResume}
+      />
+
       <Contact onShowResume={handleShowResume} />
-      
+
       {/* Footer */}
       <footer className="py-8 px-6 text-center text-sm text-gray-600 dark:text-gray-400">
+
         <nav className="flex flex-wrap justify-center gap-6">
-          <a href="#home" className="hover:text-rose-500 dark:hover:text-rose-400 transition-colors">
+
+          <a
+            href="#home"
+            className="hover:text-rose-500 transition-colors"
+          >
             Home
           </a>
-          <a href="#about" className="hover:text-rose-500 dark:hover:text-rose-400 transition-colors">
+
+          <a
+            href="#about"
+            className="hover:text-rose-500 transition-colors"
+          >
             About
           </a>
-          <a href="#work" className="hover:text-rose-500 dark:hover:text-rose-400 transition-colors">
+
+          <a
+            href="#work"
+            className="hover:text-rose-500 transition-colors"
+          >
             Work
           </a>
-          <a href="#contact" className="hover:text-rose-500 dark:hover:text-rose-400 transition-colors">
+
+          <a
+            href="#contact"
+            className="hover:text-rose-500 transition-colors"
+          >
             Contact
           </a>
+
         </nav>
+
+        <div className="mt-4 text-xs text-gray-500 dark:text-gray-400">
+          <a
+            href="https://icons8.com"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-rose-500 transition-colors"
+          >
+            Icon credits
+          </a>
+        </div>
+
       </footer>
     </>
   );

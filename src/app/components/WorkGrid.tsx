@@ -1,105 +1,65 @@
 import { ImageWithFallback } from './figma/ImageWithFallback';
 import { Link } from 'react-router-dom';
+import type { ArchiveProject } from '../data/projects';
+import { ArrowUpRight } from 'lucide-react';
 
-const uiuxGif = 'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/0c32ea52-d82d-4c9d-8b48-83f4070d16db_rw_1920.png?h=591885a7518c403bbb24815f3845b356';
-const arvrGif = 'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/3a99dc3e-6cd9-457c-a966-47790bab898e_rw_1920.gif?h=5bfcdae4e4d7f477a71edc17e6de10e8';
-const graphicDesignImg = 'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/3eccdf27-653f-46fc-ac01-31477124e8e1_rw_1200.png?h=d9f586a3180d6a715d4342b32c100073';
-const creativeCodingGif = 'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/803bc13c-1beb-450c-a672-7a0a56935e67_rw_600.gif?h=af8c7bbcb03b656544a2086ce8e0db19';
-const dataAnalyticsImg = 'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/03354bd6-7331-49c6-8e3d-d06c2e6a8772_rw_3840.png?h=60a7c58d9d3899086800cb39b969cd95';
-const comingSoonImg = 'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/3561ec1a-b34b-4963-8c26-7db3330b3e17_rw_600.png?h=675ac82fc91dfcb2b3661ce3f0cfd4ae';
+interface WorkGridProps {
+  projects: ArchiveProject[];
+}
 
-export function WorkGrid() {
-  const projects = [
-    {
-      title: 'UI/UX Design & Research',
-      description: 'User-centered design systems and research',
-      image: uiuxGif,
-      gradient: 'from-rose-300 to-pink-300',
-      link: '/ui-ux',
-    },
-    {
-      title: 'Immersive Works (AR/VR + Games)',
-      description: 'Interactive experiences and virtual worlds',
-      image: arvrGif,
-      gradient: 'from-pink-300 to-rose-400',
-      link: '/immersive-works',
-    },
-    {
-      title: 'Graphic Design & Marketing',
-      description: 'Visual storytelling and product design',
-      image: graphicDesignImg,
-      gradient: 'from-rose-400 to-orange-300',
-      link: '/graphic-design',
-    },
-    {
-      title: 'Creative Coding & Animation',
-      description: 'Art and experimental interfaces',
-      image: creativeCodingGif,
-      gradient: 'from-pink-400 to-rose-300',
-      link: '/creative-coding',
-    },
-    {
-      title: 'Data Analytics & Systems',
-      description: 'Information design and data visualization',
-      image: dataAnalyticsImg,
-      gradient: 'from-orange-300 to-pink-300',
-      link: '/data-analytics',
-    },
-    {
-      title: 'Coming Soon',
-      description: 'New projects in development',
-      image: comingSoonImg,
-      gradient: 'from-rose-300 to-pink-400',
-      link: '/coming-soon',
-    },
-  ];
-
+export function WorkGrid({ projects }: WorkGridProps) {
   return (
-    <section id="work" className="py-20 px-6">
-      <div className="max-w-7xl mx-auto">
-        {/* Section Header */}
-        <div className="mb-12 text-center">
-          <h2 className="text-5xl font-bold bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent mb-4 text-[48px]">
-            My Work
-          </h2>
-          <p className="text-lg text-gray-600 dark:text-gray-400">
-            A collection of projects across design, technology, and immersive tech
-          </p>
-        </div>
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-6">
 
-        {/* Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project, index) => (
-            <Link
-              key={index}
-              to={project.link}
-              className="group relative overflow-hidden rounded-3xl backdrop-blur-xl bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/20 shadow-xl hover:shadow-2xl hover:shadow-rose-500/20 transition-all duration-300 hover:scale-[1.02]"
-            >
-              {/* Image */}
-              <div className="aspect-[4/3] overflow-hidden relative">
-                <ImageWithFallback
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-              </div>
+      {projects.map((project, index) => (
+        <Link
+          key={project.id}
+          to={project.link}
+          className="group relative flex flex-col overflow-hidden rounded-3xl backdrop-blur-xl bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/20 shadow-xl hover:shadow-2xl hover:shadow-rose-500/20 transition-all duration-300 hover:scale-[1.02]"
+        >
 
-              {/* Content */}
-              <div className="p-6 space-y-2">
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white group-hover:text-rose-500 dark:group-hover:text-rose-400 transition-colors">
-                  {project.title}
-                </h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
-                  {project.description}
-                </p>
-              </div>
+          {/* Project Thumbnail */}
+          <div className="aspect-[4/3] overflow-hidden relative">
 
-              {/* Glow Effect */}
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-rose-500/0 to-pink-500/0 group-hover:from-rose-500/10 group-hover:to-pink-500/10 transition-all duration-300 pointer-events-none"></div>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
+            <ImageWithFallback
+              src={project.image}
+              alt={project.title}
+              loading={index < 3 ? 'eager' : 'lazy'}
+              decoding="async"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 motion-reduce:transform-none"
+            />
+
+          </div>
+
+          {/* Project Information */}
+          <div className="p-6 space-y-2 flex-1">
+
+            <div className="flex items-start justify-between gap-3">
+
+              <h3 className="text-xl font-semibold text-gray-900 dark:text-white group-hover:text-rose-500 dark:group-hover:text-rose-400 transition-colors">
+                {project.title}
+              </h3>
+
+              <ArrowUpRight
+                size={20}
+                aria-hidden="true"
+                className="shrink-0 text-gray-400 group-hover:text-rose-500 transition-colors"
+              />
+
+            </div>
+
+            <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed">
+              {project.description}
+            </p>
+
+          </div>
+
+          {/* Hover Glow */}
+          <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-rose-500/0 to-pink-500/0 group-hover:from-rose-500/10 group-hover:to-pink-500/10 transition-all duration-300 pointer-events-none" />
+
+        </Link>
+      ))}
+
+    </div>
   );
 }
