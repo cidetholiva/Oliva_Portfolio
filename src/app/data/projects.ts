@@ -41,84 +41,106 @@ const cover = (id: string, original: string) =>
   existingCovers[`../assets/archive/${id}.webp`] ??
   `${cdn}${original}`;
 
-
-// =========================================
+// ==========================================
 // GRAPHIC DESIGN CLIENTS
-// =========================================
+// ==========================================
 
 type ClientDefinition = {
   id: string;
   title: string;
   description?: string;
   years?: number[];
+  coverImage?: string;
 };
 
 const clients: ClientDefinition[] = [
+
   {
     id: 'studio-a',
     title: 'Studio A',
+
+    description:
+      'Campaign identities, event promotions, and creative marketing for Studio A.',
+
+    coverImage:
+      'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/fdb81927-c9cb-4097-ab34-91bdf9e8402a_rw_3840.jpg?h=b3a550e938f8b6332826e4c1428f8b12',
+
+    years: [2026],
   },
+
   {
     id: 'terpzone',
     title: 'TerpZone',
   },
+
   {
     id: 'mica',
     title: 'MICA',
   },
+
   {
     id: 'servpro',
     title: 'ServPro',
     years: [2024],
   },
+
   {
     id: 'colorstack',
     title: 'ColorStack',
     years: [2026],
   },
+
   {
     id: 'principal-gallery',
     title: 'Principal Gallery',
     years: [2026],
   },
+
   {
     id: 'waverly-street-gallery',
     title: 'Waverly Street Gallery',
     years: [2026],
   },
+
   {
     id: 'new-orleans-drawing-group',
     title: 'New Orleans Drawing Group',
     years: [2026],
   },
+
   {
     id: 'risucon',
     title: 'RisuCon',
     years: [2026],
   },
+
   {
     id: 'astro-tv-nani-fc',
     title: 'Astro TV, Nani FC',
   },
+
   {
     id: 'nb-studios',
     title: 'NB Studios',
   },
+
   {
     id: 'latinos-in-computing',
     title: 'Latinos in Computing',
     years: [2026],
   },
+
   {
     id: 'jb-pac',
     title: 'JB Pac',
   },
+
   {
     id: 'hope-center',
     title: 'Hope Center',
   },
-];
 
+];
 
 // Automatically find each client's artwork.
 
@@ -131,8 +153,7 @@ const clientImages = import.meta.glob(
   }
 ) as Record<string, string>;
 
-
-// Temporary cover until artwork is added.
+// Temporary covers for unfinished projects.
 
 function placeholderCover(title: string) {
   const safeTitle = title
@@ -170,11 +191,13 @@ function placeholderCover(title: string) {
   return `data:image/svg+xml,${encodeURIComponent(artwork)}`;
 }
 
-
-// Individual graphic design projects.
+// ==========================================
+// GRAPHIC DESIGN PROJECTS
+// ==========================================
 
 export const graphicDesignProjects: GraphicDesignProject[] =
   clients.map((client): GraphicDesignProject => {
+
     const files = Object.entries(clientImages)
       .filter(([path]) =>
         path.includes(
@@ -182,6 +205,7 @@ export const graphicDesignProjects: GraphicDesignProject[] =
         )
       )
       .sort(([a], [b]) => {
+
         const aCover = /\/cover\.[^.]+$/i.test(a);
         const bCover = /\/cover\.[^.]+$/i.test(b);
 
@@ -192,12 +216,14 @@ export const graphicDesignProjects: GraphicDesignProject[] =
         return a.localeCompare(b, undefined, {
           numeric: true,
         });
+
       });
 
     const artwork = files.map(([, url]) => url);
 
     return {
       id: client.id,
+
       title: client.title,
 
       description:
@@ -205,6 +231,7 @@ export const graphicDesignProjects: GraphicDesignProject[] =
         `Graphic design work for ${client.title}.`,
 
       image:
+        client.coverImage ??
         artwork[0] ??
         placeholderCover(client.title),
 
@@ -220,21 +247,20 @@ export const graphicDesignProjects: GraphicDesignProject[] =
 
       artwork,
     };
+
   });
 
-
-// =========================================
+// ==========================================
 // ALL PORTFOLIO PROJECTS
-// =========================================
+// ==========================================
 
 export const archiveProjects: ArchiveProject[] = [
 
-  // =======================================
   // MAJOR DECISIONS
-  // =======================================
 
   {
     id: 'majordecisions',
+
     title: 'Major Decisions',
 
     description:
@@ -259,13 +285,11 @@ export const archiveProjects: ArchiveProject[] = [
     years: [2025],
   },
 
-
-  // =======================================
   // CLARITY — CTIS
-  // =======================================
 
   {
     id: 'clarity',
+
     title: 'CLARITY — CTIS, Inc.',
 
     description:
@@ -292,13 +316,11 @@ export const archiveProjects: ArchiveProject[] = [
     years: [2026],
   },
 
-
-  // =======================================
   // TECHTOPIA
-  // =======================================
 
   {
     id: 'techtopia',
+
     title: 'Techtopia',
 
     description:
@@ -323,13 +345,11 @@ export const archiveProjects: ArchiveProject[] = [
     years: [2026],
   },
 
-
-  // =======================================
   // CONVERS8
-  // =======================================
 
   {
     id: 'convers8',
+
     title: 'Convers8',
 
     description:
@@ -357,13 +377,11 @@ export const archiveProjects: ArchiveProject[] = [
     years: [2025],
   },
 
-
-  // =======================================
   // ICONSULTANCY
-  // =======================================
 
   {
     id: 'iconsultancy',
+
     title: 'iConsultancy',
 
     description:
@@ -389,13 +407,11 @@ export const archiveProjects: ArchiveProject[] = [
     years: [2025],
   },
 
-
-  // =======================================
   // SNAP LENS
-  // =======================================
 
   {
     id: 'snaplens',
+
     title: 'Body Tracking Snap Lens',
 
     description:
@@ -422,13 +438,11 @@ export const archiveProjects: ArchiveProject[] = [
     years: [],
   },
 
-
-  // =======================================
   // TRUSTFUND
-  // =======================================
 
   {
     id: 'trustfund',
+
     title: 'TrustFund',
 
     description:
@@ -454,13 +468,11 @@ export const archiveProjects: ArchiveProject[] = [
     years: [2024],
   },
 
-
-  // =======================================
   // TOUCHDOWN TRAVELS
-  // =======================================
 
   {
     id: 'touchdowntravels',
+
     title: 'Touchdown Travels',
 
     description:
@@ -486,13 +498,11 @@ export const archiveProjects: ArchiveProject[] = [
     years: [2024],
   },
 
-
-  // =======================================
   // GYMIFY AR
-  // =======================================
 
   {
     id: 'lightmotion',
+
     title: 'Gymify AR',
 
     description:
@@ -519,13 +529,11 @@ export const archiveProjects: ArchiveProject[] = [
     years: [2025],
   },
 
-
-  // =======================================
   // ZIDETH'S SAGA
-  // =======================================
 
   {
     id: 'vrmeditation',
+
     title: "Zideth's Saga",
 
     description:
@@ -551,13 +559,11 @@ export const archiveProjects: ArchiveProject[] = [
     years: [],
   },
 
-
-  // =======================================
   // STRANDED
-  // =======================================
 
   {
     id: 'arcityexplorer',
+
     title: 'Stranded',
 
     description:
@@ -583,13 +589,11 @@ export const archiveProjects: ArchiveProject[] = [
     years: [],
   },
 
-
-  // =======================================
   // CREATIVE CODING
-  // =======================================
 
   {
     id: 'p5js',
+
     title: 'Creative Coding',
 
     description:
@@ -614,13 +618,11 @@ export const archiveProjects: ArchiveProject[] = [
     years: [],
   },
 
-
-  // =======================================
   // STUDIO ART FOUNDATIONS
-  // =======================================
 
   {
     id: 'visual-art',
+
     title: 'Studio Art Foundations',
 
     description:
@@ -646,13 +648,11 @@ export const archiveProjects: ArchiveProject[] = [
     years: [],
   },
 
-
-  // =======================================
   // BEATS BY DRE
-  // =======================================
 
   {
     id: 'beats',
+
     title: 'Beats by Dre — Consumer Insights',
 
     description:
@@ -678,13 +678,11 @@ export const archiveProjects: ArchiveProject[] = [
     years: [],
   },
 
-
-  // =======================================
   // ACADEMIC DATA
-  // =======================================
 
   {
     id: 'academic',
+
     title: 'Data Analytics Coursework',
 
     description:
@@ -710,13 +708,11 @@ export const archiveProjects: ArchiveProject[] = [
     years: [],
   },
 
-
-  // =======================================
   // ANIMATION & MOTION
-  // =======================================
 
   {
     id: 'animation',
+
     title: 'Animation & Motion',
 
     description:
@@ -742,13 +738,11 @@ export const archiveProjects: ArchiveProject[] = [
     years: [],
   },
 
-
-  // =======================================
   // I.M.DEAD
-  // =======================================
 
   {
     id: 'dreamscape',
+
     title: 'I.M.Dead',
 
     description:
@@ -774,10 +768,7 @@ export const archiveProjects: ArchiveProject[] = [
     years: [],
   },
 
-
-  // =======================================
-  // GRAPHIC DESIGN & MARKETING CLIENTS
-  // =======================================
+  // GRAPHIC DESIGN & MARKETING
 
   ...graphicDesignProjects,
 

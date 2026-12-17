@@ -13,7 +13,7 @@ import { ScrollToTop } from './components/ScrollToTop';
 import { HomePage } from './pages/HomePage';
 import { UIUXPage } from './pages/UIUXPage';
 import { ImmersiveWorksPage } from './pages/ImmersiveWorksPage';
-import { GraphicDesignPage } from './pages/GraphicDesignPage';
+import { GraphicDesignPage } from './pages/GraphicDesignPageBase';
 import { CreativeCodingPage } from './pages/CreativeCodingPage';
 import { P5jsPage } from './pages/P5jsPage';
 import { AnimationPage } from './pages/AnimationPage';
