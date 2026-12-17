@@ -1,10 +1,9 @@
+import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowUpRight,
   Image as ImageIcon,
 } from 'lucide-react';
-
-import { Link } from 'react-router-dom';
 
 import { ProjectTools } from '../components/ProjectTools';
 import { ProjectNavigation } from '../components/ProjectNavigation';
@@ -12,122 +11,143 @@ import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 
 type Artwork = {
   label: string;
-  src?: string;
+  src: string;
   landscape?: boolean;
+  tint?: string;
 };
 
 type EventDesign = {
   id: string;
   title: string;
-  intro: string;
+  description: string;
   colors: string[];
   final: Artwork[];
   drafts: Artwork[];
 };
 
-// ==========================================
-// HENSON WEEK CAMPAIGN
-// ==========================================
+// =========================================
+// COLOR PALETTES
+// =========================================
 
-const designs: EventDesign[] = [
+const hensonPalette = [
+  '#84BF05',
+  '#475A1F',
+  '#1A2212',
+  '#279C07',
+  '#F23E00',
+  '#E90104',
+  '#EBC007',
+  '#F1A001',
+];
 
+const summerPalette = [
+  '#ACD602',
+  '#FEBA04',
+  '#D8D0B9',
+  '#869166',
+  '#D0E267',
+  '#BE599F',
+  '#F98F03',
+  '#67CDB8',
+  '#EB1F29',
+  '#045656',
+];
+
+// =========================================
+// HENSON WEEK ARTWORK
+// =========================================
+
+const hensonDesigns: EventDesign[] = [
   {
     id: 'mural',
-
     title: 'Henson Week Mural',
-
-    intro:
-      'I established the campaign’s visual direction by translating the mural’s layered, organic shapes into a playful identity. Early drafts explored green color combinations, bold lettering, and different treatments of the Henson imagery.',
-
-    colors: [
-      '#84BF05',
-      '#475A1F',
-      '#1A2212',
-      '#279C07',
-      '#F23E00',
-      '#E90104',
-      '#EBC007',
-      '#F1A001',
-    ],
-
+    description:
+      'The mural artwork was my starting point for the entire campaign. I used its layered shapes, playful lettering and green palette to develop a visual identity that could carry across the other events.',
+    colors: hensonPalette,
     final: [
       {
-        label: 'Final print poster',
+        label: 'Final poster',
         src: '',
+        tint: '#84BF05',
       },
       {
-        label: 'Final digital signage',
+        label: 'Digital signage',
         src: '',
         landscape: true,
+        tint: '#279C07',
       },
     ],
-
     drafts: [
       {
-        label: 'Mural inspiration',
+        label: 'Mural reference',
         src: '',
+        tint: '#E8E4CE',
       },
       {
-        label: 'Initial concept',
+        label: 'Draft 1',
         src: '',
+        tint: '#475A1F',
       },
       {
-        label: 'Color exploration',
+        label: 'Draft 2',
         src: '',
+        tint: '#84BF05',
       },
       {
-        label: 'Revised concept',
+        label: 'Draft 3',
         src: '',
+        tint: '#279C07',
       },
     ],
   },
 
   {
     id: 'calendar',
-
     title: 'Henson Week Calendar',
-
-    intro:
-      'I extended the original identity into a campaign-wide calendar, using a consistent hierarchy to organize event names, dates, and locations. I also illustrated the campus statue to work within the available imagery restrictions.',
-
+    description:
+      'I carried the green background and rounded typography into the full event calendar. Clear text hierarchy helped organize the schedule, and I illustrated the campus statue to work within imagery restrictions.',
     colors: [
       '#74A008',
       '#021600',
       '#496414',
       '#A5C745',
     ],
-
     final: [
       {
         label: 'Final event calendar',
         src: '',
+        tint: '#74A008',
       },
     ],
-
     drafts: [
       {
-        label: 'Initial layout',
+        label: 'Draft 1',
         src: '',
+        tint: '#A5C745',
       },
       {
-        label: 'Revised layout',
+        label: 'Draft 2',
         src: '',
+        tint: '#496414',
       },
       {
-        label: 'Illustration development',
+        label: 'Draft 3',
         src: '',
+        tint: '#74A008',
+      },
+      {
+        label: 'Original illustration',
+        src: '',
+        tint: '#D8D0B9',
       },
     ],
   },
 
   {
     id: 'terp-quest',
-
     title: 'The Great Terp Quest',
-
-    intro:
-      'I adapted the Henson Week identity to Terps After Dark’s galaxy-inspired visual style. Purple, pink, yellow, and birthday details gave the event its own character while preserving the campaign’s rounded lettering and layered shapes.',
-
+    description:
+      'I adapted the Henson Week identity to Terps After Dark’s galaxy-inspired branding. Purple, pink and yellow accents, along with birthday-themed illustrations, gave the event its own personality.',
     colors: [
       '#611E59',
       '#122606',
@@ -135,38 +155,42 @@ const designs: EventDesign[] = [
       '#50882D',
       '#F5B004',
     ],
-
     final: [
       {
-        label: 'Final Terp Quest poster',
+        label: 'Final poster',
         src: '',
+        tint: '#611E59',
       },
     ],
-
     drafts: [
       {
-        label: 'Original green concept',
+        label: 'Draft 1',
         src: '',
+        tint: '#91CA1F',
       },
       {
-        label: 'Alternative composition',
+        label: 'Draft 2',
         src: '',
+        tint: '#50882D',
       },
       {
-        label: 'Purple color exploration',
+        label: 'Draft 3',
         src: '',
+        tint: '#F5B004',
+      },
+      {
+        label: 'Purple variation',
+        src: '',
+        tint: '#611E59',
       },
     ],
   },
 
   {
-    id: 'cookies',
-
+    id: 'cookies-selfies',
     title: 'Cookies & Selfies',
-
-    intro:
-      'I kept the recognizable layered forms and rounded typography, introducing a candy-colored palette, celebratory details, and a Polaroid-inspired photo treatment for the birthday event.',
-
+    description:
+      'I gave this birthday celebration a softer look using pastel colors, confetti and Polaroid-style photography, while keeping the layered shapes and rounded lettering from the campaign.',
     colors: [
       '#EA005A',
       '#F6A4B0',
@@ -174,99 +198,118 @@ const designs: EventDesign[] = [
       '#F1BDAC',
       '#D9D59B',
       '#FFF0DE',
-      '#ABC700',
     ],
-
     final: [
       {
-        label: 'Final Cookies & Selfies poster',
+        label: 'Final poster',
         src: '',
+        tint: '#F6A4B0',
       },
     ],
-
-    drafts: [
-      {
-        label: 'Photo and layout exploration',
-        src: '',
-      },
-      {
-        label: 'Revised concept',
-        src: '',
-      },
-    ],
+    drafts: [],
   },
-
 ];
 
-// ==========================================
-// REUSABLE ARTWORK COMPONENT
-// ==========================================
+// =========================================
+// SUMMER WORKSHOPS ARTWORK
+// =========================================
+
+const summerDesigns: Artwork[] = [
+  {
+    label: 'Create Something Great — Campaign Overview',
+    src: '',
+    tint: '#FEBA04',
+  },
+  {
+    label: 'Throw the Day Away — Pottery',
+    src: '',
+    tint: '#ACD602',
+  },
+  {
+    label: 'Hangin’ with the Gnomies — Ceramic Handbuilding',
+    src: '',
+    tint: '#BE599F',
+  },
+  {
+    label: 'Sun’s Out, Brushes Out — Outdoor Painting',
+    src: '',
+    tint: '#67CDB8',
+  },
+];
+
+// SHARED STYLES
+
+const sectionTitle =
+  'text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 dark:text-white';
+
+const paragraph =
+  'text-base md:text-lg leading-relaxed text-gray-700 dark:text-gray-300';
+
+const muted =
+  'text-sm text-gray-500 dark:text-gray-400';
+
+const divider =
+  'border-gray-900/10 dark:border-white/10';
+
+// ARTWORK COMPONENT
 
 function ArtworkCard({
-  item,
-  tone,
+  artwork,
 }: {
-  item: Artwork;
-  tone: string;
+  artwork: Artwork;
 }) {
+  const frame = artwork.landscape
+    ? 'aspect-video'
+    : 'aspect-[4/5]';
+
   return (
     <figure className="min-w-0">
 
-      <div
-        className={`relative overflow-hidden rounded-xl flex items-center justify-center ${
-          item.landscape
-            ? 'aspect-video'
-            : 'aspect-[4/5]'
-        }`}
-        style={{
-          backgroundColor: tone + '20',
-        }}
-      >
+      {artwork.src ? (
 
-        {item.src ? (
+        <a
+          href={artwork.src}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`View ${artwork.label}`}
+          className="group relative block overflow-hidden rounded-lg bg-black/5 dark:bg-white/5"
+        >
+          <ImageWithFallback
+            src={artwork.src}
+            alt={artwork.label}
+            className="block w-full h-auto object-contain"
+          />
 
-          <a
-            href={item.src}
-            target="_blank"
-            rel="noreferrer"
-            className="block w-full h-full"
-          >
+          <span className="absolute top-3 right-3 p-2 rounded-full bg-black/60 text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
+            <ArrowUpRight size={16} />
+          </span>
+        </a>
 
-            <ImageWithFallback
-              src={item.src}
-              alt={item.label}
-              className="w-full h-full object-contain"
-              loading="lazy"
-            />
+      ) : (
 
-          </a>
+        <div
+          className={`${frame} flex flex-col items-center justify-center gap-3 px-4 rounded-lg text-center text-gray-800`}
+          style={{
+            backgroundColor: `${artwork.tint ?? '#D8D0B9'}33`,
+            border: '1px solid rgba(120,120,120,0.2)',
+          }}
+        >
+          <ImageIcon
+            size={30}
+            strokeWidth={1.2}
+            className="opacity-50 dark:text-white"
+          />
 
-        ) : (
+          <span className="text-sm font-medium opacity-70 dark:text-white">
+            {artwork.label}
+          </span>
+        </div>
 
-          <div className="flex flex-col items-center gap-2 p-5 text-center text-gray-500 dark:text-gray-400">
+      )}
 
-            <ImageIcon
-              size={26}
-              aria-hidden="true"
-            />
-
-            <span className="text-xs font-medium">
-              {item.label}
-            </span>
-
-            <span className="text-xs opacity-70">
-              Artwork placeholder
-            </span>
-
-          </div>
-
-        )}
-
-      </div>
-
-      {item.src && (
-        <figcaption className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-          {item.label}
+      {artwork.src && (
+        <figcaption className={`${muted} mt-2`}>
+          {artwork.label}
         </figcaption>
       )}
 
@@ -274,9 +317,7 @@ function ArtworkCard({
   );
 }
 
-// ==========================================
-// COLOR PALETTE
-// ==========================================
+// COLOR PALETTE COMPONENT
 
 function Palette({
   colors,
@@ -284,397 +325,552 @@ function Palette({
   colors: string[];
 }) {
   return (
-    <div className="flex flex-wrap gap-3">
+    <div className="grid grid-cols-4 sm:grid-cols-5 gap-x-3 gap-y-4">
 
       {colors.map((color) => (
-
-        <div
-          key={color}
-          className="text-center"
-        >
+        <div key={color} className="min-w-0">
 
           <div
-            className="w-12 h-12 sm:w-14 sm:h-14 rounded-lg border border-black/10 dark:border-white/15"
-            style={{
-              backgroundColor: color,
-            }}
+            className="h-11 sm:h-14 rounded-md border border-black/10 dark:border-white/15"
+            style={{ backgroundColor: color }}
           />
 
-          <span className="mt-1 block text-[10px] sm:text-xs text-gray-600 dark:text-gray-400">
+          <p className="mt-1.5 text-[10px] sm:text-xs text-gray-600 dark:text-gray-400 font-mono">
             {color}
-          </span>
+          </p>
 
         </div>
-
       ))}
 
     </div>
   );
 }
 
-// ==========================================
-// SECTION NAVIGATION
-// ==========================================
+// CAMPAIGN INFORMATION
 
-const jumpTo = (id: string) => {
-  document.getElementById(id)?.scrollIntoView({
-    block: 'start',
-    behavior: window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches
-      ? 'auto'
-      : 'smooth',
-  });
-};
-
-// ==========================================
-// STUDIO A PAGE
-// ==========================================
-
-export function StudioAPage() {
+function CampaignInfo({
+  date,
+  tools,
+}: {
+  date: string;
+  tools: string[];
+}) {
   return (
-    <main className="min-h-screen pt-32 pb-20 px-6 text-gray-900 dark:text-white">
+    <div
+      className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 py-6 border-y ${divider}`}
+    >
 
-      <div className="max-w-6xl mx-auto">
+      <div>
+        <p className={`${muted} mb-1`}>
+          My Role
+        </p>
 
-        {/* Back Button */}
+        <p className="font-medium">
+          Graphic Designer
+        </p>
+      </div>
 
-        <Link
-          to="/#work"
-          className="inline-flex items-center gap-2 mb-10 text-sm text-gray-600 dark:text-gray-300 hover:text-rose-500"
-        >
+      <div>
+        <p className={`${muted} mb-1`}>
+          Date
+        </p>
 
-          <ArrowLeft size={18} />
+        <p className="font-medium">
+          {date}
+        </p>
+      </div>
 
-          Back to My Work
+      <div>
+        <p className={`${muted} mb-1`}>
+          Deliverables
+        </p>
 
-        </Link>
+        <p className="font-medium">
+          Print posters, digital signage & social media
+        </p>
+      </div>
 
-        {/* Campaign Introduction */}
+      <div>
+        <p className={`${muted} mb-1`}>
+          Tools
+        </p>
 
-        <header className="mb-10">
+        <ProjectTools tools={tools} />
+      </div>
 
-          <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">
-            Studio A / STAMP Marketing · September 2026
+    </div>
+  );
+}
+
+// INDIVIDUAL HENSON EVENTS
+
+function HensonEvent({
+  event,
+}: {
+  event: EventDesign;
+}) {
+  return (
+    <section
+      id={event.id}
+      className={`scroll-mt-28 border-t ${divider} pt-10 md:pt-14`}
+    >
+
+      <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-7 md:gap-12 items-start">
+
+        <div className="space-y-4">
+
+          {event.final.map((artwork) => (
+            <ArtworkCard
+              key={artwork.label}
+              artwork={artwork}
+            />
+          ))}
+
+        </div>
+
+        <div className="lg:pt-3">
+
+          <h3 className="text-2xl md:text-3xl font-semibold tracking-tight mb-4">
+            {event.title}
+          </h3>
+
+          <p className={paragraph}>
+            {event.description}
           </p>
 
-          <h1 className="font-serif text-5xl md:text-7xl tracking-tight mb-5">
-            Henson Week
-          </h1>
+          <h4 className="text-base font-semibold mt-7 mb-3">
+            Color palette
+          </h4>
 
-          <p className="text-lg md:text-xl text-gray-700 dark:text-gray-300 leading-relaxed max-w-3xl">
+          <Palette colors={event.colors} />
 
-            For Jim Henson’s 90th birthday, I developed
-            a visual identity inspired by a collaborative
-            mural and adapted it across three event
-            promotions and a campaign-wide calendar.
+        </div>
 
-          </p>
+      </div>
 
-          {/* Project Information */}
+      {event.drafts.length > 0 && (
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 border-y border-gray-900/10 dark:border-white/15 py-5 mt-8">
+        <div className="mt-8">
 
-            <div>
+          <h4 className="text-xl font-semibold mb-4">
+            Design explorations
+          </h4>
 
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">
-                My Role
-              </p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
 
-              <p className="font-medium">
-                Graphic Designer
-              </p>
-
-            </div>
-
-            <div>
-
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">
-                Deliverables
-              </p>
-
-              <p className="font-medium">
-                Print, digital signage & social media
-              </p>
-
-            </div>
-
-            <div>
-
-              <p className="text-sm text-gray-500 dark:text-gray-400 mb-2">
-                Tools
-              </p>
-
-              <ProjectTools
-                tools={[
-                  'Adobe Illustrator',
-                  'Procreate',
-                ]}
+            {event.drafts.map((artwork) => (
+              <ArtworkCard
+                key={artwork.label}
+                artwork={artwork}
               />
-
-            </div>
+            ))}
 
           </div>
 
+        </div>
+
+      )}
+
+    </section>
+  );
+}
+
+// =========================================
+// STUDIO A MAIN PAGE
+// =========================================
+
+export function StudioAPage() {
+  return (
+    <main className="min-h-screen pt-28 md:pt-32 pb-20 px-6 text-gray-900 dark:text-white">
+
+      <div className="max-w-6xl mx-auto">
+
+        <Link
+          to="/#work"
+          className="inline-flex items-center gap-2 text-sm text-gray-600 dark:text-gray-300 hover:text-rose-500 mb-8"
+        >
+          <ArrowLeft size={17} />
+          Back to My Work
+        </Link>
+
+        {/* Page Header */}
+
+        <header className="mb-12">
+
+          <p className={`${muted} mb-3`}>
+            STAMP Marketing & Communications · 2026
+          </p>
+
+          <h1 className="text-5xl md:text-7xl font-serif tracking-tight mb-4">
+            Studio A
+          </h1>
+
+          <p className={`${paragraph} max-w-3xl`}>
+            Visual identities and promotional campaigns for
+            the University of Maryland’s campus art studio.
+          </p>
+
+          {/* Campaign Navigation */}
+
+          <nav
+            aria-label="Studio A campaigns"
+            className={`mt-7 flex flex-wrap gap-x-7 gap-y-3 pb-5 border-b ${divider}`}
+          >
+
+            <a
+              href="#henson-week"
+              className="text-rose-600 dark:text-rose-300 hover:underline font-medium"
+            >
+              Henson Week ↘
+            </a>
+
+            <a
+              href="#summer-workshops"
+              className="text-rose-600 dark:text-rose-300 hover:underline font-medium"
+            >
+              Summer Workshops ↘
+            </a>
+
+          </nav>
+
         </header>
 
-        {/* Campaign Overview Gallery */}
+        {/* ================================= */}
+        {/* HENSON WEEK CAMPAIGN              */}
+        {/* ================================= */}
 
-        <section className="mb-16">
+        <section
+          id="henson-week"
+          className="scroll-mt-28 space-y-9"
+        >
 
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+          <div>
 
-            {designs.map((design) => (
+            <h2 className={`${sectionTitle} mb-3`}>
+              Henson Week
+            </h2>
 
-              <button
-                key={design.id}
-                type="button"
-                onClick={() => jumpTo(design.id)}
-                className="text-left min-w-0 group focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-500 rounded-xl"
+            <p className={`${paragraph} max-w-3xl`}>
+              To celebrate Jim Henson’s 90th birthday,
+              I developed a visual theme inspired by the
+              Henson Week mural and adapted it across
+              three events and the full event calendar.
+            </p>
+
+          </div>
+
+          <CampaignInfo
+            date="September 2026"
+            tools={[
+              'Adobe Illustrator',
+              'Procreate',
+            ]}
+          />
+
+          {/* Visual Identity */}
+
+          <section>
+
+            <h3 className="text-2xl font-semibold mb-5">
+              Visual identity
+            </h3>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+              <div className="rounded-lg p-7 bg-[#DDE8BD] text-[#24410F]">
+
+                <p className="text-sm font-semibold mb-3">
+                  Typography
+                </p>
+
+                <p className="text-4xl sm:text-5xl font-black tracking-tight leading-none">
+                  HENSON
+                  <br />
+                  WEEK
+                </p>
+
+                <p className="text-sm leading-relaxed mt-5">
+                  Rounded display lettering paired with
+                  compact supporting type for dates,
+                  locations and event details.
+                </p>
+
+              </div>
+
+              <div>
+
+                <p className="text-base font-semibold mb-3">
+                  Color palette
+                </p>
+
+                <Palette colors={hensonPalette} />
+
+              </div>
+
+            </div>
+
+          </section>
+
+          {/* Event Navigation */}
+
+          <nav
+            aria-label="Henson Week events"
+            className="grid grid-cols-2 md:grid-cols-4 gap-4"
+          >
+
+            {hensonDesigns.map((event) => (
+
+              <a
+                key={event.id}
+                href={`#${event.id}`}
+                className="group min-w-0"
               >
 
                 <div
-                  className="aspect-[4/5] rounded-xl overflow-hidden flex items-center justify-center"
+                  className="aspect-[4/5] rounded-lg overflow-hidden flex items-center justify-center"
                   style={{
-                    backgroundColor:
-                      design.colors[0] + '20',
+                    backgroundColor: `${event.final[0].tint ?? '#D8D0B9'}33`,
                   }}
                 >
 
-                  {design.final[0].src ? (
+                  {event.final[0].src ? (
 
                     <ImageWithFallback
-                      src={design.final[0].src}
-                      alt={design.title}
-                      className="w-full h-full object-contain"
+                      src={event.final[0].src}
+                      alt=""
+                      className="w-full h-full object-cover"
                     />
 
                   ) : (
 
                     <ImageIcon
-                      size={32}
-                      className="text-gray-500 dark:text-gray-400"
-                      aria-hidden="true"
+                      size={28}
+                      strokeWidth={1.2}
+                      className="opacity-50"
                     />
 
                   )}
 
                 </div>
 
-                <span className="flex items-start justify-between gap-2 mt-3 text-sm font-medium">
+                <div className="mt-2 text-sm font-medium group-hover:text-rose-500 flex items-center justify-between gap-2">
 
-                  {design.title}
+                  {event.title}
 
                   <ArrowUpRight
-                    size={16}
-                    className="shrink-0 group-hover:text-rose-500"
+                    size={15}
+                    className="shrink-0"
                   />
 
-                </span>
+                </div>
 
-              </button>
+              </a>
 
             ))}
 
-          </div>
+          </nav>
 
-        </section>
+          {/* Individual Events */}
 
-        {/* Visual Identity */}
-
-        <section className="border-t border-gray-900/10 dark:border-white/15 pt-8 mb-16">
-
-          <h2 className="text-3xl md:text-4xl font-serif mb-5">
-            Visual identity
-          </h2>
-
-          <div className="grid md:grid-cols-2 gap-8 items-start">
-
-            <div>
-
-              <h3 className="font-semibold text-lg mb-3">
-                Original palette
-              </h3>
-
-              <Palette
-                colors={designs[0].colors}
-              />
-
-              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed mt-4">
-
-                Layered greens reference the mural,
-                with warm accents distinguishing
-                key information.
-
-              </p>
-
-            </div>
-
-            <div>
-
-              <h3 className="font-semibold text-lg mb-3">
-                Typography & illustration
-              </h3>
-
-              <ArtworkCard
-                item={{
-                  label:
-                    'Typeface specimens and original illustration',
-                  src: '',
-                  landscape: true,
-                }}
-                tone="#84BF05"
-              />
-
-              <p className="mt-3 text-sm text-gray-600 dark:text-gray-400">
-
-                Rounded display lettering, condensed
-                supporting text, and organic shapes
-                establish the campaign’s playful
-                visual language.
-
-              </p>
-
-            </div>
-
-          </div>
-
-        </section>
-
-        {/* Individual Event Designs */}
-
-        <div className="space-y-16">
-
-          {designs.map((design) => (
-
-            <section
-              key={design.id}
-              id={design.id}
-              className="scroll-mt-28 border-t border-gray-900/10 dark:border-white/15 pt-9"
-            >
-
-              <div className="grid lg:grid-cols-[1fr_1fr] gap-8 lg:gap-12">
-
-                {/* Final Artwork */}
-
-                <ArtworkCard
-                  item={design.final[0]}
-                  tone={design.colors[0]}
-                />
-
-                {/* Event Details */}
-
-                <div>
-
-                  <h2 className="text-3xl md:text-4xl font-serif mb-4">
-                    {design.title}
-                  </h2>
-
-                  <p className="text-base md:text-lg leading-relaxed text-gray-700 dark:text-gray-300">
-                    {design.intro}
-                  </p>
-
-                  {design.id !== 'mural' && (
-
-                    <div className="mt-6">
-
-                      <h3 className="font-medium mb-3">
-                        Event palette
-                      </h3>
-
-                      <Palette
-                        colors={design.colors}
-                      />
-
-                    </div>
-
-                  )}
-
-                  {design.final.slice(1).map((item) => (
-
-                    <div
-                      key={item.label}
-                      className="mt-6"
-                    >
-
-                      <ArtworkCard
-                        item={item}
-                        tone={design.colors[0]}
-                      />
-
-                    </div>
-
-                  ))}
-
-                </div>
-
-              </div>
-
-              {/* Drafts & Iterations */}
-
-              <div className="mt-8">
-
-                <h3 className="text-xl font-semibold mb-4">
-                  Design explorations
-                </h3>
-
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-
-                  {design.drafts.map((item) => (
-
-                    <ArtworkCard
-                      key={item.label}
-                      item={item}
-                      tone={design.colors[0]}
-                    />
-
-                  ))}
-
-                </div>
-
-              </div>
-
-            </section>
-
+          {hensonDesigns.map((event) => (
+            <HensonEvent
+              key={event.id}
+              event={event}
+            />
           ))}
 
-        </div>
+          {/* Final Campaign Mockups */}
 
-        {/* Campaign Applications */}
+          <section className="pt-4">
 
-        <section className="mt-16 pt-8 border-t border-gray-900/10 dark:border-white/15">
+            <h3 className="text-2xl font-semibold mb-4">
+              Campaign in use
+            </h3>
 
-          <h2 className="text-3xl md:text-4xl font-serif mb-5">
-            Campaign in use
-          </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
 
-          <div className="grid sm:grid-cols-2 gap-5">
+              <ArtworkCard
+                artwork={{
+                  label: 'Print poster mockup',
+                  src: '',
+                  landscape: true,
+                  tint: '#84BF05',
+                }}
+              />
 
-            <ArtworkCard
-              item={{
-                label: 'Digital signage in STAMP',
-                src: '',
-                landscape: true,
-              }}
-              tone="#84BF05"
-            />
+              <ArtworkCard
+                artwork={{
+                  label: 'Digital signage mockup',
+                  src: '',
+                  landscape: true,
+                  tint: '#475A1F',
+                }}
+              />
 
-            <ArtworkCard
-              item={{
-                label: 'Printed or social media promotion',
-                src: '',
-                landscape: true,
-              }}
-              tone="#84BF05"
-            />
+            </div>
+
+          </section>
+
+        </section>
+
+        {/* ================================= */}
+        {/* SUMMER WORKSHOPS CAMPAIGN         */}
+        {/* ================================= */}
+
+        <section
+          id="summer-workshops"
+          className={`mt-20 md:mt-24 pt-12 scroll-mt-28 space-y-9 border-t ${divider}`}
+        >
+
+          <div>
+
+            <h2 className={`${sectionTitle} mb-3`}>
+              Summer Workshops
+            </h2>
+
+            <p className={`${paragraph} max-w-3xl`}>
+              A summer promotional campaign for Studio A,
+              featuring a main event poster and individual
+              workshop designs. Each piece follows the
+              studio’s existing visual identity while giving
+              the featured activity its own personality.
+            </p>
 
           </div>
+
+          <CampaignInfo
+            date="July 2026"
+            tools={['Adobe Illustrator']}
+          />
+
+          {/* Final Designs */}
+
+          <section>
+
+            <h3 className="text-2xl font-semibold mb-4">
+              Final designs
+            </h3>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 md:gap-7">
+
+              {summerDesigns.map((artwork) => (
+                <ArtworkCard
+                  key={artwork.label}
+                  artwork={artwork}
+                />
+              ))}
+
+            </div>
+
+          </section>
+
+          {/* Brand Identity */}
+
+          <section>
+
+            <h3 className="text-2xl font-semibold mb-4">
+              Working within the brand
+            </h3>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+              <div>
+
+                <h4 className="font-semibold mb-2">
+                  Color & pattern
+                </h4>
+
+                <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+                  Used Studio A’s established bright colors
+                  and organic patterned backgrounds to
+                  connect the workshop promotions.
+                </p>
+
+              </div>
+
+              <div>
+
+                <h4 className="font-semibold mb-2">
+                  Typography
+                </h4>
+
+                <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+                  Bold uppercase headlines and selective
+                  underlining emphasize playful event names.
+                  Supporting details use smaller, more
+                  compact lettering.
+                </p>
+
+              </div>
+
+              <div>
+
+                <h4 className="font-semibold mb-2">
+                  Photography
+                </h4>
+
+                <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
+                  Black-and-white images show the actual
+                  activities, standing out against the
+                  colorful backgrounds without competing
+                  with the event information.
+                </p>
+
+              </div>
+
+            </div>
+
+          </section>
+
+          {/* Color Palette & Typography */}
+
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+
+            <div>
+
+              <h3 className="text-2xl font-semibold mb-4">
+                Color palette
+              </h3>
+
+              <Palette colors={summerPalette} />
+
+            </div>
+
+            <div className="rounded-lg bg-[#67CDB8] text-[#045656] p-7 sm:p-9">
+
+              <p className="text-xs font-semibold uppercase tracking-widest mb-5">
+                Typography
+              </p>
+
+              <p className="font-sans font-bold text-3xl sm:text-4xl md:text-5xl leading-tight">
+
+                SUN’S OUT,
+
+                <br />
+
+                <span className="underline underline-offset-8 decoration-4">
+                  BRUSHES OUT
+                </span>
+
+              </p>
+
+              <p className="mt-5 text-sm font-medium">
+                OUTDOOR PAINTING AT THE MEMORIAL CHAPEL
+              </p>
+
+            </div>
+
+          </section>
 
         </section>
 
         {/* Navigation */}
 
-        <ProjectNavigation />
+        <div className={`mt-16 pt-8 border-t ${divider}`}>
+
+          <ProjectNavigation />
+
+        </div>
 
       </div>
 
