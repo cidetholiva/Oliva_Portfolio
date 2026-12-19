@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 
 import {
   BrowserRouter,
@@ -10,71 +10,219 @@ import {
 import { Header } from './components/Header';
 import { ScrollToTop } from './components/ScrollToTop';
 
-import { HomePage } from './pages/HomePage';
-import { UIUXPage } from './pages/UIUXPage';
-import { ImmersiveWorksPage } from './pages/ImmersiveWorksPage';
-import { GraphicDesignPage } from './pages/GraphicDesignPageBase';
-import { CreativeCodingPage } from './pages/CreativeCodingPage';
-import { P5jsPage } from './pages/P5jsPage';
-import { AnimationPage } from './pages/AnimationPage';
-import { VisualArtPage } from './pages/VisualArtPage';
+/* ========================================
+   LAZY-LOADED PAGES
+======================================== */
 
-import { ProjectConvers8 } from './pages/ProjectConvers8';
-import { ProjectTrustFund } from './pages/ProjectTrustFund';
-import { ProjectTouchdownTravels } from './pages/ProjectTouchdownTravels';
-import { ProjectiConsultancy } from './pages/ProjectiConsultancy';
-import { ProjectMajorDecisions } from './pages/ProjectMajorDecisions';
-import { ProjectTechtopia } from './pages/ProjectTechtopia';
-import { ProjectClarity } from './pages/ProjectClarity';
+const HomePage = lazy(() =>
+  import('./pages/HomePage').then(m => ({
+    default: m.HomePage,
+  }))
+);
 
-import { ProjectVRMeditation } from './pages/ProjectVRMeditation';
-import { ProjectARCityExplorer } from './pages/ProjectARCityExplorer';
-import { ProjectDreamscape } from './pages/ProjectDreamscape';
-import { ProjectLightMotion } from './pages/ProjectLightMotion';
-import { ProjectSnapLens } from './pages/ProjectSnapLens';
+const UIUXPage = lazy(() =>
+  import('./pages/UIUXPage').then(m => ({
+    default: m.UIUXPage,
+  }))
+);
 
-import { ProjectStampStudentUnion } from './pages/ProjectStampStudentUnion';
-import { ProjectServpro } from './pages/ProjectServpro';
-import { ProjectClassCoursework } from './pages/ProjectClassCoursework';
+const ImmersiveWorksPage = lazy(() =>
+  import('./pages/ImmersiveWorksPage').then(m => ({
+    default: m.ImmersiveWorksPage,
+  }))
+);
 
-import { DataAnalyticsPage } from './pages/DataAnalyticsPage';
-import { BeatsDataPage } from './pages/BeatsDataPage';
-import { AcademicDataPage } from './pages/AcademicDataPage';
+const GraphicDesignPage = lazy(() =>
+  import('./pages/GraphicDesignPage').then(m => ({
+    default: m.GraphicDesignPage,
+  }))
+);
 
-import { ComingSoonPage } from './pages/ComingSoonPage';
+const CreativeCodingPage = lazy(() =>
+  import('./pages/CreativeCodingPage').then(m => ({
+    default: m.CreativeCodingPage,
+  }))
+);
 
+const P5jsPage = lazy(() =>
+  import('./pages/P5jsPage').then(m => ({
+    default: m.P5jsPage,
+  }))
+);
+
+const AnimationPage = lazy(() =>
+  import('./pages/AnimationPage').then(m => ({
+    default: m.AnimationPage,
+  }))
+);
+
+const VisualArtPage = lazy(() =>
+  import('./pages/VisualArtPage').then(m => ({
+    default: m.VisualArtPage,
+  }))
+);
+
+/* Product & UX/UI Projects */
+
+const ProjectMajorDecisions = lazy(() =>
+  import('./pages/ProjectMajorDecisions').then(m => ({
+    default: m.ProjectMajorDecisions,
+  }))
+);
+
+const ProjectClarity = lazy(() =>
+  import('./pages/ProjectClarity').then(m => ({
+    default: m.ProjectClarity,
+  }))
+);
+
+const ProjectTechtopia = lazy(() =>
+  import('./pages/ProjectTechtopia').then(m => ({
+    default: m.ProjectTechtopia,
+  }))
+);
+
+const ProjectConvers8 = lazy(() =>
+  import('./pages/ProjectConvers8').then(m => ({
+    default: m.ProjectConvers8,
+  }))
+);
+
+const ProjectTrustFund = lazy(() =>
+  import('./pages/ProjectTrustFund').then(m => ({
+    default: m.ProjectTrustFund,
+  }))
+);
+
+const ProjectTouchdownTravels = lazy(() =>
+  import('./pages/ProjectTouchdownTravels').then(m => ({
+    default: m.ProjectTouchdownTravels,
+  }))
+);
+
+const ProjectiConsultancy = lazy(() =>
+  import('./pages/ProjectiConsultancy').then(m => ({
+    default: m.ProjectiConsultancy,
+  }))
+);
+
+/* Immersive Media Projects */
+
+const ProjectVRMeditation = lazy(() =>
+  import('./pages/ProjectVRMeditation').then(m => ({
+    default: m.ProjectVRMeditation,
+  }))
+);
+
+const ProjectARCityExplorer = lazy(() =>
+  import('./pages/ProjectARCityExplorer').then(m => ({
+    default: m.ProjectARCityExplorer,
+  }))
+);
+
+const ProjectDreamscape = lazy(() =>
+  import('./pages/ProjectDreamscape').then(m => ({
+    default: m.ProjectDreamscape,
+  }))
+);
+
+const ProjectLightMotion = lazy(() =>
+  import('./pages/ProjectLightMotion').then(m => ({
+    default: m.ProjectLightMotion,
+  }))
+);
+
+const ProjectSnapLens = lazy(() =>
+  import('./pages/ProjectSnapLens').then(m => ({
+    default: m.ProjectSnapLens,
+  }))
+);
+
+/* Graphic Design Projects */
+
+const ProjectStampStudentUnion = lazy(() =>
+  import('./pages/ProjectStampStudentUnion').then(m => ({
+    default: m.ProjectStampStudentUnion,
+  }))
+);
+
+const ProjectServpro = lazy(() =>
+  import('./pages/ProjectServpro').then(m => ({
+    default: m.ProjectServpro,
+  }))
+);
+
+const ProjectClassCoursework = lazy(() =>
+  import('./pages/ProjectClassCoursework').then(m => ({
+    default: m.ProjectClassCoursework,
+  }))
+);
+
+/* Data Analytics */
+
+const DataAnalyticsPage = lazy(() =>
+  import('./pages/DataAnalyticsPage').then(m => ({
+    default: m.DataAnalyticsPage,
+  }))
+);
+
+const BeatsDataPage = lazy(() =>
+  import('./pages/BeatsDataPage').then(m => ({
+    default: m.BeatsDataPage,
+  }))
+);
+
+const AcademicDataPage = lazy(() =>
+  import('./pages/AcademicDataPage').then(m => ({
+    default: m.AcademicDataPage,
+  }))
+);
+
+const ComingSoonPage = lazy(() =>
+  import('./pages/ComingSoonPage').then(m => ({
+    default: m.ComingSoonPage,
+  }))
+);
+
+/* ========================================
+   LOADING STATE
+======================================== */
+
+function PageLoading() {
+  return (
+    <div
+      role="status"
+      className="min-h-screen flex items-center justify-center px-6 pt-24 text-sm text-gray-600 dark:text-gray-300"
+    >
+      Loading…
+    </div>
+  );
+}
+
+/* ========================================
+   MAIN APPLICATION
+======================================== */
 
 export default function App() {
-
-  const [isDarkMode, setIsDarkMode] =
-    useState(false);
-
-  const [showResume, setShowResume] =
-    useState(false);
-
+  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [showResume, setShowResume] = useState(false);
 
   /* Dark Mode */
 
   useEffect(() => {
-
-    if (isDarkMode) {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
-
+    document.documentElement.classList.toggle(
+      'dark',
+      isDarkMode
+    );
   }, [isDarkMode]);
-
 
   /* Favicon */
 
   useEffect(() => {
-
     const link =
       document.querySelector<HTMLLinkElement>(
         "link[rel*='icon']"
-      ) ||
-      document.createElement('link');
+      ) || document.createElement('link');
 
     link.type = 'image/png';
     link.rel = 'icon';
@@ -83,51 +231,34 @@ export default function App() {
       'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/8364bb76-134a-4a86-af12-e41af70a6e1e_rw_600.png?h=4c0043d0f25e8e49b70bf23da884773e';
 
     document.head.appendChild(link);
-
   }, []);
 
-
   const toggleDarkMode = () => {
-    setIsDarkMode((previous) => !previous);
+    setIsDarkMode(previous => !previous);
   };
-
 
   const handleShowResume = () => {
     setShowResume(true);
   };
-
 
   return (
     <BrowserRouter>
 
       <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50 dark:from-gray-950 dark:via-gray-900 dark:to-black transition-colors duration-300">
 
-        {/* Background Decorative Elements */}
+        {/* Optimized Static Background */}
 
-        <div className="fixed inset-0 overflow-hidden pointer-events-none">
-
-          <div className="absolute top-20 left-10 w-96 h-96 bg-gradient-to-br from-rose-300/30 to-pink-300/30 rounded-full blur-3xl animate-pulse" />
-
-          <div
-            className="absolute bottom-40 right-20 w-[500px] h-[500px] bg-gradient-to-br from-orange-300/20 to-rose-300/20 rounded-full blur-3xl animate-pulse"
-            style={{
-              animationDelay: '1s',
-            }}
-          />
-
-          <div
-            className="absolute top-1/2 left-1/3 w-64 h-64 bg-gradient-to-br from-pink-400/20 to-rose-400/20 rounded-full blur-3xl animate-pulse"
-            style={{
-              animationDelay: '2s',
-            }}
-          />
-
-          {/* Subtle Noise Texture */}
-
-          <div className="absolute inset-0 opacity-[0.015] dark:opacity-[0.03] bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIiB4PSIwIiB5PSIwIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii43NSIgc3RpdGNoVGlsZXM9InN0aXRjaCIgdHlwZT0iZnJhY3RhbE5vaXNlIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxwYXRoIGQ9Ik0wIDBoMzAwdjMwMEgweiIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMDUiLz48L3N2Zz4=')]" />
-
-        </div>
-
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 pointer-events-none"
+          style={{
+            background: [
+              'radial-gradient(ellipse 320px 320px at 15% 20%, rgba(251, 113, 133, 0.16), transparent 100%)',
+              'radial-gradient(ellipse 420px 420px at 85% 75%, rgba(253, 186, 116, 0.14), transparent 100%)',
+              'radial-gradient(ellipse 250px 250px at 40% 55%, rgba(244, 114, 182, 0.10), transparent 100%)',
+            ].join(', '),
+          }}
+        />
 
         {/* Main Content */}
 
@@ -139,183 +270,180 @@ export default function App() {
             onShowResume={handleShowResume}
           />
 
-          <ScrollToTop />
+          <Suspense fallback={<PageLoading />}>
 
+            <Routes>
 
-          <Routes>
+              {/* Homepage */}
 
-            {/* Homepage */}
+              <Route
+                path="/"
+                element={
+                  <HomePage
+                    showResume={showResume}
+                    setShowResume={setShowResume}
+                  />
+                }
+              />
 
-            <Route
-              path="/"
-              element={
-                <HomePage
-                  showResume={showResume}
-                  setShowResume={setShowResume}
-                />
-              }
-            />
+              {/* Categories */}
 
+              <Route
+                path="/ui-ux"
+                element={<UIUXPage />}
+              />
 
-            {/* Categories */}
+              <Route
+                path="/immersive-works"
+                element={<ImmersiveWorksPage />}
+              />
 
-            <Route
-              path="/ui-ux"
-              element={<UIUXPage />}
-            />
+              <Route
+                path="/graphic-design"
+                element={<GraphicDesignPage />}
+              />
 
-            <Route
-              path="/immersive-works"
-              element={<ImmersiveWorksPage />}
-            />
+              {/* Creative Coding */}
 
-            <Route
-              path="/graphic-design"
-              element={<GraphicDesignPage />}
-            />
+              <Route
+                path="/creative-coding"
+                element={<CreativeCodingPage />}
+              />
 
+              <Route
+                path="/creative-coding/p5js"
+                element={<P5jsPage />}
+              />
 
-            {/* Creative Coding */}
+              <Route
+                path="/creative-coding/animation"
+                element={<AnimationPage />}
+              />
 
-            <Route
-              path="/creative-coding"
-              element={<CreativeCodingPage />}
-            />
+              <Route
+                path="/creative-coding/visual-art"
+                element={<VisualArtPage />}
+              />
 
-            <Route
-              path="/creative-coding/p5js"
-              element={<P5jsPage />}
-            />
+              {/* Product & UX/UI Projects */}
 
-            <Route
-              path="/creative-coding/animation"
-              element={<AnimationPage />}
-            />
+              <Route
+                path="/project/majordecisions"
+                element={<ProjectMajorDecisions />}
+              />
 
-            <Route
-              path="/creative-coding/visual-art"
-              element={<VisualArtPage />}
-            />
+              <Route
+                path="/project/clarity"
+                element={<ProjectClarity />}
+              />
 
+              <Route
+                path="/project/techtopia"
+                element={<ProjectTechtopia />}
+              />
 
-            {/* Product & UX/UI Projects */}
+              <Route
+                path="/project/convers8"
+                element={<ProjectConvers8 />}
+              />
 
-            <Route
-              path="/project/majordecisions"
-              element={<ProjectMajorDecisions />}
-            />
+              <Route
+                path="/project/trustfund"
+                element={<ProjectTrustFund />}
+              />
 
-            <Route
-              path="/project/clarity"
-              element={<ProjectClarity />}
-            />
+              <Route
+                path="/project/touchdowntravels"
+                element={<ProjectTouchdownTravels />}
+              />
 
-            <Route
-              path="/project/techtopia"
-              element={<ProjectTechtopia />}
-            />
+              <Route
+                path="/project/iconsultancy"
+                element={<ProjectiConsultancy />}
+              />
 
-            <Route
-              path="/project/convers8"
-              element={<ProjectConvers8 />}
-            />
+              {/* Immersive Media Projects */}
 
-            <Route
-              path="/project/trustfund"
-              element={<ProjectTrustFund />}
-            />
+              <Route
+                path="/project/vrmeditation"
+                element={<ProjectVRMeditation />}
+              />
 
-            <Route
-              path="/project/touchdowntravels"
-              element={<ProjectTouchdownTravels />}
-            />
+              <Route
+                path="/project/arcityexplorer"
+                element={<ProjectARCityExplorer />}
+              />
 
-            <Route
-              path="/project/iconsultancy"
-              element={<ProjectiConsultancy />}
-            />
+              <Route
+                path="/project/dreamscape"
+                element={<ProjectDreamscape />}
+              />
 
+              <Route
+                path="/project/lightmotion"
+                element={<ProjectLightMotion />}
+              />
 
-            {/* Immersive Media Projects */}
+              <Route
+                path="/project/snaplens"
+                element={<ProjectSnapLens />}
+              />
 
-            <Route
-              path="/project/vrmeditation"
-              element={<ProjectVRMeditation />}
-            />
+              {/* Graphic Design Projects */}
 
-            <Route
-              path="/project/arcityexplorer"
-              element={<ProjectARCityExplorer />}
-            />
+              <Route
+                path="/project/stampstudentunion"
+                element={<ProjectStampStudentUnion />}
+              />
 
-            <Route
-              path="/project/dreamscape"
-              element={<ProjectDreamscape />}
-            />
+              <Route
+                path="/project/servpro"
+                element={<ProjectServpro />}
+              />
 
-            <Route
-              path="/project/lightmotion"
-              element={<ProjectLightMotion />}
-            />
+              <Route
+                path="/project/class-coursework"
+                element={<ProjectClassCoursework />}
+              />
 
-            <Route
-              path="/project/snaplens"
-              element={<ProjectSnapLens />}
-            />
+              {/* Data Analytics */}
 
+              <Route
+                path="/data-analytics"
+                element={<DataAnalyticsPage />}
+              />
 
-            {/* Graphic Design Projects */}
+              <Route
+                path="/data-analytics/beats"
+                element={<BeatsDataPage />}
+              />
 
-            <Route
-              path="/project/stampstudentunion"
-              element={<ProjectStampStudentUnion />}
-            />
+              <Route
+                path="/data-analytics/academic"
+                element={<AcademicDataPage />}
+              />
 
-            <Route
-              path="/project/servpro"
-              element={<ProjectServpro />}
-            />
+              {/* Coming Soon */}
 
-            <Route
-              path="/project/class-coursework"
-              element={<ProjectClassCoursework />}
-            />
+              <Route
+                path="/coming-soon"
+                element={<ComingSoonPage />}
+              />
 
+              {/* Unknown URLs */}
 
-            {/* Data Analytics */}
+              <Route
+                path="*"
+                element={<Navigate to="/" replace />}
+              />
 
-            <Route
-              path="/data-analytics"
-              element={<DataAnalyticsPage />}
-            />
+            </Routes>
 
-            <Route
-              path="/data-analytics/beats"
-              element={<BeatsDataPage />}
-            />
+            {/* Scroll after the page finishes loading */}
 
-            <Route
-              path="/data-analytics/academic"
-              element={<AcademicDataPage />}
-            />
+            <ScrollToTop />
 
-
-            {/* Coming Soon */}
-
-            <Route
-              path="/coming-soon"
-              element={<ComingSoonPage />}
-            />
-
-
-            {/* Unknown URLs */}
-
-            <Route
-              path="*"
-              element={<Navigate to="/" replace />}
-            />
-
-          </Routes>
+          </Suspense>
 
         </div>
 

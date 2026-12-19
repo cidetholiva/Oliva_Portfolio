@@ -23,7 +23,8 @@ interface ArchiveProps {
   setActiveId: (id: string) => void;
 }
 
-// Original animated project covers
+/* Animated project covers */
+
 const animatedCovers: Record<string, string> = {
   dreamscape:
     'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/3a99dc3e-6cd9-457c-a966-47790bab898e_rw_1920.gif?h=5bfcdae4e4d7f477a71edc17e6de10e8',
@@ -34,6 +35,9 @@ const animatedCovers: Record<string, string> = {
   p5js:
     'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/343e3e24-5315-41ae-9c60-a4bf5afc6e94_rw_1920.gif?h=d3c714eb3f9bc45a03b105a88eb41bf8',
 };
+
+const VISIBLE_DISTANCE = 4;
+const BUFFER_DISTANCE = 5;
 
 function offsetFor(
   index: number,
@@ -47,6 +51,8 @@ function offsetFor(
     : forward;
 }
 
+/* Animated Cover */
+
 function AnimatedCover({ src }: { src: string }) {
   const [loaded, setLoaded] = useState(false);
 
@@ -55,6 +61,7 @@ function AnimatedCover({ src }: { src: string }) {
       src={src}
       alt=""
       draggable={false}
+      decoding="async"
       onLoad={() => setLoaded(true)}
       onError={() => setLoaded(false)}
       className={`archive-gif ${loaded ? 'is-loaded' : ''}`}
@@ -62,52 +69,64 @@ function AnimatedCover({ src }: { src: string }) {
   );
 }
 
+/* Project Cover */
+
 function CoverFace({
   project,
-  active = false,
-  reducedMotion = false,
+  priority = false,
+  playAnimation = false,
 }: {
   project: ArchiveProject;
-  active?: boolean;
-  reducedMotion?: boolean;
+  priority?: boolean;
+  playAnimation?: boolean;
 }) {
   const gif = animatedCovers[project.id];
 
   return (
     <div className="archive-face">
+
       <ImageWithFallback
+        key={project.image}
         src={project.image}
         alt=""
         className="archive-image"
-        loading={active ? 'eager' : 'lazy'}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchPriority={priority ? 'high' : 'low'}
         decoding="async"
         draggable={false}
       />
 
-      {active && gif && !reducedMotion && (
+      {playAnimation && gif && (
         <AnimatedCover key={gif} src={gif} />
       )}
+
     </div>
   );
 }
+
+/* Main Archive Component */
 
 export function ProjectArchive({
   projects,
   activeId,
   setActiveId,
 }: ArchiveProps) {
+
   const activeIndex = Math.max(
     0,
-    projects.findIndex(
-      project => project.id === activeId
-    )
+    projects.findIndex(project => project.id === activeId)
   );
 
   const current = projects[activeIndex];
+  const currentId = current?.id;
+  const hasProjects = projects.length > 0;
 
   const stageRef = useRef<HTMLDivElement>(null);
   const activeRef = useRef(activeIndex);
   const suppressClickUntil = useRef(0);
+
+  const dragFrame = useRef<number | null>(null);
+  const dragAmount = useRef(0);
 
   const pointer = useRef<{
     id: number;
@@ -124,14 +143,25 @@ export function ProjectArchive({
       ).matches
   );
 
+  const [inView, setInView] = useState(false);
+
+  const [animatedId, setAnimatedId] =
+    useState<string | null>(null);
+
   activeRef.current = activeIndex;
+
+  /* Reduced Motion Accessibility */
 
   useEffect(() => {
     const media = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     );
 
-    const update = () => setReducedMotion(media.matches);
+    const update = () => {
+      setReducedMotion(media.matches);
+    };
+
+    update();
 
     media.addEventListener('change', update);
 
@@ -140,7 +170,66 @@ export function ProjectArchive({
     };
   }, []);
 
-  const goTo = (index: number) => {
+  /* Detect when the carousel is visible */
+
+  useEffect(() => {
+    const stage = stageRef.current;
+
+    if (!stage) return;
+
+    if (!('IntersectionObserver' in window)) {
+      setInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInView(entry.isIntersecting);
+      },
+      { threshold: 0 }
+    );
+
+    observer.observe(stage);
+
+    return () => observer.disconnect();
+
+  }, [hasProjects]);
+
+  /* Only load GIFs after the selection settles */
+
+  useEffect(() => {
+    setAnimatedId(null);
+
+    if (
+      !inView ||
+      reducedMotion ||
+      !currentId ||
+      !animatedCovers[currentId]
+    ) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      setAnimatedId(currentId);
+    }, 450);
+
+    return () => window.clearTimeout(timer);
+
+  }, [currentId, inView, reducedMotion]);
+
+  /* Clean up pending drag animations */
+
+  useEffect(() => {
+    return () => {
+      if (dragFrame.current !== null) {
+        cancelAnimationFrame(dragFrame.current);
+      }
+    };
+  }, []);
+
+  /* Project Navigation */
+
+  function goTo(index: number) {
     if (!projects.length) return;
 
     const normalized =
@@ -150,13 +239,14 @@ export function ProjectArchive({
     activeRef.current = normalized;
 
     setActiveId(projects[normalized].id);
-  };
+  }
 
-  const step = (direction: number) => {
+  function step(direction: number) {
     goTo(activeRef.current + direction);
-  };
+  }
 
-  // Horizontal trackpad scrolling
+  /* Horizontal Trackpad Scrolling */
+
   useEffect(() => {
     const stage = stageRef.current;
 
@@ -167,6 +257,7 @@ export function ProjectArchive({
     let lastStep = 0;
 
     function handleWheel(event: WheelEvent) {
+
       const delta =
         Math.abs(event.deltaX) > Math.abs(event.deltaY)
           ? event.deltaX
@@ -186,18 +277,19 @@ export function ProjectArchive({
 
       lastWheel = now;
 
-      accumulated +=
-        delta *
-        (event.deltaMode === 1
+      accumulated += delta * (
+        event.deltaMode === 1
           ? 16
           : event.deltaMode === 2
             ? 80
-            : 1);
+            : 1
+      );
 
       if (
         Math.abs(accumulated) >= 40 &&
         now - lastStep > 190
       ) {
+
         const direction = Math.sign(accumulated);
 
         const index =
@@ -224,12 +316,15 @@ export function ProjectArchive({
     return () => {
       stage.removeEventListener('wheel', handleWheel);
     };
+
   }, [projects, setActiveId]);
 
-  // Keyboard navigation
+  /* Keyboard Navigation */
+
   function onKeyDown(
     event: KeyboardEvent<HTMLDivElement>
   ) {
+
     if (
       event.key === 'ArrowRight' ||
       event.key === 'ArrowLeft'
@@ -237,23 +332,25 @@ export function ProjectArchive({
       event.preventDefault();
 
       step(event.key === 'ArrowRight' ? 1 : -1);
-    }
 
-    if (event.key === 'Home') {
+    } else if (event.key === 'Home') {
+
       event.preventDefault();
       goTo(0);
-    }
 
-    if (event.key === 'End') {
+    } else if (event.key === 'End') {
+
       event.preventDefault();
       goTo(projects.length - 1);
     }
   }
 
-  // Drag and swipe interaction
+  /* Drag and Swipe */
+
   function onPointerDown(
     event: PointerEvent<HTMLDivElement>
   ) {
+
     if (
       !event.isPrimary ||
       event.button !== 0 ||
@@ -275,6 +372,7 @@ export function ProjectArchive({
   function onPointerMove(
     event: PointerEvent<HTMLDivElement>
   ) {
+
     const start = pointer.current;
 
     if (!start || start.id !== event.pointerId) return;
@@ -292,6 +390,7 @@ export function ProjectArchive({
     }
 
     if (!start.dragging && Math.abs(dx) > 10) {
+
       start.dragging = true;
 
       if (event.pointerType === 'mouse') {
@@ -304,15 +403,25 @@ export function ProjectArchive({
     }
 
     if (start.dragging) {
-      const movement = Math.max(
+
+      dragAmount.current = Math.max(
         -150,
         Math.min(150, dx * 0.55)
       );
 
-      event.currentTarget.style.setProperty(
-        '--drag',
-        `${movement}px`
-      );
+      if (dragFrame.current === null) {
+
+        dragFrame.current = requestAnimationFrame(() => {
+
+          stageRef.current?.style.setProperty(
+            '--drag',
+            `${dragAmount.current}px`
+          );
+
+          dragFrame.current = null;
+
+        });
+      }
 
       event.preventDefault();
     }
@@ -322,11 +431,19 @@ export function ProjectArchive({
     event: PointerEvent<HTMLDivElement>,
     cancelled = false
   ) {
+
     const start = pointer.current;
 
     if (!start || start.id !== event.pointerId) return;
 
     pointer.current = null;
+
+    if (dragFrame.current !== null) {
+      cancelAnimationFrame(dragFrame.current);
+      dragFrame.current = null;
+    }
+
+    dragAmount.current = 0;
 
     event.currentTarget.style.setProperty(
       '--drag',
@@ -336,10 +453,12 @@ export function ProjectArchive({
     delete event.currentTarget.dataset.dragging;
 
     if (start.dragging) {
+
       suppressClickUntil.current =
         performance.now() + 400;
 
       if (!cancelled) {
+
         const dx = event.clientX - start.x;
 
         if (Math.abs(dx) > 35) {
@@ -367,7 +486,9 @@ export function ProjectArchive({
 
   return (
     <div className="archive">
+
       <div className="archive-viewport">
+
         <div
           ref={stageRef}
           className="archive-stage"
@@ -376,15 +497,11 @@ export function ProjectArchive({
           aria-label="Project gallery. Use the arrow keys to browse."
           tabIndex={0}
           onKeyDown={onKeyDown}
-          onDragStart={event =>
-            event.preventDefault()
-          }
+          onDragStart={event => event.preventDefault()}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={event => finishDrag(event)}
-          onPointerCancel={event =>
-            finishDrag(event, true)
-          }
+          onPointerCancel={event => finishDrag(event, true)}
           onLostPointerCapture={event => {
             if (event.target === event.currentTarget) {
               finishDrag(event, true);
@@ -408,7 +525,9 @@ export function ProjectArchive({
             }
           }}
         >
+
           {projects.map((project, index) => {
+
             const offset = offsetFor(
               index,
               activeIndex,
@@ -416,10 +535,16 @@ export function ProjectArchive({
             );
 
             const distance = Math.abs(offset);
+
+            /* Do not mount distant, hidden cards */
+
+            if (distance > BUFFER_DISTANCE) return null;
+
             const active = distance === 0;
-            const visible = distance <= 4;
+            const visible = distance <= VISIBLE_DISTANCE;
 
             const style = {
+
               '--shift': `${
                 active
                   ? 0
@@ -453,6 +578,7 @@ export function ProjectArchive({
                   ),
 
               zIndex: 10 - distance,
+
             } as CSSProperties;
 
             return (
@@ -466,20 +592,30 @@ export function ProjectArchive({
                 style={style}
                 aria-hidden={!visible || undefined}
               >
+
                 {active ? (
+
                   <Link
                     to={project.link}
                     className="archive-cover"
                     draggable={false}
                     aria-label={`Open ${project.title}`}
                   >
+
                     <CoverFace
                       project={project}
-                      active
-                      reducedMotion={reducedMotion}
+                      priority={inView}
+                      playAnimation={
+                        inView &&
+                        !reducedMotion &&
+                        animatedId === project.id
+                      }
                     />
+
                   </Link>
+
                 ) : (
+
                   <button
                     type="button"
                     className="archive-cover"
@@ -489,38 +625,49 @@ export function ProjectArchive({
                     aria-label={`Select ${project.title}`}
                     title={project.title}
                   >
+
                     <CoverFace project={project} />
+
                   </button>
+
                 )}
 
-                {/* Mirrored glass reflection */}
+                {/* Lightweight Static Reflection */}
+
                 {active && (
                   <div
                     className="archive-reflection"
                     aria-hidden="true"
                   >
+
                     <CoverFace
                       project={project}
-                      active
-                      reducedMotion={reducedMotion}
+                      priority={inView}
                     />
+
                   </div>
                 )}
+
               </div>
             );
           })}
+
         </div>
       </div>
 
-      {/* Information changes with the focused card */}
+      {/* Active Project Information */}
+
       <div className="archive-information">
+
         <div
           key={current.id}
           className="archive-summary"
           aria-live="polite"
           aria-atomic="true"
         >
+
           <div className="archive-project-heading">
+
             <p className="archive-project-meta">
               {current.categories[0]}
               {yearLabel ? ` / ${yearLabel}` : ''}
@@ -529,26 +676,37 @@ export function ProjectArchive({
             <h3 className="archive-project-title">
               {current.title}
             </h3>
+
           </div>
 
           <div className="archive-project-description">
+
             <p>{current.description}</p>
 
             <Link
               to={current.link}
               className="archive-case-link"
             >
+
               View project
+
               <ArrowUpRight
                 size={16}
                 aria-hidden="true"
               />
+
             </Link>
+
           </div>
+
         </div>
 
+        {/* Navigation Arrows */}
+
         {projects.length > 1 && (
+
           <div className="archive-navigation">
+
             <button
               type="button"
               className="archive-arrow"
@@ -559,9 +717,13 @@ export function ProjectArchive({
             </button>
 
             <span className="archive-position">
+
               {String(activeIndex + 1).padStart(2, '0')}
+
               {' / '}
+
               {String(projects.length).padStart(2, '0')}
+
             </span>
 
             <button
@@ -572,9 +734,13 @@ export function ProjectArchive({
             >
               <ArrowRight size={19} />
             </button>
+
           </div>
+
         )}
+
       </div>
+
     </div>
   );
 }

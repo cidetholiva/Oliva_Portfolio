@@ -17,7 +17,6 @@
   scroll-margin-top: 100px;
 }
 
-/* Wider gallery */
 .work-section > .max-w-7xl {
   max-width: 1500px;
 }
@@ -58,7 +57,6 @@
   outline-offset: 4px;
 }
 
-
 /* =========================================
    VIEW SWITCHER
 ========================================= */
@@ -96,7 +94,8 @@
   font-size: 0.82rem;
   white-space: nowrap;
 
-  transition: color 200ms ease,
+  transition:
+    color 200ms ease,
     border-color 200ms ease;
 }
 
@@ -108,7 +107,6 @@
 .work-section .work-mode:hover {
   color: var(--work-accent);
 }
-
 
 /* =========================================
    CATEGORY FILTERS
@@ -138,7 +136,6 @@
 
 .work-section .work-category {
   position: relative;
-
   padding: 7px 0;
 
   border: none;
@@ -179,7 +176,6 @@
   transform: scaleX(1);
 }
 
-
 /* =========================================
    YEAR FILTER
 ========================================= */
@@ -213,9 +209,8 @@
   color-scheme: dark;
 }
 
-
 /* =========================================
-   3D PROJECT GALLERY
+   OPTIMIZED 3D PROJECT GALLERY
 ========================================= */
 
 .archive {
@@ -227,7 +222,6 @@
 }
 
 .archive-stage {
-  /* Larger centered artwork */
   --card-width: min(56cqw, 780px);
   --card-height: calc(var(--card-width) * 0.5625);
   --stage-top: clamp(32px, 5cqw, 65px);
@@ -282,6 +276,9 @@
     visibility 380ms ease;
 }
 
+/* Only request extra rendering layers while dragging */
+
+.archive-stage[data-dragging="true"]
 .archive-card:not(.is-outside) {
   will-change: transform;
 }
@@ -299,7 +296,6 @@
 .archive-card.is-active {
   opacity: 1;
 }
-
 
 /* =========================================
    PROJECT ARTWORK
@@ -334,8 +330,6 @@
 
   box-shadow:
     0 10px 28px rgba(65, 27, 48, 0.12);
-
-  transition: filter 300ms ease;
 }
 
 .dark .archive-face {
@@ -364,6 +358,9 @@
 
   opacity: 0;
 
+  object-fit: contain;
+  background: #181419;
+
   transition: opacity 300ms ease;
 }
 
@@ -371,18 +368,28 @@
   opacity: 1;
 }
 
-/* Frame other formats without stretching artwork */
-.archive-gif {
-  object-fit: contain;
-  background: #181419;
+/* Lightweight darkening overlay */
+
+.archive-card:not(.is-active) .archive-face::before {
+  content: '';
+
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  background: #000;
+
+  opacity: calc(
+    1 - var(--card-brightness, 1)
+  );
+
+  pointer-events: none;
+
+  transition: opacity 250ms ease;
 }
 
-/* Darken the surrounding project cards slightly */
-.archive-card:not(.is-active) .archive-face {
-  filter: brightness(var(--card-brightness));
-}
+/* Soft fade at the bottom of surrounding cards */
 
-/* Soft fade near the bottom of the side cards */
 .archive-card:not(.is-active) .archive-face::after {
   content: '';
 
@@ -398,15 +405,9 @@
   pointer-events: none;
 }
 
-.archive-card:not(.is-active):hover .archive-face {
-  filter: brightness(1);
-  cursor: pointer;
+.archive-card:not(.is-active):hover .archive-face::before {
+  opacity: 0;
 }
-
-.archive-card.is-active .archive-cover:hover .archive-face {
-  filter: brightness(1.035);
-}
-
 
 /* =========================================
    MIRRORED GLASS REFLECTION
@@ -424,7 +425,6 @@
   transform: scaleY(-1);
 
   opacity: 0.32;
-  filter: blur(0.8px);
 
   pointer-events: none;
 
@@ -460,7 +460,6 @@
     opacity: 0.32;
   }
 }
-
 
 /* =========================================
    ACTIVE PROJECT INFORMATION
@@ -562,9 +561,8 @@
   }
 }
 
-
 /* =========================================
-   MINIMAL PROJECT NAVIGATION
+   PROJECT NAVIGATION
 ========================================= */
 
 .archive-navigation {
@@ -611,7 +609,6 @@
   color: var(--work-accent);
 }
 
-
 /* =========================================
    EMPTY FILTER RESULTS
 ========================================= */
@@ -630,7 +627,6 @@
   text-decoration: underline;
 }
 
-
 /* =========================================
    TIMELINE VIEW
 ========================================= */
@@ -644,7 +640,10 @@
 
 .timeline-group {
   display: grid;
-  grid-template-columns: minmax(92px, 130px) 1fr;
+
+  grid-template-columns:
+    minmax(92px, 130px) 1fr;
+
   gap: 20px;
 }
 
@@ -746,12 +745,12 @@
   color: var(--work-accent);
 }
 
-
 /* =========================================
    TABLET RESPONSIVENESS
 ========================================= */
 
 @media (max-width: 950px) {
+
   .archive-information {
     grid-template-columns: 1fr;
     gap: 18px;
@@ -770,12 +769,12 @@
   }
 }
 
-
 /* =========================================
    MOBILE RESPONSIVENESS
 ========================================= */
 
 @media (max-width: 720px) {
+
   .work-section {
     padding-left: 18px;
     padding-right: 18px;
@@ -877,21 +876,17 @@
   }
 }
 
-
 /* =========================================
    ACCESSIBILITY
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+
   .work-section *,
   .work-section *::before,
   .work-section *::after {
     transition: none !important;
     animation: none !important;
     scroll-behavior: auto !important;
-  }
-
-  .archive-reflection {
-    filter: none;
   }
 }
