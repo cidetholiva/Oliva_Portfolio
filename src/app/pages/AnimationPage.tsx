@@ -1,146 +1,384 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
-import { ImageWithFallback } from '../components/figma/ImageWithFallback';
+import { useRef, useState, type PointerEvent } from 'react';
+import { Play } from 'lucide-react';
 
-export function AnimationPage() {
-  const projects = [
-    {
-      title: 'What was that?',
-      overview: 'This animation video was inspired by the doodles I usually draw. I wanted to bring them to life and use sounds you don\'t normally associate to the actions my characters performed. For example, in the corn scene, the sound made is from laser guns shooting but I imagined it as someone eating corn.',
-      tools: 'Procreate, Illustrator, Free Sounds',
-      learned: 'Mastered the 12 principles of animation, explored easing curves and their emotional impact, and learned to create perfect loops through careful timing and reversible motion.',
-      image: 'https://images.unsplash.com/photo-1756908992987-54c948949b32?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxtb3Rpb24lMjBkZXNpZ24lMjBhbmltYXRpb258ZW58MXx8fHwxNzY2NDg5MjYzfDA&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
-      videoUrl: 'https://www.youtube.com/embed/B_nbXn532aI',
-    },
-    {
-      title: 'Alone With My Feelings',
-      overview: 'In this mixed media animation, my characters are a bit more defined. The main character is drawn in different styles but it follows the same storyline. The girl, who we see coming home and to do her homework falls asleep on her computer. The following scenes are what happens in her dreams. The two little stars represent the emotions; anxiety and tiredness.',
-      tools: 'Procreate, Illustrator, Free Sounds',
-      learned: 'Discovered techniques for morphing photography and 2D animation drawings to create a mixed media video.',
-      image: 'https://images.unsplash.com/photo-1639431682289-72b9ebb75895?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxnZW5lcmF0aXZlJTIwYXJ0JTIwY29kaW5nfGVufDF8fHx8MTc2NjQ4OTI2Mnww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral',
-      videoUrl: 'https://www.youtube.com/embed/2EQfugpWC2Y',
-    },
-  ];
+import { ProjectTools } from '../components/ProjectTools';
 
-  const [currentIndex, setCurrentIndex] = useState(0);
+import {
+  BackToMyWork,
+  ProjectNavigation,
+} from '../components/ProjectNavigation';
 
-  const nextSlide = () => {
-    setCurrentIndex((currentIndex + 1) % projects.length);
-  };
 
-  const prevSlide = () => {
-    setCurrentIndex((currentIndex - 1 + projects.length) % projects.length);
-  };
+type AnimationCaseStudyProps = {
+  title: string;
+  description: string;
+  videoId: string;
+  tags: string[];
+  overview: string;
+  learned: string;
+};
+
+
+const paragraph =
+  'text-base md:text-lg leading-relaxed text-gray-700 dark:text-gray-300';
+
+const sectionTitle =
+  'text-2xl md:text-3xl font-bold tracking-tight text-gray-900 dark:text-white';
+
+const backButton =
+  'inline-flex items-center gap-2 mb-8 px-5 py-3 rounded-full bg-white/50 dark:bg-white/10 border border-white/40 dark:border-white/20 text-gray-800 dark:text-white hover:scale-105 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-500';
+
+
+/* Video Player */
+
+function AnimationVideo({
+  videoId,
+  title,
+}: {
+  videoId: string;
+  title: string;
+}) {
+
+  const [playing, setPlaying] = useState(false);
+
+  const cursorRef = useRef<HTMLSpanElement>(null);
+
+  const playerRef = useRef<HTMLIFrameElement>(null);
+
+
+  function moveCursor(
+    event: PointerEvent<HTMLButtonElement>
+  ) {
+
+    const bounds =
+      event.currentTarget.getBoundingClientRect();
+
+    const radius = 56;
+
+    const x = Math.max(
+      radius,
+      Math.min(
+        event.clientX - bounds.left,
+        bounds.width - radius
+      )
+    );
+
+    const y = Math.max(
+      radius,
+      Math.min(
+        event.clientY - bounds.top,
+        bounds.height - radius
+      )
+    );
+
+    if (cursorRef.current) {
+
+      cursorRef.current.style.left = `${x}px`;
+
+      cursorRef.current.style.top = `${y}px`;
+
+    }
+  }
+
+
+  function playVideo() {
+
+    setPlaying(true);
+
+    playerRef.current?.focus();
+
+  }
+
 
   return (
-    <section className="min-h-screen pt-32 pb-20 px-6">
-      <div className="max-w-7xl mx-auto">
-        {/* Back Button */}
-        <Link
-          to="/creative-coding"
-          className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full backdrop-blur-xl bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/20 hover:bg-white/50 dark:hover:bg-white/20 transition-all duration-300 text-gray-700 dark:text-gray-300 hover:text-rose-500 dark:hover:text-rose-400"
+
+    <div className="relative w-full aspect-video overflow-hidden rounded-2xl md:rounded-3xl bg-black shadow-xl">
+
+      <iframe
+        ref={playerRef}
+        src={`https://www.youtube.com/embed/${videoId}?playsinline=1${playing ? '&autoplay=1' : ''}`}
+        title={title}
+        className="absolute inset-0 w-full h-full border-0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+        allowFullScreen
+      />
+
+
+      {/* Pink Click to Play Cursor */}
+
+      {!playing && (
+
+        <button
+          type="button"
+          aria-label={`Play ${title}`}
+          onPointerEnter={moveCursor}
+          onPointerMove={moveCursor}
+          onClick={playVideo}
+          className="group/cursor absolute inset-0 z-10 hidden w-full cursor-none border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-rose-500 [@media(hover:hover)_and_(pointer:fine)]:block"
         >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to Creative Coding</span>
-        </Link>
 
-        {/* Page Header */}
-        <div className="mb-16 text-center">
-          <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent mb-4">
-            Animation & Motion
-          </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-            Kinetic typography and motion design explorations
-          </p>
-        </div>
+          <span
+            ref={cursorRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 flex h-28 w-28 -translate-x-1/2 -translate-y-1/2 scale-75 flex-col items-center justify-center gap-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-xl shadow-rose-500/30 opacity-0 transition-[opacity,scale] duration-150 group-hover/cursor:scale-100 group-hover/cursor:opacity-100 group-focus-visible/cursor:scale-100 group-focus-visible/cursor:opacity-100"
+          >
 
-        {/* Carousel Section */}
-        <div className="grid lg:grid-cols-2 gap-8 items-start">
-          {/* Carousel */}
-          <div className="relative backdrop-blur-xl bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/20 rounded-3xl overflow-hidden shadow-xl">
-            <div className={projects[currentIndex].videoUrl ? "aspect-video" : "aspect-square"}>
-              {projects[currentIndex].videoUrl ? (
-                <iframe
-                  src={projects[currentIndex].videoUrl}
-                  title={projects[currentIndex].title}
-                  className="w-full h-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              ) : (
-                <ImageWithFallback
-                  src={projects[currentIndex].image}
-                  alt={projects[currentIndex].title}
-                  className="w-full h-full object-cover"
-                />
-              )}
-            </div>
-            
-            {/* Navigation Buttons */}
-            <button
-              onClick={prevSlide}
-              className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full backdrop-blur-xl bg-white/40 dark:bg-black/40 border border-white/40 dark:border-white/20 hover:bg-white/60 dark:hover:bg-black/60 transition-all flex items-center justify-center text-gray-900 dark:text-white"
-            >
-              <ChevronLeft className="w-6 h-6" />
-            </button>
-            <button
-              onClick={nextSlide}
-              className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full backdrop-blur-xl bg-white/40 dark:bg-black/40 border border-white/40 dark:border-white/20 hover:bg-white/60 dark:hover:bg-black/60 transition-all flex items-center justify-center text-gray-900 dark:text-white"
-            >
-              <ChevronRight className="w-6 h-6" />
-            </button>
+            <Play
+              size={22}
+              fill="currentColor"
+            />
 
-            {/* Dots Indicator */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-              {projects.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentIndex(index)}
-                  className={`w-2 h-2 rounded-full transition-all ${
-                    index === currentIndex
-                      ? 'bg-rose-500 w-8'
-                      : 'bg-white/50 hover:bg-white/70'
-                  }`}
-                />
-              ))}
-            </div>
-          </div>
+            <span className="text-xs font-semibold whitespace-nowrap">
 
-          {/* Project Details */}
-          <div className="backdrop-blur-xl bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/20 rounded-3xl p-8 space-y-6">
-            <div>
-              <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-                {projects[currentIndex].title}
-              </h3>
-              <div className="flex items-center gap-2 text-sm text-rose-500 dark:text-rose-400">
-                <span>{currentIndex + 1} / {projects.length}</span>
-              </div>
-            </div>
+              Click to play
 
-            <div>
-              <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2">Overview</h4>
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                {projects[currentIndex].overview}
-              </p>
-            </div>
+            </span>
 
-            <div>
-              <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2">Tools</h4>
-              <p className="text-gray-700 dark:text-gray-300">
-                {projects[currentIndex].tools}
-              </p>
-            </div>
+          </span>
 
-            <div>
-              <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2">What I Learned</h4>
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                {projects[currentIndex].learned}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+        </button>
+
+      )}
+
+    </div>
+
   );
 }
+
+
+/* Shared Animation Case Study Layout */
+
+export function AnimationCaseStudy({
+  title,
+  description,
+  videoId,
+  tags,
+  overview,
+  learned,
+}: AnimationCaseStudyProps) {
+
+  return (
+
+    <main className="min-h-screen pt-28 md:pt-32 pb-20 px-6 text-gray-900 dark:text-white">
+
+      <div className="max-w-6xl mx-auto">
+
+
+        {/* Back to My Work */}
+
+        <BackToMyWork className={backButton} />
+
+
+        {/* Project Introduction */}
+
+        <header className="mb-8">
+
+          <h1 className="text-5xl md:text-6xl font-bold tracking-tight bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent mb-4">
+
+            {title}
+
+          </h1>
+
+
+          <p className={`${paragraph} max-w-4xl mb-6`}>
+
+            {description}
+
+          </p>
+
+
+          <div className="flex flex-wrap items-center gap-3">
+
+            {tags.map(tag => (
+
+              <span
+                key={tag}
+                className="px-4 py-2 rounded-full bg-rose-400/15 text-rose-600 dark:text-rose-300 text-sm"
+              >
+
+                {tag}
+
+              </span>
+
+            ))}
+
+          </div>
+
+        </header>
+
+
+        {/* Full Width Video */}
+
+        <div className="mb-8">
+
+          <AnimationVideo
+            key={videoId}
+            videoId={videoId}
+            title={title}
+          />
+
+        </div>
+
+
+        {/* Project Details */}
+
+        <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 py-6 border-y border-gray-900/10 dark:border-white/10 mb-12">
+
+
+          {/* Role */}
+
+          <div>
+
+            <dt className="text-sm text-gray-500 dark:text-gray-400 mb-2">
+
+              My Role
+
+            </dt>
+
+            <dd className="font-medium">
+
+              Animator & Illustrator
+
+            </dd>
+
+          </div>
+
+
+          {/* Deliverable */}
+
+          <div>
+
+            <dt className="text-sm text-gray-500 dark:text-gray-400 mb-2">
+
+              Deliverable
+
+            </dt>
+
+            <dd className="font-medium">
+
+              Animated short film
+
+            </dd>
+
+          </div>
+
+
+          {/* Tools */}
+
+          <div>
+
+            <dt className="text-sm text-gray-500 dark:text-gray-400 mb-1">
+
+              Tools
+
+            </dt>
+
+            <dd>
+
+              <ProjectTools
+                tools={[
+                  'Procreate',
+                  'Adobe Illustrator',
+                ]}
+              />
+
+              <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
+
+                Sound effects: Free Sounds
+
+              </p>
+
+            </dd>
+
+          </div>
+
+        </dl>
+
+
+        {/* Case Study Content */}
+
+        <div className="space-y-12">
+
+
+          {/* Overview */}
+
+          <section>
+
+            <h2 className={`${sectionTitle} mb-4`}>
+
+              Overview
+
+            </h2>
+
+            <p className={`${paragraph} max-w-4xl`}>
+
+              {overview}
+
+            </p>
+
+          </section>
+
+
+          {/* What I Learned */}
+
+          <section className="pt-10 border-t border-gray-900/10 dark:border-white/10">
+
+            <h2 className={`${sectionTitle} mb-4`}>
+
+              What I Learned
+
+            </h2>
+
+            <p className={`${paragraph} max-w-4xl`}>
+
+              {learned}
+
+            </p>
+
+          </section>
+
+        </div>
+
+
+        {/* Bottom Navigation */}
+
+        <ProjectNavigation />
+
+      </div>
+
+    </main>
+
+  );
+}
+
+
+/* Alone With My Feelings */
+
+export function AnimationPage() {
+
+  return (
+
+    <AnimationCaseStudy
+
+      title="Alone With My Feelings"
+
+      description="A mixed-media animation exploring anxiety and tiredness through a girl's dreams."
+
+      videoId="2EQfugpWC2Y"
+
+      tags={[
+        '2D Animation',
+        'Mixed Media',
+        'Visual Storytelling',
+      ]}
+
+      overview="In this mixed-media animation, I explored different illustration styles while keeping a consistent character and storyline. The main character comes home to do her homework but falls asleep at her computer. The following scenes take place in her dreams, where two little stars represent anxiety and tiredness."
+
+      learned="I discovered techniques for combining photography with 2D animation and learned how to transition between visual styles while maintaining a cohesive storyline."
+
+    />
+
+  );
+}
+
+export default AnimationPage;

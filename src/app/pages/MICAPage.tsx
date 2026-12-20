@@ -19,6 +19,8 @@ const artwork = (label: string, file: string, hash: string): Artwork => ({
   src: `${cdn}${file}?h=${hash}`,
 });
 
+// MULTIRACIAL HERITAGE MONTH ASSETS
+
 const mhmPalette = [
   '#F62AFA',
   '#4C0775',
@@ -204,6 +206,53 @@ const beanies = [
   ),
 ];
 
+// LATINE HERITAGE MONTH ASSETS
+
+const latinePalette = [
+  '#48327F',
+  '#1E1524',
+  '#E1931D',
+  '#AD254C',
+];
+
+const latineFinalPoster = artwork(
+  'Final poster',
+  '6d741b84-c028-46d8-8962-de7697a779cf_rw_600.jpg',
+  'afc67dfd1a49b07e024c8700661400e3'
+);
+
+const latineProcess = [
+  artwork(
+    'Rough draft',
+    'd5457cd3-0bad-4792-915a-8928259fc440_rw_600.jpg',
+    '3198caa734c86c032e29f1e12cf18aa5'
+  ),
+  artwork(
+    'Procreate drawing timelapse',
+    'c0911871-a66e-4c10-932b-20bb0c102894_rw_600.gif',
+    'ea72df1cf46f07a7af2579a16214cbaa'
+  ),
+  artwork(
+    'Final illustration',
+    'ac52d18e-14e3-4748-8b3f-0ce08799f6af_rw_600.PNG',
+    '3905978c59ec79611132a513706b7e51'
+  ),
+];
+
+const latineCharacters = artwork(
+  'Hand-drawn dancing couples',
+  '484c9ae4-5014-4f0e-ac11-6c6a28edeee7_rw_600.PNG',
+  '562dcc30608465ab51222ab98489d0c2'
+);
+
+const latineFruit = artwork(
+  'Hand-drawn fruit sticker artwork',
+  '6eca9171-34da-4335-9400-ee540865b514_rw_600.PNG',
+  '0a034c6949bb02cf5c72a63f8be4781c'
+);
+
+// SHARED STYLES
+
 const sectionTitle =
   'text-3xl md:text-4xl font-semibold tracking-tight text-gray-900 dark:text-white';
 
@@ -308,6 +357,8 @@ const artworkStyles = `
   }
 `;
 
+// IMAGE COMPONENT
+
 function ArtworkCard({
   artwork,
   frame = 'natural',
@@ -351,7 +402,9 @@ function ArtworkCard({
           <Dialog.Overlay className="fixed inset-0 z-[200] bg-black/85 backdrop-blur-sm" />
 
           <Dialog.Content className="fixed left-1/2 top-1/2 z-[201] w-[94vw] max-w-[1400px] -translate-x-1/2 -translate-y-1/2 rounded-xl bg-neutral-950 text-white shadow-2xl outline-none">
+
             <div className="flex items-center justify-between gap-4 px-4 py-3">
+
               <Dialog.Title className="text-sm sm:text-base font-medium">
                 {artwork.label}
               </Dialog.Title>
@@ -370,6 +423,7 @@ function ArtworkCard({
                   <X size={24} aria-hidden="true" />
                 </button>
               </Dialog.Close>
+
             </div>
 
             <div className="flex h-[76dvh] items-center justify-center overflow-hidden px-2 pb-3 sm:px-4 sm:pb-4">
@@ -379,12 +433,15 @@ function ArtworkCard({
                 className="h-full w-full object-contain"
               />
             </div>
+
           </Dialog.Content>
         </Dialog.Portal>
       </Dialog.Root>
     </figure>
   );
 }
+
+// COLOR PALETTE COMPONENT
 
 function Palette({ colors }: { colors: string[] }) {
   return (
@@ -404,6 +461,8 @@ function Palette({ colors }: { colors: string[] }) {
     </div>
   );
 }
+
+// CAMPAIGN INFORMATION COMPONENT
 
 function CampaignInfo({
   role = 'Graphic Designer',
@@ -443,14 +502,18 @@ function CampaignInfo({
   );
 }
 
+// TYPOGRAPHY COMPONENT
+
 function TypographyCard() {
   return (
     <div className="rounded-lg p-7 bg-[#E9E0F9] text-[#321657]">
+
       <h4 className="text-base font-semibold mb-4">
         Typography
       </h4>
 
       <dl className="divide-y divide-black/15">
+
         <div className="pb-4">
           <dt className="text-xs font-semibold uppercase tracking-wide">
             Title lettering
@@ -479,10 +542,13 @@ function TypographyCard() {
             Compact event information and campaign details.
           </dd>
         </div>
+
       </dl>
     </div>
   );
 }
+
+// IMAGE GRID COMPONENT
 
 function ArtworkGrid({
   items,
@@ -494,9 +560,7 @@ function ArtworkGrid({
   frame?: ArtworkFrame;
 }) {
   return (
-    <div
-      className={`grid ${columns} gap-4 md:gap-5 items-start`}
-    >
+    <div className={`grid ${columns} gap-4 md:gap-5 items-start`}>
       {items.map(item => (
         <ArtworkCard
           key={item.label}
@@ -507,6 +571,8 @@ function ArtworkGrid({
     </div>
   );
 }
+
+// MAIN MICA PAGE
 
 export function MICAPage() {
   const [activeCampaign, setActiveCampaign] = useState(
@@ -529,6 +595,7 @@ export function MICAPage() {
 
   return (
     <main className="min-h-screen pt-28 md:pt-32 pb-20 px-6 text-gray-900 dark:text-white">
+
       <style>{artworkStyles}</style>
 
       <div className="max-w-6xl mx-auto">
@@ -546,6 +613,7 @@ export function MICAPage() {
         {/* PAGE HEADER */}
 
         <header className="mb-12">
+
           <p className={`${muted} mb-3`}>
             STAMP Marketing & Communications · 2026
           </p>
@@ -591,14 +659,16 @@ export function MICAPage() {
               </a>
             ))}
           </nav>
+
         </header>
 
-        {/* MULTIRACIAL HERITAGE MONTH */}
+        {/* CAMPAIGN 1 — MULTIRACIAL HERITAGE MONTH */}
 
         <section
           id="multidimensional-me"
           className="scroll-mt-28 space-y-9"
         >
+
           <div>
             <h2 className={`${sectionTitle} mb-3`}>
               Multidimensional Me
@@ -621,9 +691,11 @@ export function MICAPage() {
           {/* FINAL DESIGN */}
 
           <section className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-7 md:gap-12 items-start">
+
             <ArtworkCard artwork={finalDesign} />
 
             <div className="lg:pt-3">
+
               <h3 className="text-2xl md:text-3xl font-semibold tracking-tight mb-4">
                 Final design
               </h3>
@@ -663,6 +735,7 @@ export function MICAPage() {
                   Merchandise — stickers, beanie, pen &amp; bookmark
                 </li>
               </ul>
+
             </div>
           </section>
 
@@ -674,6 +747,7 @@ export function MICAPage() {
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+
               <TypographyCard />
 
               <div>
@@ -683,6 +757,7 @@ export function MICAPage() {
 
                 <Palette colors={mhmPalette} />
               </div>
+
             </div>
           </section>
 
@@ -691,6 +766,7 @@ export function MICAPage() {
           <section
             className={`border-t ${divider} pt-10 md:pt-14 space-y-7`}
           >
+
             <div>
               <h3 className="text-2xl md:text-3xl font-semibold tracking-tight mb-3">
                 Client mood board
@@ -729,6 +805,7 @@ export function MICAPage() {
               columns="grid-cols-2 md:grid-cols-5"
               frame="portrait"
             />
+
           </section>
 
           {/* DESIGN EXPLORATIONS */}
@@ -736,6 +813,7 @@ export function MICAPage() {
           <section
             className={`border-t ${divider} pt-10 md:pt-14 space-y-7`}
           >
+
             <div>
               <h3 className="text-2xl md:text-3xl font-semibold tracking-tight mb-3">
                 Initial design explorations
@@ -775,6 +853,7 @@ export function MICAPage() {
                 />
               ))}
             </div>
+
           </section>
 
           {/* MERCHANDISE */}
@@ -782,6 +861,7 @@ export function MICAPage() {
           <section
             className={`border-t ${divider} pt-10 md:pt-14 space-y-9`}
           >
+
             <div>
               <h3 className="text-2xl md:text-3xl font-semibold tracking-tight mb-3">
                 Merchandise
@@ -798,6 +878,7 @@ export function MICAPage() {
             {/* STICKER */}
 
             <section>
+
               <h4 className="text-xl font-semibold mb-3">
                 Sticker
               </h4>
@@ -807,20 +888,21 @@ export function MICAPage() {
                 columns="grid-cols-1 sm:grid-cols-2"
                 frame="landscape"
               />
+
             </section>
 
             {/* BOOKMARK */}
 
             <section>
+
               <h4 className="text-xl font-semibold mb-3">
                 Bookmark
               </h4>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 items-center">
 
-                {/* Front and back artwork */}
-
                 <div className="mx-auto grid w-full max-w-sm grid-cols-2 gap-4 items-start">
+
                   {bookmarks
                     .slice(0, 2)
                     .map((item, index) => (
@@ -828,24 +910,27 @@ export function MICAPage() {
                         key={item.label}
                         className="min-w-0"
                       >
+
                         <ArtworkCard artwork={item} />
 
                         <p className="mt-2 text-center text-sm text-gray-500 dark:text-gray-400">
                           {index === 0 ? 'Front' : 'Back'}
                         </p>
+
                       </div>
                     ))}
+
                 </div>
 
-                {/* Bookmark presentation */}
-
                 <ArtworkCard artwork={bookmarks[2]} />
+
               </div>
             </section>
 
             {/* PEN */}
 
             <section>
+
               <h4 className="text-xl font-semibold mb-3">
                 Pen
               </h4>
@@ -859,8 +944,6 @@ export function MICAPage() {
                 the final size.
               </p>
 
-              {/* Initial design and drawn concept */}
-
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5 items-center">
                 {penConcepts.map(item => (
                   <ArtworkCard
@@ -872,9 +955,8 @@ export function MICAPage() {
                 ))}
               </div>
 
-              {/* Final pen photos with rounded corners */}
-
               <div className="mt-10 md:mt-14 grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-5 items-center">
+
                 {penPhotos.map((item, index) => (
                   <div
                     key={item.label}
@@ -883,6 +965,7 @@ export function MICAPage() {
                       aspectRatio: '1 / 1',
                     }}
                   >
+
                     <div
                       style={{
                         width:
@@ -892,16 +975,20 @@ export function MICAPage() {
                         clipPath: 'inset(0 round 12px)',
                       }}
                     >
+
                       <ArtworkCard artwork={item} />
+
                     </div>
                   </div>
                 ))}
+
               </div>
             </section>
 
             {/* BEANIE */}
 
             <section>
+
               <h4 className="text-xl font-semibold mb-3">
                 Beanie
               </h4>
@@ -913,6 +1000,7 @@ export function MICAPage() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-5 items-center">
+
                 {beanies.map((item, index) => (
                   <ArtworkCard
                     key={item.label}
@@ -923,43 +1011,242 @@ export function MICAPage() {
                     }
                   />
                 ))}
+
               </div>
             </section>
+
           </section>
         </section>
 
-        {/* LATINE HERITAGE MONTH */}
+        {/* CAMPAIGN 2 — LATINE HERITAGE MONTH */}
 
         <section
           id="latine-heritage-month"
           className={`mt-20 md:mt-24 pt-12 scroll-mt-28 space-y-9 border-t ${divider}`}
         >
+
+          {/* CAMPAIGN OVERVIEW */}
+
           <div>
+
             <h2 className={`${sectionTitle} mb-3`}>
               Latine Heritage Month
             </h2>
 
-            <p className={`${paragraph} max-w-3xl`}>
-              When funding for design support was no
-              longer available through MICA, I volunteered
-              my time to create the Coalition of Latine Orgs'
-              Latine Heritage Month campaign. I wanted to
-              support the community and celebrate the
-              diversity of Latine identities.
+            <p className="text-base font-medium text-gray-600 dark:text-gray-400 mb-3">
+              Coalition of Latine Orgs
             </p>
+
+            <p className={`${paragraph} max-w-3xl`}>
+              When MICA no longer had funding to support
+              the Coalition of Latine Orgs' campaign,
+              I volunteered my time to design the visual
+              identity for Latine Heritage Month. I wanted
+              to give back to the community and create
+              something that celebrated the diversity
+              of Latine identities.
+            </p>
+
           </div>
 
           <CampaignInfo
             role="Volunteer Graphic Designer"
             date="September–October 2026"
-            deliverables="Digital signage, stickers & social media"
+            deliverables="Poster design, digital signage, stickers & social media"
             tools={[
               'Adobe Illustrator',
               'Procreate',
             ]}
           />
 
-          {/* Latine Heritage Month artwork goes here */}
+          {/* FINAL DESIGN */}
+
+          <section className="grid grid-cols-1 lg:grid-cols-[1.2fr_1fr] gap-7 md:gap-12 items-start">
+
+            <ArtworkCard artwork={latineFinalPoster} />
+
+            <div className="lg:pt-3">
+
+              <h3 className="text-2xl md:text-3xl font-semibold tracking-tight mb-4">
+                Final design
+              </h3>
+
+              {/* BILINGUAL CAMPAIGN THEME */}
+
+              <h4 className="text-base font-semibold mb-2">
+                The theme
+              </h4>
+
+              <blockquote className="border-l-4 border-[#E1931D] pl-4 mb-5">
+
+                <p className="text-lg md:text-xl font-semibold leading-snug">
+                  “We are the fruit of our roots, made in Latin America.”
+                </p>
+
+                <p
+                  lang="es"
+                  className="mt-2 text-sm md:text-base italic text-gray-600 dark:text-gray-300"
+                >
+                  “Somos el fruto de nuestras raíces,
+                  hecho en Latinoamérica.”
+                </p>
+
+              </blockquote>
+
+              {/* DESIGN APPROACH */}
+
+              <p className={paragraph}>
+                The client wanted a hand-drawn illustration
+                of people dancing. I brought the theme to
+                life through a lively community scene,
+                illustrating the artwork by hand in Procreate
+                and refining the poster in Illustrator through
+                several rounds of client feedback. I framed
+                the illustration with a traditional lace
+                border to bring the composition together
+                and connect it to the campaign's cultural roots.
+              </p>
+
+              {/* DELIVERABLES */}
+
+              <h4 className="text-base font-semibold mt-7 mb-3">
+                Deliverables
+              </h4>
+
+              <ul className="list-disc space-y-2 pl-5 text-sm md:text-base leading-relaxed text-gray-700 dark:text-gray-300">
+
+                <li>Original hand-drawn illustration</li>
+
+                <li>Poster design and digital signage</li>
+
+                <li>Social media assets</li>
+
+                <li>Fruit sticker designs</li>
+
+              </ul>
+
+              {/* COLOR PALETTE */}
+
+              <h4 className="text-base font-semibold mt-7 mb-3">
+                Color palette
+              </h4>
+
+              <Palette colors={latinePalette} />
+
+            </div>
+
+          </section>
+
+          {/* ILLUSTRATION PROCESS */}
+
+          <section
+            className={`border-t ${divider} pt-10 md:pt-14 space-y-7`}
+          >
+
+            <div>
+
+              <h3 className="text-2xl md:text-3xl font-semibold tracking-tight mb-3">
+                Illustration process
+              </h3>
+
+              <p className={`${paragraph} max-w-3xl`}>
+                I started with a rough sketch, then
+                developed the characters, colors and
+                details in Procreate. The timelapse
+                shows how the illustration came together,
+                from the initial composition to the
+                finished artwork.
+              </p>
+
+            </div>
+
+            {/* ROUGH DRAFT, TIMELAPSE AND FINAL DRAWING */}
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-5 items-start">
+
+              {latineProcess.map(item => (
+                <ArtworkCard
+                  key={item.label}
+                  artwork={item}
+                  frame="portrait"
+                  fit="contain"
+                />
+              ))}
+
+            </div>
+
+          </section>
+
+          {/* REPRESENTATION AND CLIENT FEEDBACK */}
+
+          <section
+            className={`border-t ${divider} pt-10 md:pt-14 space-y-7`}
+          >
+
+            <div>
+
+              <h3 className="text-2xl md:text-3xl font-semibold tracking-tight mb-3">
+                Representation and client feedback
+              </h3>
+
+              <p className={`${paragraph} max-w-3xl`}>
+                One day before the event, after the
+                artwork was already completed, the
+                client asked for greater diversity in
+                the characters. I adjusted skin tones
+                and reworked one of the dancing couples
+                to depict two men. Making those changes
+                to a finished illustration on such a
+                short timeline was challenging, but I
+                adapted quickly and delivered the revised
+                design on time.
+              </p>
+
+            </div>
+
+            {/* CHARACTER AND FRUIT ILLUSTRATIONS */}
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 items-start">
+
+              <div>
+
+                <h4 className="text-xl font-semibold mb-3">
+                  Character details
+                </h4>
+
+                <ArtworkCard
+                  artwork={latineCharacters}
+                  frame="landscape"
+                  fit="contain"
+                />
+
+              </div>
+
+              <div>
+
+                <h4 className="text-xl font-semibold mb-3">
+                  Fruit sticker designs
+                </h4>
+
+                <ArtworkCard
+                  artwork={latineFruit}
+                  frame="landscape"
+                  fit="contain"
+                />
+
+              </div>
+
+            </div>
+
+            <p className={`${paragraph} max-w-3xl`}>
+              I also hand-drew individual fruits for
+              the stickers, extending the “fruit of
+              our roots” theme beyond the poster
+              into smaller, collectible designs.
+            </p>
+
+          </section>
+
         </section>
 
         {/* PROJECT NAVIGATION */}
@@ -967,6 +1254,7 @@ export function MICAPage() {
         <div className={`mt-16 pt-8 border-t ${divider}`}>
           <ProjectNavigation />
         </div>
+
       </div>
     </main>
   );

@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Check, ChevronDown } from 'lucide-react';
 import * as Select from '@radix-ui/react-select';
 
@@ -36,6 +36,12 @@ const categories: Category[] = [
   ...visibleCategories,
   'All work',
 ];
+
+const defaultCategory: Category = visibleCategories[0] ?? 'All work';
+
+// This flag lives only in the current browser document.
+// React Router navigation keeps it; a browser refresh clears it.
+let hasMountedWorkSection = false;
 
 const years = [
   ...new Set(
@@ -124,37 +130,51 @@ function GlassDropdown({
 }
 
 export function WorkSection() {
-  const [view, setView] = useWorkPreference<View>(
-    'view',
-    'Archive'
-  );
+  // Read the existing preferences for returning from a project.
+  const [navigationView, setNavigationView] =
+    useWorkPreference<View>('view', 'Archive');
 
-  const [category, setCategory] =
-    useWorkPreference<Category>(
-      'category',
-      visibleCategories[0] ?? 'All work'
-    );
+  const [navigationCategory, setNavigationCategory] =
+    useWorkPreference<Category>('category', defaultCategory);
 
-  const [savedYear, setYear] =
+  const [navigationYear, setNavigationYear] =
     useWorkPreference<string>('year', 'all');
 
-  const [selection, setSelection] =
-    useWorkPreference<string>(
-      'selection',
-      archiveProjects[0]?.id ?? ''
-    );
+  const [navigationSelection, setNavigationSelection] =
+    useWorkPreference<string>('selection', '');
 
-  const year =
-    savedYear === 'all' ||
-    years.some((value) => String(value) === savedYear)
-      ? savedYear
-      : 'all';
+  // On a new document (including a browser refresh), use the defaults.
+  // On an in-app return to My Work, restore the last selection and filters.
+  const [view, setView] = useState<View>(() =>
+    hasMountedWorkSection &&
+    ['Archive', 'Timeline', 'Grid'].includes(navigationView)
+      ? navigationView
+      : 'Archive'
+  );
 
+  const [category, setCategory] = useState<Category>(() =>
+    hasMountedWorkSection && categories.includes(navigationCategory)
+      ? navigationCategory
+      : defaultCategory
+  );
+
+  const [year, setYear] = useState<string>(() =>
+    hasMountedWorkSection &&
+    (navigationYear === 'all' ||
+      years.some((value) => String(value) === navigationYear))
+      ? navigationYear
+      : 'all'
+  );
+
+  const [selection, setSelection] = useState<string>(() =>
+    hasMountedWorkSection ? navigationSelection : ''
+  );
+
+  // Set this only after mounting, not inside the state initializers.
+  // This also works with React Strict Mode's extra render.
   useEffect(() => {
-    if (savedYear !== year) {
-      setYear(year);
-    }
-  }, [savedYear, year, setYear]);
+    hasMountedWorkSection = true;
+  }, []);
 
   const projects = useMemo(() => {
     return archiveProjects.filter((project) => {
@@ -170,21 +190,48 @@ export function WorkSection() {
     });
   }, [category, year]);
 
+  // An empty or invalid selection always shows the first matching project.
   const activeId = projects.some(
     (project) => project.id === selection
   )
     ? selection
     : projects[0]?.id ?? '';
 
+  useEffect(() => {
+    if (navigationView !== view) setNavigationView(view);
+    if (navigationCategory !== category) setNavigationCategory(category);
+    if (navigationYear !== year) setNavigationYear(year);
+    if (navigationSelection !== activeId) setNavigationSelection(activeId);
+  }, [
+    view,
+    category,
+    year,
+    activeId,
+    navigationView,
+    navigationCategory,
+    navigationYear,
+    navigationSelection,
+    setNavigationView,
+    setNavigationCategory,
+    setNavigationYear,
+    setNavigationSelection,
+  ]);
+
   const handleCategoryChange = (
     nextCategory: Category
   ) => {
     setCategory(nextCategory);
+    setYear('all');
     setSelection('');
   };
 
   const handleYearChange = (nextYear: string) => {
     setYear(nextYear);
+    setSelection('');
+  };
+
+  const handleViewChange = (nextView: View) => {
+    setView(nextView);
     setSelection('');
   };
 
@@ -256,7 +303,7 @@ export function WorkSection() {
                   label: 'Grid',
                 },
               ]}
-              onChange={(value) => setView(value as View)}
+              onChange={(value) => handleViewChange(value as View)}
             />
 
             <GlassDropdown

@@ -58,69 +58,126 @@ type ClientDefinition = {
   description?: string;
   years?: number[];
   coverImage?: string;
+  link?: string;
 };
 
 const clients: ClientDefinition[] = [
   {
     id: 'mica',
     title: 'MICA',
+    link: '/project/mica',
+    description:
+      'Campaign identities for heritage month celebrations and cultural programming at UMD’s Multicultural Involvement & Community Advocacy (MICA).',
+    years: [2026],
     coverImage: `${cdn}fdb81927-c9cb-4097-ab34-91bdf9e8402a_rw_3840.jpg?h=b3a550e938f8b6332826e4c1428f8b12`,
   },
   {
     id: 'studio-a',
     title: 'Studio A',
+    link: '/project/studio-a',
     description:
       'Campaign identities, event promotions, and creative marketing for Studio A.',
     years: [2026],
     coverImage: `${cdn}b94c8779-6a82-481d-9b6e-14614ade7719_rw_1920.png?h=358d83342e51b8eb2cf7c1120a371ff4`,
   },
   {
-    id: 'terpzone',
-    title: 'TerpZone',
-  },
-  {
-    id: 'servpro',
-    title: 'ServPro',
-  },
-  {
     id: 'colorstack',
     title: 'ColorStack',
-  },
-  {
-    id: 'principal-gallery',
-    title: 'Principal Gallery',
-  },
-  {
-    id: 'waverly-street-gallery',
-    title: 'Waverly Street Gallery',
-  },
-  {
-    id: 'new-orleans-drawing-group',
-    title: 'New Orleans Drawing Group',
+    description:
+      'Leading marketing and designing social media graphics for ColorStack UMD, promoting events, mentorship, workshops and community outreach.',
+    years: [2026],
+    coverImage: `${cdn}f17ce181-b367-4ab3-a969-8d77ff360523_rw_1200.jpeg?h=db83b7c31783f50be1cab07f8ef7b46f`,
+    link: '/project/colorstack',
   },
   {
     id: 'risucon',
     title: 'RisuCon',
+    description:
+      'A comic-book-inspired redesign of promotional graphics for RisuCon, highlighting cosplay activities and the convention’s energetic visual identity.',
+    years: [2026],
+    coverImage: `${cdn}8fce9947-93e3-4602-84f6-d5cf52fa96ff_rw_1200.jpeg?h=767befb44486299154ef64af82f45195`,
+    link: '/project/risucon',
   },
   {
-    id: 'astro-tv-nani-fc',
-    title: 'Astro TV, Nani FC',
-  },
-  {
-    id: 'nb-studios',
-    title: 'NB Studios',
-  },
-  {
-    id: 'latinos-in-computing',
-    title: 'Latinos in Computing',
-  },
-  {
-    id: 'jb-pac',
-    title: 'JB Pac',
+    id: 'dj-kobra',
+    title: 'DJ Kobra × Looney’s',
+    description:
+      'Nightlife event promotion for Kobra’s Afrolooneys, featuring independently sourced performance imagery, photo editing, and a bold pink visual identity.',
+    years: [2026],
+    coverImage: `${cdn}b54c1475-cd98-4634-99d8-6d404fac56ee_rw_1200.jpeg?h=abf8788cc069087b83d4462a81dfe6b8`,
+    link: '/project/dj-kobra',
   },
   {
     id: 'hope-center',
     title: 'Hope Center',
+    description:
+      'Social media management, original photography, and promotional designs for Hope Center’s Huddle Week and Hope Sunday Live.',
+    years: [2023],
+    coverImage: `${cdn}34cb76a7-f29f-4a57-b798-0f1aa6fbe6b7_rw_1200.jpeg?h=17459b71b2640333c9525a49cd92c0fc`,
+    link: '/project/hope-center',
+  },
+  {
+    id: 'jb-pac',
+    title: 'JB Pac',
+    description:
+      'Commissioned front and back cover artwork for local musician JB Pac’s Save Your Soul EP, exploring light, darkness and spiritual imagery.',
+    years: [2024],
+    coverImage: `${cdn}fdd291f8-5d46-4404-9e8c-4f64748a4664_rw_600.png?h=af70197f0fe04186264cf2d57af44849`,
+    link: '/project/jb-pac',
+  },
+  {
+    id: 'astro-tv-nani-fc',
+    title: 'AstroTV & Nani FC',
+    description:
+      'Commissioned sports graphics exploring visual directions for a planned Ricardo Carvalho player announcement.',
+    years: [2025],
+    coverImage: `${cdn}62a0a03a-4aaf-458e-9638-1e76a84ff511_rw_1200.jpeg?h=e7561b8259efb5d75790fc1705c99d9e`,
+    link: '/project/astro-tv-nani-fc',
+  },
+  {
+    id: 'servpro',
+    title: 'ServPro',
+    description:
+      'Weekly testimonial designs and social media marketing for SERVPRO.',
+    years: [2023],
+    coverImage: `${cdn}27c86f9a-257d-4396-8b18-0264c41f4e5d_rw_600.png?h=c4fd6d7b4b2cef8fc9cfafe8d2f9293e`,
+    link: '/project/servpro',
+  },
+  {
+    id: 'principal-gallery',
+    title: 'Principle Gallery',
+    description:
+      'Exhibition marketing and promotional graphics for Principle Gallery’s Bodies of Work exhibition and live figure painting demonstration.',
+    years: [2026],
+    coverImage: `${cdn}fcc2c301-709d-4abd-bb66-ff1bb3b9c001_rw_1200.jpg?h=43c56cbaaa28b32e6e76213d9bdee685`,
+    link: '/project/principle-gallery',
+  },
+  {
+    id: 'waverly-street-gallery',
+    title: 'Waverly Street Gallery',
+    description:
+      'Exhibition graphics for Waverly Street Gallery’s Transcendent Terrains, highlighting Sarah Spector’s abstract paintings through color and typography.',
+    years: [2026],
+    coverImage: `${cdn}0ad475cf-b134-4e2c-ac23-6c33f6f91b39_rw_1200.png?h=3c4a3d36e2bb0b0a2f638a8c0b1d803c`,
+    link: '/project/waverly-street-gallery',
+  },
+  {
+    id: 'new-orleans-drawing-group',
+    title: 'New Orleans Drawing Group',
+    description:
+      'Layered paper-cutout promotional graphics for New Orleans Drawing Group’s figure drawing sessions and A Model’s Discussion event.',
+    years: [2026],
+    coverImage: `${cdn}902bac1f-cde6-49d1-8688-2c3b97d1e090_rw_1200.png?h=6370cdcc176e2c925ec0cdcab989fc05`,
+    link: '/project/new-orleans-drawing-group',
+  },
+  {
+    id: 'terpzone',
+    title: 'TerpZone',
+    description:
+      'Original photography, visual identities, and promotional campaigns for TerpZone at the University of Maryland.',
+    years: [2025, 2026],
+    coverImage: `${cdn}c303efda-a49c-41ac-84d5-000a6c83edd1_rw_1200.jpg?h=1f8d991c7b52ed975d88123dc7406e33`,
+    link: '/project/terpzone',
   },
 ];
 
@@ -135,12 +192,11 @@ const clientImages = import.meta.glob(
   }
 ) as Record<string, string>;
 
-/* Index client artwork once */
-
 const artworkByClient =
   new Map<string, [string, string][]>();
 
 for (const [path, url] of Object.entries(clientImages)) {
+
   const clientId = path
     .split('/graphic-design/')[1]
     ?.split('/')[0];
@@ -159,6 +215,7 @@ for (const [path, url] of Object.entries(clientImages)) {
 /* TEMPORARY COVER IMAGES */
 
 function placeholderCover(title: string) {
+
   const safeTitle = title
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -195,8 +252,10 @@ function placeholderCover(title: string) {
 
 export const graphicDesignProjects: GraphicDesignProject[] =
   clients.map((client): GraphicDesignProject => {
+
     const files = (artworkByClient.get(client.id) ?? [])
       .sort(([a], [b]) => {
+
         const aCover = /\/cover\.[^.]+$/i.test(a);
         const bCover = /\/cover\.[^.]+$/i.test(b);
 
@@ -207,6 +266,7 @@ export const graphicDesignProjects: GraphicDesignProject[] =
         return a.localeCompare(b, undefined, {
           numeric: true,
         });
+
       });
 
     const artwork = files.map(([, url]) => url);
@@ -220,18 +280,33 @@ export const graphicDesignProjects: GraphicDesignProject[] =
         `Graphic design work for ${client.title}.`,
 
       image:
+        ([
+          'terpzone',
+          'hope-center',
+          'principal-gallery',
+          'colorstack',
+          'jb-pac',
+          'waverly-street-gallery',
+          'new-orleans-drawing-group',
+          'risucon',
+          'dj-kobra',
+          'astro-tv-nani-fc',
+        ].includes(client.id)
+          ? client.coverImage
+          : undefined) ??
         localThumbnail(client.id) ??
         client.coverImage ??
         artwork[0] ??
         placeholderCover(client.title),
 
-      link: `/graphic-design?client=${client.id}`,
+      link: client.link ?? `/graphic-design?client=${client.id}`,
 
       categories: ['Graphic Design & Marketing'],
       tags: ['Graphic Design'],
       years: client.years ?? [],
       artwork,
     };
+
   });
 
 /* ALL PORTFOLIO PROJECTS */
@@ -363,16 +438,10 @@ export const archiveProjects: ArchiveProject[] = [
     description:
       'An interactive Snapchat lens using body tracking, 3D character animation, and real-time movement.',
 
-    image: cover(
-      'snaplens',
-      '68540181-1e44-47a8-a7cf-9dfb1e06ff79_rw_1200.png?h=67a910ca761c0dbe221b7e6da6b595de'
-    ),
+    image: `${cdn}2729e43e-a294-40c4-a628-f0a98a2b5921_rw_1200.jpeg?h=930bead9e8746492199359523defd5f6`,
 
     link: '/project/snaplens',
-    categories: [
-      'Immersive Media & Games',
-      'Animation & Art',
-    ],
+    categories: ['Immersive Media & Games'],
     tags: [
       'AR',
       'Body Tracking',
@@ -455,10 +524,7 @@ export const archiveProjects: ArchiveProject[] = [
     description:
       'An open-world VR adventure focused on exploration and interactive storytelling.',
 
-    image: cover(
-      'vrmeditation',
-      'c6148512-b125-4f38-828f-e933c111aa52_rw_1200.png?h=369e960cb0313a08cd2e5147d9476232'
-    ),
+    image: `${cdn}0158a42b-7598-4ecd-946c-201dbfff7585_rw_1200.png?h=c1b0aef12d3084338a13d26f9893c416`,
 
     link: '/project/vrmeditation',
     categories: ['Immersive Media & Games'],
@@ -467,7 +533,7 @@ export const archiveProjects: ArchiveProject[] = [
       'Unity',
       'Adventure',
     ],
-    years: [],
+    years: [2024],
   },
 
   {
@@ -488,48 +554,43 @@ export const archiveProjects: ArchiveProject[] = [
       'Game Design',
       'Survival',
     ],
-    years: [],
+    years: [2024],
   },
 
-  /* CREATIVE CODING & ART */
+  /* ANIMATION & INTERACTIVE STORYTELLING */
 
   {
-    id: 'p5js',
-    title: 'Creative Coding',
+    id: 'animation',
+    title: 'Alone With My Feelings',
     description:
-      'Experimental digital art and interactive experiences created with p5.js and OpenProcessing.',
+      "A mixed-media animation exploring anxiety and tiredness through illustration, photography, and a girl's dreams.",
 
-    image: cover(
-      'p5js',
-      'f24c8985-892e-4655-b846-32b520e4eb43_rw_1920.png?h=b0b6ae88018f3738ea65bb85ef8a317b'
-    ),
+    image: `${cdn}c4e69114-81bb-4226-991d-d962f4842a3e_rw_1200.gif?h=45daf048328c1bc76d19f0e52338d13a`,
 
-    link: '/creative-coding/p5js',
+    link: '/creative-coding/animation',
     categories: ['Animation & Art'],
     tags: [
-      'p5.js',
-      'Creative Coding',
+      '2D Animation',
+      'Mixed Media',
+      'Visual Storytelling',
     ],
     years: [],
   },
 
   {
-    id: 'visual-art',
-    title: 'Studio Art Foundations',
+    id: 'what-was-that',
+    title: 'What was that?',
     description:
-      'Explorations in drawing, color theory, shading, and visual composition.',
+      'An experimental 2D animation bringing everyday doodles to life through playful motion and unexpected sound effects.',
 
-    image: cover(
-      'visual-art',
-      '9fa70a97-1d4f-4fc8-86f2-03966104bc01_rw_1200.png?h=f5f84fbe406c629aa2c3399140ae9c60'
-    ),
+    image: `${cdn}eb6d3add-890a-4a03-8178-2b3ae0f937b2_rw_1200.gif?h=22b72e661e123999685089c6e20fce30`,
 
-    link: '/creative-coding/visual-art',
+    link: '/creative-coding/what-was-that',
     categories: ['Animation & Art'],
     tags: [
-      'Drawing',
-      'Color Theory',
-      'Composition',
+      '2D Animation',
+      'Character Design',
+      'Sound Design',
     ],
     years: [],
   },
@@ -578,28 +639,44 @@ export const archiveProjects: ArchiveProject[] = [
     years: [],
   },
 
-  /* ANIMATION & INTERACTIVE STORYTELLING */
+  /* CREATIVE CODING & ART */
 
   {
-    id: 'animation',
-    title: 'Animation & Motion',
+    id: 'visual-art',
+    title: 'Studio Art Foundations',
     description:
-      'Motion design and animation that enhance visual storytelling.',
+      'Explorations in drawing, color theory, shading, and visual composition.',
 
-    image: cover(
-      'animation',
-      '92d4f125-b9e8-4ac4-b582-68596f92407b_rw_1920.png?h=3c7e8c0b9522b932a17d88e6b123ed10'
-    ),
+    image: `${cdn}5bcd33f0-b1a5-4b24-8130-9a2cffa93e8d_rw_600.png?h=bc7a9926ac8f119b93a5db82b18a9aea`,
 
-    link: '/creative-coding/animation',
+    link: '/creative-coding/visual-art',
     categories: ['Animation & Art'],
     tags: [
-      'Procreate',
-      'Illustrator',
-      'Animation',
+      'Drawing',
+      'Color Theory',
+      'Composition',
+    ],
+    years: [2023],
+  },
+
+  {
+    id: 'p5js',
+    title: 'Creative Coding',
+    description:
+      'Experimental digital art and interactive experiences created with p5.js and OpenProcessing.',
+
+    image: `${cdn}f24c8985-892e-4655-b846-32b520e4eb43.png?h=c76dcfd24110d613007a0e8e6769a9e9`,
+
+    link: '/creative-coding/p5js',
+    categories: ['Animation & Art'],
+    tags: [
+      'p5.js',
+      'Creative Coding',
     ],
     years: [],
   },
+
+  /* IMMERSIVE MEDIA & GAMES (CONTINUED) */
 
   {
     id: 'dreamscape',
@@ -607,10 +684,7 @@ export const archiveProjects: ArchiveProject[] = [
     description:
       'A VR escape room horror game set in a haunted university building.',
 
-    image: cover(
-      'dreamscape',
-      '3f5f8a0b-02ae-4f57-b92b-c88091e40076_rw_1200.png?h=6792b90a7e7c97a54465e577791a1936'
-    ),
+    image: `${cdn}3599a712-6cf2-4009-9f03-ed7284b7f967_rw_1200.gif?h=90abbf92f98c610e19a52a245751e50a`,
 
     link: '/project/dreamscape',
     categories: ['Immersive Media & Games'],
@@ -619,7 +693,7 @@ export const archiveProjects: ArchiveProject[] = [
       'Unity',
       'Escape Room',
     ],
-    years: [],
+    years: [2025],
   },
 
   /* GRAPHIC DESIGN & MARKETING */

@@ -110,7 +110,7 @@ const project: ProductCaseStudyData = {
     'A working hackathon prototype with separate parent and teen experiences, spending logs, and a request-and-approval flow connected to simulated banking actions.',
 
   reflection:
-    'TrustFund helped me understand the importance of balancing clarity, trust, and independence when designing financial experiences for different audiences.',
+  'Working on TrustFund taught me how to balance clarity, trust, and independence when designing financial tools. As my first web app, it was my first time tackling heavy frontend work and connecting it with a backend. We didn\'t finish it, but seeing an app I built on my own phone was honestly so cool.',
 
   next:
     'Improve authentication and data persistence, introduce notifications, and validate the experience with families.',

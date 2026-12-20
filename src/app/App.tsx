@@ -5,14 +5,14 @@ import {
   Routes,
   Route,
   Navigate,
+  useLocation,
 } from 'react-router-dom';
 
 import { Header } from './components/Header';
 import { ScrollToTop } from './components/ScrollToTop';
 
-/* ========================================
-   LAZY-LOADED PAGES
-======================================== */
+
+/* LAZY-LOADED PAGES */
 
 const HomePage = lazy(() =>
   import('./pages/HomePage').then(m => ({
@@ -56,13 +56,20 @@ const AnimationPage = lazy(() =>
   }))
 );
 
+const WhatWasThatPage = lazy(() =>
+  import('./pages/WhatWasThatPage').then(m => ({
+    default: m.WhatWasThatPage,
+  }))
+);
+
 const VisualArtPage = lazy(() =>
   import('./pages/VisualArtPage').then(m => ({
     default: m.VisualArtPage,
   }))
 );
 
-/* Product & UX/UI Projects */
+
+/* PRODUCT & UX/UI PROJECTS */
 
 const ProjectMajorDecisions = lazy(() =>
   import('./pages/ProjectMajorDecisions').then(m => ({
@@ -106,7 +113,8 @@ const ProjectiConsultancy = lazy(() =>
   }))
 );
 
-/* Immersive Media Projects */
+
+/* IMMERSIVE MEDIA PROJECTS */
 
 const ProjectVRMeditation = lazy(() =>
   import('./pages/ProjectVRMeditation').then(m => ({
@@ -138,7 +146,8 @@ const ProjectSnapLens = lazy(() =>
   }))
 );
 
-/* Graphic Design Projects */
+
+/* GRAPHIC DESIGN PROJECTS */
 
 const ProjectStampStudentUnion = lazy(() =>
   import('./pages/ProjectStampStudentUnion').then(m => ({
@@ -152,13 +161,74 @@ const ProjectServpro = lazy(() =>
   }))
 );
 
+const TerpZonePage = lazy(() =>
+  import('./pages/TerpZonePage').then(m => ({
+    default: m.TerpZonePage,
+  }))
+);
+
+const StudioAPage = lazy(() =>
+  import('./pages/StudioAPage').then(m => ({
+    default: m.StudioAPage,
+  }))
+);
+
+const MICAPage = lazy(() =>
+  import('./pages/MICAPage').then(m => ({
+    default: m.MICAPage,
+  }))
+);
+
+const HopeCenterPage = lazy(() =>
+  import('./pages/HopeCenterPage').then(m => ({
+    default: m.HopeCenterPage,
+  }))
+);
+
+const PrincipleGalleryPage = lazy(() =>
+  import('./pages/PrincipleGalleryPage').then(m => ({
+    default: m.PrincipleGalleryPage,
+  }))
+);
+
+const ColorStackPage = lazy(() =>
+  import('./pages/ColorStackPage').then(m => ({
+    default: m.ColorStackPage,
+  }))
+);
+
+const JBPacPage = lazy(() =>
+  import('./pages/JBPacPage')
+);
+
+const WaverlyStreetGalleryPage = lazy(() =>
+  import('./pages/WaverlyStreetGalleryPage')
+);
+
+const NewOrleansDrawingGroupPage = lazy(() =>
+  import('./pages/NewOrleansDrawingGroupPage')
+);
+
+const RisuConPage = lazy(() =>
+  import('./pages/RisuConPage')
+);
+
+const DJKobraPage = lazy(() =>
+  import('./pages/DJKobraPage')
+);
+
+const AstroTVNaniFCPage = lazy(() =>
+  import('./pages/AstroTVNaniFCPage')
+);
+
 const ProjectClassCoursework = lazy(() =>
   import('./pages/ProjectClassCoursework').then(m => ({
     default: m.ProjectClassCoursework,
   }))
 );
 
-/* Data Analytics */
+
+/* DATA ANALYTICS */
 
 const DataAnalyticsPage = lazy(() =>
   import('./pages/DataAnalyticsPage').then(m => ({
@@ -184,67 +254,148 @@ const ComingSoonPage = lazy(() =>
   }))
 );
 
-/* ========================================
-   LOADING STATE
-======================================== */
+
+/* LEGACY GRAPHIC DESIGN ROUTES */
+
+function GraphicDesignRoute() {
+
+  const { search, hash } = useLocation();
+
+  const client = new URLSearchParams(search).get('client');
+
+  if (client === 'studio-a') {
+    return <Navigate to={`/project/studio-a${hash}`} replace />;
+  }
+
+  if (client === 'mica') {
+    return <Navigate to={`/project/mica${hash}`} replace />;
+  }
+
+  if (client === 'colorstack') {
+    return <Navigate to={`/project/colorstack${hash}`} replace />;
+  }
+
+  if (client === 'jb-pac') {
+    return <Navigate to={`/project/jb-pac${hash}`} replace />;
+  }
+
+  if (client === 'waverly-street-gallery') {
+    return <Navigate to={`/project/waverly-street-gallery${hash}`} replace />;
+  }
+
+  if (client === 'new-orleans-drawing-group') {
+    return <Navigate to={`/project/new-orleans-drawing-group${hash}`} replace />;
+  }
+
+  if (client === 'risucon') {
+    return <Navigate to={`/project/risucon${hash}`} replace />;
+  }
+
+  if (client === 'dj-kobra') {
+    return <Navigate to={`/project/dj-kobra${hash}`} replace />;
+  }
+
+  if (client === 'astro-tv-nani-fc') {
+    return <Navigate to={`/project/astro-tv-nani-fc${hash}`} replace />;
+  }
+
+  if (client === 'hope-center') {
+    return <Navigate to={`/project/hope-center${hash}`} replace />;
+  }
+
+  if (
+    client === 'principal-gallery' ||
+    client === 'principle-gallery'
+  ) {
+    return <Navigate to={`/project/principle-gallery${hash}`} replace />;
+  }
+
+  return <GraphicDesignPage />;
+
+}
+
+
+/* LOADING STATE */
 
 function PageLoading() {
+
   return (
+
     <div
       role="status"
       className="min-h-screen flex items-center justify-center px-6 pt-24 text-sm text-gray-600 dark:text-gray-300"
     >
+
       Loading…
+
     </div>
+
   );
 }
 
-/* ========================================
-   MAIN APPLICATION
-======================================== */
+
+/* MAIN APPLICATION */
 
 export default function App() {
+
   const [isDarkMode, setIsDarkMode] = useState(false);
+
   const [showResume, setShowResume] = useState(false);
+
 
   /* Dark Mode */
 
   useEffect(() => {
+
     document.documentElement.classList.toggle(
       'dark',
       isDarkMode
     );
+
   }, [isDarkMode]);
+
 
   /* Favicon */
 
   useEffect(() => {
+
     const link =
       document.querySelector<HTMLLinkElement>(
         "link[rel*='icon']"
       ) || document.createElement('link');
 
     link.type = 'image/png';
+
     link.rel = 'icon';
 
     link.href =
-      'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/8364bb76-134a-4a86-af12-e41af70a6e1e_rw_600.png?h=4c0043d0f25e8e49b70bf23da884773e';
+      'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/4dff9ba9-a3b0-43ef-bcbc-f7f69b1f4689_rw_600.png?h=e4d22af8087380707c99d04af40d2947';
 
     document.head.appendChild(link);
+
   }, []);
 
+
   const toggleDarkMode = () => {
+
     setIsDarkMode(previous => !previous);
+
   };
+
 
   const handleShowResume = () => {
+
     setShowResume(true);
+
   };
 
+
   return (
+
     <BrowserRouter>
 
       <div className="min-h-screen bg-gradient-to-br from-rose-50 via-pink-50 to-orange-50 dark:from-gray-950 dark:via-gray-900 dark:to-black transition-colors duration-300">
+
 
         {/* Optimized Static Background */}
 
@@ -260,6 +411,7 @@ export default function App() {
           }}
         />
 
+
         {/* Main Content */}
 
         <div className="relative z-10">
@@ -270,9 +422,11 @@ export default function App() {
             onShowResume={handleShowResume}
           />
 
+
           <Suspense fallback={<PageLoading />}>
 
             <Routes>
+
 
               {/* Homepage */}
 
@@ -285,6 +439,7 @@ export default function App() {
                   />
                 }
               />
+
 
               {/* Categories */}
 
@@ -300,10 +455,11 @@ export default function App() {
 
               <Route
                 path="/graphic-design"
-                element={<GraphicDesignPage />}
+                element={<GraphicDesignRoute />}
               />
 
-              {/* Creative Coding */}
+
+              {/* Animation & Art */}
 
               <Route
                 path="/creative-coding"
@@ -321,9 +477,15 @@ export default function App() {
               />
 
               <Route
+                path="/creative-coding/what-was-that"
+                element={<WhatWasThatPage />}
+              />
+
+              <Route
                 path="/creative-coding/visual-art"
                 element={<VisualArtPage />}
               />
+
 
               {/* Product & UX/UI Projects */}
 
@@ -362,6 +524,7 @@ export default function App() {
                 element={<ProjectiConsultancy />}
               />
 
+
               {/* Immersive Media Projects */}
 
               <Route
@@ -389,6 +552,7 @@ export default function App() {
                 element={<ProjectSnapLens />}
               />
 
+
               {/* Graphic Design Projects */}
 
               <Route
@@ -402,9 +566,70 @@ export default function App() {
               />
 
               <Route
+                path="/project/terpzone"
+                element={<TerpZonePage />}
+              />
+
+              <Route
+                path="/project/studio-a"
+                element={<StudioAPage />}
+              />
+
+              <Route
+                path="/project/mica"
+                element={<MICAPage />}
+              />
+
+              <Route
+                path="/project/hope-center"
+                element={<HopeCenterPage />}
+              />
+
+              <Route
+                path="/project/principle-gallery"
+                element={<PrincipleGalleryPage />}
+              />
+
+              <Route
+                path="/project/colorstack"
+                element={<ColorStackPage />}
+              />
+
+              <Route
+                path="/project/jb-pac"
+                element={<JBPacPage />}
+              />
+
+              <Route
+                path="/project/waverly-street-gallery"
+                element={<WaverlyStreetGalleryPage />}
+              />
+
+              <Route
+                path="/project/new-orleans-drawing-group"
+                element={<NewOrleansDrawingGroupPage />}
+              />
+
+              <Route
+                path="/project/risucon"
+                element={<RisuConPage />}
+              />
+
+              <Route
+                path="/project/dj-kobra"
+                element={<DJKobraPage />}
+              />
+
+              <Route
+                path="/project/astro-tv-nani-fc"
+                element={<AstroTVNaniFCPage />}
+              />
+
+              <Route
                 path="/project/class-coursework"
                 element={<ProjectClassCoursework />}
               />
+
 
               {/* Data Analytics */}
 
@@ -423,12 +648,14 @@ export default function App() {
                 element={<AcademicDataPage />}
               />
 
+
               {/* Coming Soon */}
 
               <Route
                 path="/coming-soon"
                 element={<ComingSoonPage />}
               />
+
 
               {/* Unknown URLs */}
 
@@ -438,6 +665,7 @@ export default function App() {
               />
 
             </Routes>
+
 
             {/* Scroll after the page finishes loading */}
 
@@ -450,5 +678,6 @@ export default function App() {
       </div>
 
     </BrowserRouter>
+
   );
 }

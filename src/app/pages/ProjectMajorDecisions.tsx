@@ -1,551 +1,785 @@
-import { Link } from 'react-router-dom';
-
+import { useState, type ReactNode } from 'react';
 import {
-  ArrowLeft,
   ArrowRight,
+  ChevronDown,
   ExternalLink,
   Github,
+  Play,
+  X,
 } from 'lucide-react';
+import * as Dialog from '@radix-ui/react-dialog';
 
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
 import { ProjectTools } from '../components/ProjectTools';
-import { ProjectNavigation } from '../components/ProjectNavigation';
+import {
+  BackToMyWork,
+  ProjectNavigation,
+} from '../components/ProjectNavigation';
 
+const cdn =
+  'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/';
 
-const heroImage =
-  'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/5ddb514c-6763-47b2-b427-43b30c04e368_rw_1920.png?h=dc55af7e63875ebd0d8d1a11fa952d4c';
+const images = {
+  hero: cdn + '1335e521-8f80-4e3e-bf65-2afe93667b92_rw_1920.png?h=57c2af5b36044ca5a3c9f257e3507dbe',
+  flow: cdn + '2e9715e2-5fd7-4d20-96f8-c1ac5542cf83_rw_1200.png?h=093e3ec038602445de5eed84cd3b7e30',
+  research: cdn + '65bf6404-f6f8-47b8-a2aa-219ef3d4943c_rw_1200.png?h=e9b0f0d8a3bf13a560bdb88cff46a634',
+  heuristics: cdn + '60f2483e-1f9f-490b-b824-d07f2a30510e_rw_1200.png?h=13c930b3b57056ea0f8384dadbf307cb',
+  decisions: cdn + 'fc6a4037-04bb-4d31-b73f-d3c742462cd9_rw_1920.png?h=9a47973967f3f6b705c69472d8517809',
+  testing: cdn + 'b0d370b6-489f-44ea-969e-2872d5f69097_rw_1200.png?h=94c88ac7097af383284eda28c97ed182',
+  lowHome: cdn + '9efc78d7-1e5f-4753-9230-5bb3131529af_rw_600.PNG?h=fc37462385a1c7694de093487fb8756a',
+  lowAbout: cdn + '361b1180-1592-4e3c-acee-bcb827857150_rw_600.PNG?h=64d0988dd38f824b3327cab66ad61a42',
+  highHome: cdn + '705d785e-aa71-4b01-9f41-6741ab836a1e_rw_600.png?h=a7cb33ec5c9e27b799dda77a185fe024',
+  highAbout: cdn + '5bda2d0b-51fd-459a-8e30-8b486b19d039_rw_600.png?h=fc54bf83ec1f7a016a2c077af58125ff',
+  final: cdn + 'e11a15e6-d31b-43bd-af1c-e788e5703330_rw_1200.gif?h=e0e1bf91380af977174712c52f90d718',
+};
 
-const gradientText =
-  'bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent';
+const miroUrl =
+  'https://miro.com/app/live-embed/uXjVEBcbOEQ=/?embedMode=view_only_without_ui&moveToViewport=-5970%2C-4401%2C12980%2C8801&embedId=255015160805';
 
-const glass =
-  'bg-white/40 dark:bg-white/5 backdrop-blur-xl border border-white/50 dark:border-white/10 rounded-3xl';
-
-const heading =
-  'text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-5';
-
-const paragraph =
-  'text-base md:text-lg leading-relaxed text-gray-700 dark:text-gray-300';
-
-const pinkButton =
-  'inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-lg shadow-rose-500/25 hover:scale-105 transition-all duration-300';
-
-const secondaryButton =
-  'inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white/50 dark:bg-white/10 border border-white/40 dark:border-white/20 text-gray-800 dark:text-white hover:scale-105 transition-all duration-300';
-
+const liveUrl = 'https://major-decisions.vercel.app/';
+const githubUrl = 'https://github.com/cidetholiva/major-decisions';
+const videoId = '1jx_7iQbWgw';
 
 const tags = [
   'Product Design',
-  'UI/UX',
-  'User Research',
-  'Web Development',
+  'UX Research',
+  'Full-Stack Development',
 ];
 
-
-const tools = [
-  'Figma',
-  'Canva',
-  'Procreate',
-  'React',
-  'Tailwind CSS',
-  'Supabase',
-  'Vite',
-  'Vercel',
+const toolRows = [
+  ['Figma', 'Miro', 'Canva', 'Procreate', 'React', 'TypeScript'],
+  ['JavaScript', 'Vite', 'Tailwind CSS', 'HTML', 'Supabase', 'Vercel'],
 ];
 
+const gradient =
+  'bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent';
 
-const metrics = [
+const heading =
+  'text-2xl md:text-3xl font-bold tracking-tight text-gray-900 dark:text-white';
+
+const body =
+  'text-base md:text-lg leading-relaxed text-gray-700 dark:text-gray-300';
+
+const subheading =
+  'text-lg md:text-xl font-semibold text-gray-900 dark:text-white';
+
+const glass =
+  'rounded-3xl bg-white/40 dark:bg-white/5 border border-white/50 dark:border-white/10 backdrop-blur-xl';
+
+const divider =
+  'border-gray-900/10 dark:border-white/10';
+
+const pinkButton =
+  'inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 bg-gradient-to-r from-rose-500 to-pink-500 text-white font-medium shadow-lg shadow-rose-500/25 hover:scale-105 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-500';
+
+// REUSABLE SECTION
+
+function Section({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className={`border-t ${divider} pt-8 md:pt-10`}>
+      <h2 className={`${heading} mb-5`}>{title}</h2>
+
+      <div className="space-y-5">
+        {children}
+      </div>
+    </section>
+  );
+}
+
+// EXPANDABLE IMAGES
+
+function ZoomImage({
+  src,
+  caption,
+  frame = 'natural',
+}: {
+  src: string;
+  caption: string;
+  frame?: 'natural' | 'bare';
+}) {
+  const frameClass =
+    frame === 'bare' ? '' : 'rounded-2xl shadow-lg';
+
+  return (
+    <figure className="min-w-0">
+      <Dialog.Root>
+        <Dialog.Trigger asChild>
+          <button
+            type="button"
+            aria-label={`Enlarge ${caption}`}
+            className={`group relative block w-full overflow-hidden cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-500 ${frameClass}`}
+          >
+            <ImageWithFallback
+              src={src}
+              alt={caption}
+              loading="lazy"
+              className="block w-full h-auto"
+            />
+
+            <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-black/75 px-4 py-3 text-left text-sm font-medium text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity">
+              {caption}
+            </span>
+          </button>
+        </Dialog.Trigger>
+
+        <Dialog.Portal>
+          <Dialog.Overlay className="fixed inset-0 z-[200] bg-black/85 backdrop-blur-sm" />
+
+          <Dialog.Content className="fixed left-1/2 top-1/2 z-[201] w-[94vw] max-w-[1440px] -translate-x-1/2 -translate-y-1/2 rounded-xl bg-neutral-950 text-white shadow-2xl outline-none">
+            <div className="flex items-center justify-between gap-4 px-4 py-3">
+              <Dialog.Title className="font-medium">
+                {caption}
+              </Dialog.Title>
+
+              <Dialog.Description className="sr-only">
+                Enlarged project image. Press Escape or use the
+                close button to return.
+              </Dialog.Description>
+
+              <Dialog.Close asChild>
+                <button
+                  type="button"
+                  aria-label="Close image viewer"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <X size={24} />
+                </button>
+              </Dialog.Close>
+            </div>
+
+            <div className="flex h-[76dvh] items-center justify-center overflow-hidden px-2 pb-3 sm:px-4">
+              <ImageWithFallback
+                src={src}
+                alt={caption}
+                className="h-full w-full object-contain rounded-xl"
+              />
+            </div>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+    </figure>
+  );
+}
+
+// HERO VIDEO
+
+function DemoPlayer() {
+  const [playing, setPlaying] = useState(false);
+
+  return (
+    <div className="relative aspect-video overflow-hidden rounded-2xl shadow-lg bg-black">
+      {playing ? (
+        <iframe
+          src={`https://www.youtube.com/embed/${videoId}?autoplay=1&playsinline=1`}
+          title="Major Decisions demo video"
+          className="block w-full h-full border-0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+          allowFullScreen
+        />
+      ) : (
+        <button
+          type="button"
+          aria-label="Play Major Decisions demo video"
+          onClick={() => setPlaying(true)}
+          className="group relative block w-full h-full overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-rose-500"
+        >
+          <ImageWithFallback
+            src={images.hero}
+            alt="Major Decisions video preview"
+            className="absolute inset-0 w-full h-full object-cover"
+            loading="eager"
+          />
+
+          <span className="absolute inset-0 bg-black/25 group-hover:bg-black/45 transition-colors" />
+
+          <span className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-xl shadow-rose-500/30 transition-transform group-hover:scale-110 group-focus-visible:scale-110">
+            <Play
+              size={25}
+              fill="currentColor"
+              aria-hidden="true"
+            />
+
+            <span className="text-xs font-semibold">
+              Click to play
+            </span>
+          </span>
+        </button>
+      )}
+    </div>
+  );
+}
+
+// CASE STUDY CONTENT
+
+const flow = [
+  [
+    'Explore careers',
+    'Search interests and job titles',
+  ],
+  [
+    'Discover skills',
+    'Explore career requirements',
+  ],
+  [
+    'Find academic options',
+    'Relevant UMD majors and courses',
+  ],
+];
+
+const designDecisions = [
+  [
+    'Career-first search',
+    'A direct starting point for students with a goal, but undecided students need guidance.',
+  ],
+  [
+    'Three-column results',
+    'Jobs, majors and courses are visible together, at the cost of a denser mobile layout.',
+  ],
+  [
+    'External detail links',
+    'Keep listings current without rebuilding them, even though students leave the platform.',
+  ],
+];
+
+const changes = [
   {
-    value: '1,000+',
-    label: 'Careers to explore',
+    title: 'Clearer search inputs',
+    before: 'Vague search and location labels.',
+    after: 'Specific labels, example queries and input guidance.',
   },
   {
-    value: '2',
-    label: 'External APIs integrated',
-  },
-  {
-    value: 'Live',
-    label: 'Deployed web application',
+    title: 'Help within the experience',
+    before: 'No Q&A or guidance on using search.',
+    after: 'Added a Q&A and search tips.',
   },
 ];
 
+const challenges = [
+  [
+    'Limited participants',
+    'Three interviews and two expressions of interest were not enough to validate the experience broadly.',
+  ],
+  [
+    'Slow API responses',
+    'Searches could take 30–60 seconds, highlighting the need for loading feedback and caching.',
+  ],
+  [
+    'Discontinued API',
+    'I debugged responses in Insomnia and replaced an unavailable API to restore the integration.',
+  ],
+];
+
+const nextSteps = [
+  'Test with five UMD students and involve academic advisors.',
+  'Improve search speed, loading and empty states, and make career examples interactive.',
+  'Explain major matches and explore saving a shortlist for advising.',
+];
+
+// MAIN PROJECT PAGE
 
 export function ProjectMajorDecisions() {
   return (
-    <section className="min-h-screen pt-32 pb-20 px-6">
-
+    <main className="min-h-screen pt-28 md:pt-32 pb-20 px-6 text-gray-900 dark:text-white">
       <div className="max-w-6xl mx-auto">
 
-        {/* Back Button */}
+        {/* BACK TO WORK */}
 
-        <Link
-          to="/#work"
-          className={`${secondaryButton} mb-8`}
-        >
-          <ArrowLeft size={18} />
-          Back to My Work
-        </Link>
+        <BackToMyWork className="inline-flex items-center gap-2 mb-8 px-5 py-3 rounded-full bg-white/50 dark:bg-white/10 border border-white/40 dark:border-white/20 text-gray-800 dark:text-white hover:scale-105 transition-all focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-500" />
 
+        {/* PROJECT TITLE */}
 
-        {/* Project Introduction */}
-
-        <div className="mb-8">
-
-          <h1
-            className={`text-5xl md:text-6xl font-bold tracking-tight mb-4 ${gradientText}`}
-          >
+        <header className="mb-8">
+          <h1 className={`text-5xl md:text-6xl font-bold tracking-tight mb-4 ${gradient}`}>
             Major Decisions
           </h1>
 
-          <p className={`${paragraph} mb-6`}>
-            A full-stack web application that helps students find
-            majors and courses based on the careers they want to pursue.
+          <p className={`${body} max-w-4xl mb-6`}>
+            A career-first platform helping UMD students discover
+            majors and courses based on the work they want to do.
           </p>
 
           <div className="flex flex-wrap items-center gap-3">
-
-            {tags.map((tag) => (
+            {tags.map(tag => (
               <span
                 key={tag}
-                className="px-4 py-2 rounded-full bg-rose-400/15 text-rose-600 dark:text-rose-300 text-sm"
+                className="rounded-full px-4 py-2 bg-rose-400/15 text-rose-600 dark:text-rose-300 text-sm"
               >
                 {tag}
               </span>
             ))}
 
             <a
-              href="https://github.com/cidetholiva/major-decisions"
+              href={githubUrl}
               target="_blank"
               rel="noopener noreferrer"
               className={pinkButton}
             >
-              <Github size={17} />
+              <Github size={18} />
               GitHub
             </a>
 
             <a
-              href="https://major-decisions.vercel.app/"
+              href={liveUrl}
               target="_blank"
               rel="noopener noreferrer"
               className={pinkButton}
             >
-              <ExternalLink size={17} />
+              <ExternalLink size={18} />
               Live Demo
             </a>
-
           </div>
+        </header>
 
-        </div>
+        {/* VIDEO REPLACES HERO IMAGE */}
 
+        <DemoPlayer />
 
-        {/* Cover Image */}
+        {/* PROJECT DETAILS */}
 
-        <div className="rounded-3xl overflow-hidden mb-8 shadow-lg">
-
-          <ImageWithFallback
-            src={heroImage}
-            alt="Major Decisions website homepage"
-            className="w-full aspect-video object-cover"
-          />
-
-        </div>
-
-
-        {/* Project Information */}
-
-        <div className="grid grid-cols-1 md:grid-cols-[1fr_0.65fr_1.5fr] gap-5 mb-12">
-
-          {/* Role */}
-
-          <div className={`${glass} p-6`}>
-
-            <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3">
+        <dl className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_.8fr_1.3fr] gap-6 py-7 border-y ${divider} my-10`}>
+          <div>
+            <dt className="text-sm text-gray-500 dark:text-gray-400 mb-2">
               My Role
-            </h3>
+            </dt>
 
-            <p className="text-base md:text-lg font-medium text-gray-900 dark:text-white leading-relaxed">
-              UX/UI Designer & Full-Stack Developer
-            </p>
-
+            <dd className="font-medium">
+              UX/UI Designer &amp; Full-Stack Developer
+            </dd>
           </div>
 
-
-          {/* Timeline */}
-
-          <div className={`${glass} p-6`}>
-
-            <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-3">
+          <div>
+            <dt className="text-sm text-gray-500 dark:text-gray-400 mb-2">
               Timeline
-            </h3>
+            </dt>
 
-            <p className="text-base md:text-lg font-medium text-gray-900 dark:text-white">
-              October – December 2025
-            </p>
-
+            <dd className="font-medium">
+              December 2025 · 2 months
+            </dd>
           </div>
 
+          <div className="min-w-0">
+            <dt className="text-sm text-gray-500 dark:text-gray-400 mb-2">
+              Tools &amp; Technologies
+            </dt>
 
-          {/* Tools & Technologies */}
-
-          <div className={`${glass} p-6 relative z-10`}>
-
-            <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-4">
-              Tools & Technologies
-            </h3>
-
-            <ProjectTools tools={tools} />
-
+            <dd className="space-y-1">
+              {toolRows.map((row, i) => (
+                <ProjectTools key={i} tools={row} />
+              ))}
+            </dd>
           </div>
+        </dl>
 
-        </div>
+        <div className="space-y-10 md:space-y-12">
 
-
-        {/* Main Case Study */}
-
-        <div className="space-y-14">
-
-          {/* Problem & Solution */}
+          {/* PROBLEM AND SOLUTION */}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-            <div className={`${glass} p-7`}>
-
-              <h2
-                className={`text-2xl md:text-3xl font-bold mb-4 ${gradientText}`}
-              >
+            <section className={`${glass} p-7`}>
+              <h2 className={`text-2xl md:text-3xl font-bold tracking-tight ${gradient} mb-4`}>
                 The Problem
               </h2>
 
-              <p className={paragraph}>
-                Choosing a major can feel overwhelming, especially
-                when you're unsure how it connects to the career you
-                want. Students often have to look through multiple
-                resources to figure out which path makes sense for them.
+              <p className={body}>
+                UMD students have to piece together career and
+                academic information across multiple resources
+                when choosing a major.
               </p>
+            </section>
 
-            </div>
-
-
-            <div className={`${glass} p-7`}>
-
-              <h2
-                className={`text-2xl md:text-3xl font-bold mb-4 ${gradientText}`}
-              >
+            <section className={`${glass} p-7`}>
+              <h2 className={`text-2xl md:text-3xl font-bold tracking-tight ${gradient} mb-4`}>
                 The Solution
               </h2>
 
-              <p className={paragraph}>
-                I wanted to make it easier for UMD students to start
-                with a career they're interested in and work backward
-                to find relevant skills, majors, and courses.
+              <p className={body}>
+                Start with a career, then work backward to the
+                skills, majors and courses that can get
+                students there.
               </p>
-
-            </div>
-
+            </section>
           </div>
 
+          {/* REFRAMING THE PROBLEM */}
 
-          {/* Design Reframe */}
-
-          <section>
-
+          <section className="space-y-5">
             <h2 className={heading}>
               Rethinking the question
             </h2>
 
-            <div className="rounded-3xl bg-gradient-to-r from-rose-400/10 to-pink-400/10 border border-rose-300/20 dark:border-pink-400/20 p-7 md:p-10">
+            <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-5 rounded-3xl border border-rose-300/30 dark:border-pink-400/20 bg-gradient-to-r from-rose-400/10 to-pink-400/10 p-7 md:p-10">
+              <div>
+                <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
+                  Major-first approach
+                </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-[1fr_48px_1fr] items-center gap-5">
-
-                <div className="text-center md:text-left">
-
-                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-3">
-                    Major-first approach
-                  </p>
-
-                  <h3 className="text-2xl font-semibold leading-snug text-gray-800 dark:text-white">
-                    What should I major in?
-                  </h3>
-
-                </div>
-
-
-                <div className="flex justify-center text-rose-500">
-
-                  <ArrowRight
-                    size={30}
-                    className="rotate-90 md:rotate-0"
-                  />
-
-                </div>
-
-
-                <div className="text-center md:text-left">
-
-                  <p className="text-sm text-rose-600 dark:text-rose-300 mb-3">
-                    Career-first approach
-                  </p>
-
-                  <h3
-                    className={`text-2xl font-semibold leading-snug ${gradientText}`}
-                  >
-                    What career interests me?
-                  </h3>
-
-                </div>
-
+                <h3 className="text-2xl font-semibold">
+                  What should I major in?
+                </h3>
               </div>
 
+              <ArrowRight
+                size={30}
+                className="mx-auto rotate-90 md:rotate-0 text-rose-500"
+                aria-hidden="true"
+              />
+
+              <div>
+                <p className="text-sm text-rose-600 dark:text-rose-300 mb-3">
+                  Career-first approach
+                </p>
+
+                <h3 className={`text-2xl font-semibold ${gradient}`}>
+                  What career interests me?
+                </h3>
+              </div>
             </div>
-
-          </section>
-
-
-          {/* User Flow */}
-
-          <section>
-
-            <h2 className={heading}>
-              How it works
-            </h2>
 
             <div className="flex flex-col md:flex-row items-stretch gap-4">
-
-              <div className={`${glass} flex-1 p-6 text-center flex flex-col justify-center`}>
-
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                  Explore careers
-                </h3>
-
-                <p className="text-base text-gray-600 dark:text-gray-400">
-                  Search interests and job titles
-                </p>
-
-              </div>
-
-
-              <div className="flex items-center justify-center text-rose-500">
-
-                <ArrowRight
-                  size={25}
-                  className="rotate-90 md:rotate-0"
-                />
-
-              </div>
-
-
-              <div className={`${glass} flex-1 p-6 text-center flex flex-col justify-center`}>
-
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
-                  Discover skills
-                </h3>
-
-                <p className="text-base text-gray-600 dark:text-gray-400">
-                  Explore career requirements
-                </p>
-
-              </div>
-
-
-              <div className="flex items-center justify-center text-rose-500">
-
-                <ArrowRight
-                  size={25}
-                  className="rotate-90 md:rotate-0"
-                />
-
-              </div>
-
-
-              <div className="flex-1 rounded-3xl bg-rose-400/15 dark:bg-rose-400/10 border border-rose-300/30 p-6 text-center flex flex-col justify-center">
-
-                <h3 className="text-xl font-semibold text-rose-600 dark:text-rose-300 mb-2">
-                  Find academic options
-                </h3>
-
-                <p className="text-base text-gray-700 dark:text-gray-300">
-                  Relevant UMD majors and courses
-                </p>
-
-              </div>
-
-            </div>
-
-          </section>
-
-
-          {/* Design Process */}
-
-          <section>
-
-            <h2 className={heading}>
-              Design Process
-            </h2>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-6">
-
-              <div>
-
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
-                  Exploring the experience
-                </h3>
-
-                <p className={paragraph}>
-                  I started by looking at how students explore career
-                  and academic options. From there, I sketched out
-                  different ways to organize the information without
-                  overwhelming users.
-                </p>
-
-              </div>
-
-
-              <div>
-
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-3">
-                  Bringing it to life
-                </h3>
-
-                <p className={paragraph}>
-                  I turned my initial wireframes into a working web
-                  application, refining the search, filters, and
-                  navigation as I integrated real career and course data.
-                </p>
-
-              </div>
-
-            </div>
-
-
-            <div className="rounded-2xl overflow-hidden shadow-lg">
-
-              <iframe
-                loading="lazy"
-                src="https://www.canva.com/design/DAG_v3dBHgE/XKqPSodQznTBhwyplztUWQ/view?embed"
-                className="w-full aspect-video border-0"
-                title="Major Decisions Wireframes"
-                allowFullScreen
-                allow="fullscreen"
-              />
-
-            </div>
-
-
-          </section>
-
-
-          {/* Final Product */}
-
-          <section>
-
-            <h2 className={heading}>
-              Final Product
-            </h2>
-
-            <div className="rounded-2xl overflow-hidden shadow-lg">
-
-              <iframe
-                src="https://www.youtube.com/embed/1jx_7iQbWgw"
-                className="w-full aspect-video border-0"
-                loading="lazy"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                title="Major Decisions Demo Video"
-              />
-
-            </div>
-
-
-          </section>
-
-
-          {/* Outcome */}
-
-          <section>
-
-            <h2 className={heading}>
-              What I Built
-            </h2>
-
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-6">
-
-              {metrics.map((metric) => (
-
-                <div
-                  key={metric.label}
-                  className={`${glass} p-7 text-center`}
-                >
-
-                  <h3
-                    className={`text-4xl md:text-5xl font-bold mb-3 ${gradientText}`}
+              {flow.map(([title, description], i) => (
+                <div key={title} className="contents">
+                  <div
+                    className={`flex-1 p-5 flex flex-col justify-center text-center ${
+                      i === flow.length - 1
+                        ? 'rounded-3xl bg-rose-400/10 border border-rose-300/30'
+                        : glass
+                    }`}
                   >
-                    {metric.value}
-                  </h3>
+                    <h3
+                      className={`text-lg font-semibold mb-2 ${
+                        i === flow.length - 1
+                          ? 'text-rose-600 dark:text-rose-300'
+                          : 'text-gray-900 dark:text-white'
+                      }`}
+                    >
+                      {title}
+                    </h3>
 
-                  <p className="text-base text-gray-600 dark:text-gray-300">
-                    {metric.label}
+                    <p className="text-gray-600 dark:text-gray-300">
+                      {description}
+                    </p>
+                  </div>
+
+                  {i < flow.length - 1 && (
+                    <div className="flex items-center justify-center text-rose-500">
+                      <ArrowRight
+                        size={25}
+                        className="rotate-90 md:rotate-0"
+                        aria-hidden="true"
+                      />
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* RESEARCH */}
+
+          <Section title="Research & Discovery">
+            <p className={body}>
+              Desk research and conversations revealed a gap:
+              national career tools don't connect directly
+              to UMD majors and courses.
+            </p>
+
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                ['3', 'Interviews'],
+                ['2', 'Additional expressions of interest'],
+              ].map(([value, label]) => (
+                <div
+                  key={label}
+                  className={`${glass} p-5 text-center`}
+                >
+                  <p className={`text-4xl font-bold mb-2 ${gradient}`}>
+                    {value}
                   </p>
 
+                  <p className="text-gray-600 dark:text-gray-300">
+                    {label}
+                  </p>
                 </div>
-
               ))}
-
             </div>
 
-            <p className={paragraph}>
-              Major Decisions brings career and academic information
-              together in a single platform. I integrated the
-              OpenWebNinja and umd.io APIs to connect career exploration
-              with UMD's academic offerings.
+            <ZoomImage
+              src={images.research}
+              caption="Desk research — literature review, competitive analysis and student perspectives"
+            />
+          </Section>
+
+          {/* USER FLOW AND DESIGN DECISIONS */}
+
+          <Section title="User Flow & Design Decisions">
+            <ZoomImage
+              src={images.flow}
+              caption="Career-first user flow and opportunities for improvement"
+            />
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {designDecisions.map(([title, description]) => (
+                <div key={title}>
+                  <h3 className={`${subheading} mb-2`}>
+                    {title}
+                  </h3>
+
+                  <p className={body}>
+                    {description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Section>
+
+          {/* LOW FIDELITY */}
+
+          <Section title="Low Fidelity">
+            <div className="grid grid-cols-1 md:grid-cols-2 items-start gap-5 md:gap-6">
+              <ZoomImage
+                src={images.lowHome}
+                caption="Landing page — low-fidelity wireframe"
+                frame="bare"
+              />
+
+              <ZoomImage
+                src={images.lowAbout}
+                caption="About page — low-fidelity wireframe"
+                frame="bare"
+              />
+            </div>
+          </Section>
+
+          {/* HIGH FIDELITY */}
+
+          <Section title="High Fidelity">
+            <div className="grid grid-cols-1 md:grid-cols-2 items-start gap-5 md:gap-6">
+              <ZoomImage
+                src={images.highHome}
+                caption="Landing page — high-fidelity design"
+                frame="bare"
+              />
+
+              <ZoomImage
+                src={images.highAbout}
+                caption="About page — high-fidelity design"
+                frame="bare"
+              />
+            </div>
+          </Section>
+
+          {/* HEURISTIC EVALUATION */}
+
+          <Section title="Heuristic Evaluation">
+            <p className={body}>
+              My self-evaluation using Nielsen's heuristics
+              identified three high-priority issues: slow search
+              feedback, blank results and unclear major matches.
             </p>
 
-          </section>
+            <ZoomImage
+              src={images.heuristics}
+              caption="Heuristic evaluation — usability issues, severity and proposed fixes"
+            />
+          </Section>
 
+          {/* VERDICTS AND TESTING PLAN */}
 
-          {/* Reflection */}
+          <Section title="Verdicts, Decisions & Testing Plan">
+            <ZoomImage
+              src={images.decisions}
+              caption="Research verdict, design trade-offs and next-round testing plan"
+            />
 
-          <section className="border-t border-gray-900/10 dark:border-white/10 pt-8">
+            <p className={body}>
+              For the planned second round, I would track task
+              completion, time on task and ease ratings with
+              five UMD students.
+            </p>
+          </Section>
 
-            <h2 className={heading}>
-              Reflection
-            </h2>
+          {/* USER TESTING AND ITERATION */}
 
-            <p className={`${paragraph} max-w-4xl`}>
-              One of my biggest takeaways was that changing how we
-              approach a problem can make a difference in the user
-              experience. Instead of starting with a list of majors,
-              I wanted students to have a clearer picture of what
-              those majors could lead to.
+          <Section title="User Testing & Iteration">
+            <p className={body}>
+              Two informal usability sessions challenged my
+              assumptions and led to these changes:
             </p>
 
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              {changes.map(change => (
+                <article
+                  key={change.title}
+                  className={`${glass} p-6`}
+                >
+                  <h3 className={`${subheading} mb-4`}>
+                    {change.title}
+                  </h3>
+
+                  <p className="text-sm text-gray-500 dark:text-gray-400 mb-1">
+                    Before
+                  </p>
+
+                  <p className={`${body} mb-3`}>
+                    {change.before}
+                  </p>
+
+                  <p className="text-sm font-semibold text-rose-600 dark:text-rose-300 mb-1">
+                    What I changed
+                  </p>
+
+                  <p className={body}>
+                    {change.after}
+                  </p>
+                </article>
+              ))}
+            </div>
+
+            <ZoomImage
+              src={images.testing}
+              caption="Usability testing — feedback, before and after, and next iteration"
+            />
+          </Section>
+
+          {/* EXPANDABLE MIRO BOARD */}
+
+          <section className={`border-t ${divider} pt-7`}>
+            <details className="group">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-500 [&::-webkit-details-marker]:hidden">
+                <h2 className={heading}>
+                  Research Board
+                </h2>
+
+                <ChevronDown
+                  size={24}
+                  className="text-rose-500 group-open:rotate-180 transition-transform"
+                  aria-hidden="true"
+                />
+              </summary>
+
+              <div className="mt-5 overflow-hidden rounded-2xl border border-gray-900/10 dark:border-white/10 bg-white">
+                <iframe
+                  src={miroUrl}
+                  title="Major Decisions research and design process in Miro"
+                  loading="lazy"
+                  className="block w-full h-[420px] sm:h-[560px] md:h-[650px] border-0"
+                  allowFullScreen
+                />
+              </div>
+            </details>
           </section>
 
+          {/* DEVELOPMENT AND CHALLENGES */}
 
-          {/* What's Next */}
+          <Section title="Development & Challenges">
+            <p className={body}>
+              I built the responsive React application and
+              integrated real career and academic data using
+              two APIs.
+            </p>
 
-          <section>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {challenges.map(([title, description]) => (
+                <div key={title}>
+                  <h3 className={`${subheading} mb-2`}>
+                    {title}
+                  </h3>
 
-            <h2 className={heading}>
+                  <p className={body}>
+                    {description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </Section>
+
+          {/* FINAL DEPLOYED SITE — NO IMAGE CONTAINER */}
+
+          <section className={`border-t ${divider} pt-8 md:pt-10 space-y-6`}>
+            <div className="flex flex-wrap items-center gap-4">
+              <h2 className={heading}>
+                Final Deployed Site
+              </h2>
+
+              <a
+                href={liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={pinkButton}
+              >
+                Explore the live site
+                <ExternalLink size={18} />
+              </a>
+            </div>
+
+            <ImageWithFallback
+              src={images.final}
+              alt="Major Decisions deployed site showing career, major and course search results"
+              className="block w-full h-auto"
+              loading="lazy"
+            />
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 text-center">
+              {[
+                ['1,000+', 'Careers to explore'],
+                ['20+', 'Reusable UI components'],
+                ['2', 'API integrations'],
+              ].map(([value, label]) => (
+                <div key={label}>
+                  <p className={`text-4xl font-bold mb-2 ${gradient}`}>
+                    {value}
+                  </p>
+
+                  <p className="text-gray-600 dark:text-gray-300">
+                    {label}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* REFLECTION AND NEXT STEPS */}
+
+          <Section title="Reflection">
+            <p className={body}>
+              I learned that relevant results aren't enough;
+              students also need clear guidance, explanations
+              and feedback when data fails. Next time, I would
+              recruit earlier and test the search flow before
+              building it.
+            </p>
+
+            <p className={body}>
+              The platform works, but its effect on students'
+              decisions still needs testing.
+            </p>
+
+            <h3 className={`${heading} pt-3`}>
               What's Next?
-            </h2>
+            </h3>
 
-            <p className={`${paragraph} max-w-4xl`}>
-              I'd love to test the platform with more students,
-              improve the recommendations, and eventually expand it
-              to other universities.
-            </p>
-
-          </section>
+            <ul className={`${body} list-disc pl-6 space-y-2`}>
+              {nextSteps.map(step => (
+                <li key={step}>
+                  {step}
+                </li>
+              ))}
+            </ul>
+          </Section>
 
         </div>
 
-
-        {/* Bottom Navigation */}
+        {/* PROJECT NAVIGATION */}
 
         <ProjectNavigation />
 
       </div>
-
-    </section>
+    </main>
   );
 }

@@ -1,148 +1,420 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, ZoomIn } from 'lucide-react';
+import * as Dialog from '@radix-ui/react-dialog';
+
 import { ImageWithFallback } from '../components/figma/ImageWithFallback';
+import { ProjectTools } from '../components/ProjectTools';
 
-const waveclockImage = 'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/343e3e24-5315-41ae-9c60-a4bf5afc6e94_rw_1920.gif?h=d3c714eb3f9bc45a03b105a88eb41bf8';
-const imageCollageGif = 'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/f4bf0ef6-7912-434e-b060-e946069cbec4_rw_1920.gif?h=669c765c2383a43c198ad77f41ab43ce';
+import {
+  BackToMyWork,
+  ProjectNavigation,
+} from '../components/ProjectNavigation';
 
-export function P5jsPage() {
-  const projects = [
-    {
-      title: 'Waveclock',
-      overview: 'Waveclock that works with parametric curves, Perlin noise and animation to make a flower.',
-      tools: 'p5.js, JavaScript, OpenProcessing',
-      learned: 'Learned to optimize performance with spatial hashing, explored vector fields and noise-based motion, and discovered how simple rules create complex emergent patterns.',
-      image: waveclockImage,
-    },
-    {
-      title: 'Image Collage',
-      overview: 'An animated collage using different filters.',
-      tools: 'p5.js, JavaScript, OpenProcessing',
-      learned: 'Deepened understanding of recursion and mathematical modeling of nature, and explored the balance between control and randomness.',
-      image: imageCollageGif,
-    },
-  ];
 
-  const [currentIndex, setCurrentIndex] = useState(0);
+const cdn =
+  'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/';
 
-  const nextSlide = () => {
-    setCurrentIndex((currentIndex + 1) % projects.length);
-  };
+const waveclockImage =
+  `${cdn}343e3e24-5315-41ae-9c60-a4bf5afc6e94_rw_1920.gif?h=d3c714eb3f9bc45a03b105a88eb41bf8`;
 
-  const prevSlide = () => {
-    setCurrentIndex((currentIndex - 1 + projects.length) % projects.length);
-  };
+const imageCollageGif =
+  `${cdn}f4bf0ef6-7912-434e-b060-e946069cbec4_rw_1920.gif?h=669c765c2383a43c198ad77f41ab43ce`;
+
+
+const paragraph =
+  'text-base md:text-lg leading-relaxed text-gray-700 dark:text-gray-300';
+
+const sectionTitle =
+  'text-2xl md:text-3xl font-bold tracking-tight text-gray-900 dark:text-white';
+
+const backButton =
+  'inline-flex items-center gap-2 mb-8 px-5 py-3 rounded-full bg-white/50 dark:bg-white/10 border border-white/40 dark:border-white/20 text-gray-800 dark:text-white hover:scale-105 transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-500';
+
+
+/* Zoomable Artwork */
+
+function Artwork({
+  src,
+  title,
+  caption,
+  eager = false,
+}: {
+  src: string;
+  title: string;
+  caption: string;
+  eager?: boolean;
+}) {
 
   return (
-    <section className="min-h-screen pt-32 pb-20 px-6">
-      <div className="max-w-7xl mx-auto">
-        {/* Back Button */}
-        <Link
-          to="/creative-coding"
-          className="inline-flex items-center gap-2 mb-8 px-4 py-2 rounded-full backdrop-blur-xl bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/20 hover:bg-white/50 dark:hover:bg-white/20 transition-all duration-300 text-gray-700 dark:text-gray-300 hover:text-rose-500 dark:hover:text-rose-400"
+
+    <Dialog.Root>
+
+      <Dialog.Trigger asChild>
+
+        <button
+          type="button"
+          aria-label={`Enlarge ${title}`}
+          className="group relative block w-full overflow-hidden rounded-2xl md:rounded-3xl bg-neutral-950 shadow-lg cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-500"
         >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to Creative Coding</span>
-        </Link>
 
-        {/* Page Header */}
-        <div className="mb-16 text-center">
-          <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent mb-4">
-            Creative Coding
-          </h1>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-            p5.js / OpenProcessing explorations in generative art and interactive systems
-          </p>
-        </div>
+          <ImageWithFallback
+            src={src}
+            alt={title}
+            loading={eager ? 'eager' : 'lazy'}
+            className="block w-full aspect-video object-contain"
+          />
 
-        {/* Carousel Section */}
-        <div className="grid lg:grid-cols-2 gap-8 items-start">
-          {/* Carousel */}
-          <div className="relative backdrop-blur-xl bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/20 rounded-3xl overflow-hidden shadow-xl">
-            <div className="aspect-square bg-gray-100 dark:bg-gray-800">
-              {currentIndex === 1 ? (
-                <img
-                  src={projects[currentIndex].image}
-                  alt={projects[currentIndex].title}
-                  className="w-full h-full object-contain"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                  }}
-                />
-              ) : (
-                <ImageWithFallback
-                  src={projects[currentIndex].image}
-                  alt={projects[currentIndex].title}
-                  className="w-full h-full object-contain"
-                />
-              )}
+
+          {/* Hover Caption */}
+
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-gradient-to-t from-black/90 via-black/50 to-transparent px-5 pb-4 pt-12 text-left text-white opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100"
+          >
+
+            <span>
+
+              <span className="block font-semibold">
+
+                {title}
+
+              </span>
+
+              <span className="block text-xs md:text-sm text-white/80 mt-1">
+
+                {caption}
+
+              </span>
+
+            </span>
+
+            <ZoomIn
+              size={23}
+              className="shrink-0"
+            />
+
+          </span>
+
+        </button>
+
+      </Dialog.Trigger>
+
+
+      {/* Enlarged Image Preview */}
+
+      <Dialog.Portal>
+
+        <Dialog.Overlay className="fixed inset-0 z-[200] bg-black/85 backdrop-blur-sm" />
+
+        <Dialog.Content className="fixed left-1/2 top-1/2 z-[201] w-[94vw] max-w-[1400px] -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-neutral-950 text-white shadow-2xl outline-none">
+
+          <div className="flex items-center justify-between gap-4 p-4">
+
+            <div>
+
+              <Dialog.Title className="font-medium">
+
+                {title}
+
+              </Dialog.Title>
+
+              <Dialog.Description className="text-sm text-white/70 mt-1">
+
+                {caption}
+
+              </Dialog.Description>
+
             </div>
-            
-            {/* Navigation Buttons */}
-            <button
-              onClick={prevSlide}
-              className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full backdrop-blur-xl bg-white/40 dark:bg-black/40 border border-white/40 dark:border-white/20 hover:bg-white/60 dark:hover:bg-black/60 transition-all flex items-center justify-center text-gray-900 dark:text-white"
-            >
-              <ChevronLeft className="w-6 h-6" />
-            </button>
-            <button
-              onClick={nextSlide}
-              className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full backdrop-blur-xl bg-white/40 dark:bg-black/40 border border-white/40 dark:border-white/20 hover:bg-white/60 dark:hover:bg-black/60 transition-all flex items-center justify-center text-gray-900 dark:text-white"
-            >
-              <ChevronRight className="w-6 h-6" />
-            </button>
 
-            {/* Dots Indicator */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
-              {projects.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentIndex(index)}
-                  className={`w-2 h-2 rounded-full transition-all ${
-                    index === currentIndex
-                      ? 'bg-rose-500 w-8'
-                      : 'bg-white/50 hover:bg-white/70'
-                  }`}
+            <Dialog.Close asChild>
+
+              <button
+                type="button"
+                aria-label="Close image"
+                className="flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-white/10 hover:bg-white/20"
+              >
+
+                <X
+                  size={22}
+                  aria-hidden="true"
                 />
-              ))}
-            </div>
+
+              </button>
+
+            </Dialog.Close>
+
           </div>
 
-          {/* Project Details */}
-          <div className="backdrop-blur-xl bg-white/30 dark:bg-white/10 border border-white/40 dark:border-white/20 rounded-3xl p-8 space-y-6">
-            <div>
-              <h3 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-                {projects[currentIndex].title}
-              </h3>
-              <div className="flex items-center gap-2 text-sm text-rose-500 dark:text-rose-400">
-                <span>{currentIndex + 1} / {projects.length}</span>
-              </div>
-            </div>
 
-            <div>
-              <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2">Overview</h4>
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                {projects[currentIndex].overview}
-              </p>
-            </div>
+          <div className="h-[75dvh] flex items-center justify-center px-3 pb-4">
 
-            <div>
-              <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2">Tools</h4>
-              <p className="text-gray-700 dark:text-gray-300">
-                {projects[currentIndex].tools}
-              </p>
-            </div>
+            <ImageWithFallback
+              src={src}
+              alt={title}
+              className="block w-full h-full object-contain"
+            />
 
-            <div>
-              <h4 className="text-sm font-semibold text-gray-500 dark:text-gray-400 mb-2">What I Learned</h4>
-              <p className="text-gray-700 dark:text-gray-300 leading-relaxed">
-                {projects[currentIndex].learned}
-              </p>
-            </div>
           </div>
-        </div>
-      </div>
-    </section>
+
+        </Dialog.Content>
+
+      </Dialog.Portal>
+
+    </Dialog.Root>
+
   );
+
 }
+
+
+/* Creative Coding Page */
+
+export function P5jsPage() {
+
+  return (
+
+    <main className="min-h-screen pt-28 md:pt-32 pb-20 px-6 text-gray-900 dark:text-white">
+
+      <div className="max-w-6xl mx-auto">
+
+
+        {/* Back to My Work */}
+
+        <BackToMyWork className={backButton} />
+
+
+        {/* Project Introduction */}
+
+        <header className="mb-8">
+
+          <h1 className="text-5xl md:text-6xl font-bold tracking-tight bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent mb-4">
+
+            Creative Coding
+
+          </h1>
+
+
+          <p className={`${paragraph} max-w-4xl mb-6`}>
+
+            Explorations in generative art and animation
+            using p5.js, JavaScript, and OpenProcessing.
+
+          </p>
+
+
+          <div className="flex flex-wrap items-center gap-3">
+
+            {[
+              'Creative Coding',
+              'Generative Art',
+              'Animation',
+              'p5.js',
+            ].map(tag => (
+
+              <span
+                key={tag}
+                className="px-4 py-2 rounded-full bg-rose-400/15 text-rose-600 dark:text-rose-300 text-sm"
+              >
+
+                {tag}
+
+              </span>
+
+            ))}
+
+          </div>
+
+        </header>
+
+
+        {/* Animated Hero */}
+
+        <div className="mb-8">
+
+          <Artwork
+            src={waveclockImage}
+            title="Waveclock"
+            caption="Parametric curves, Perlin noise, and animated motion."
+            eager
+          />
+
+        </div>
+
+
+        {/* Project Details */}
+
+        <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 py-6 border-y border-gray-900/10 dark:border-white/10 mb-12">
+
+
+          {/* Role */}
+
+          <div>
+
+            <dt className="text-sm text-gray-500 dark:text-gray-400 mb-2">
+
+              My Role
+
+            </dt>
+
+            <dd className="font-medium">
+
+              Creative Coder
+
+            </dd>
+
+          </div>
+
+
+          {/* Deliverable */}
+
+          <div>
+
+            <dt className="text-sm text-gray-500 dark:text-gray-400 mb-2">
+
+              Deliverable
+
+            </dt>
+
+            <dd className="font-medium">
+
+              Two animated coding experiments
+
+            </dd>
+
+          </div>
+
+
+          {/* Tools */}
+
+          <div>
+
+            <dt className="text-sm text-gray-500 dark:text-gray-400 mb-1">
+
+              Tools
+
+            </dt>
+
+            <dd>
+
+              <ProjectTools
+                tools={[
+                  'JavaScript',
+                ]}
+              />
+
+              <p className="text-sm text-gray-600 dark:text-gray-400 mt-2">
+
+                p5.js · OpenProcessing
+
+              </p>
+
+            </dd>
+
+          </div>
+
+        </dl>
+
+
+        {/* Project Content */}
+
+        <div className="space-y-12 md:space-y-16">
+
+
+          {/* Waveclock */}
+
+          <section>
+
+            <h2 className={`${sectionTitle} mb-4`}>
+
+              Waveclock
+
+            </h2>
+
+            <p className={`${paragraph} max-w-4xl`}>
+
+              An animated flower-like composition created
+              with parametric curves and Perlin noise.
+              I explored how mathematical patterns and
+              small variations in movement can produce
+              organic forms.
+
+            </p>
+
+
+            <h3 className="text-lg md:text-xl font-semibold mt-6 mb-2">
+
+              What I Learned
+
+            </h3>
+
+            <p className={`${paragraph} max-w-4xl`}>
+
+              I learned about performance optimization
+              with spatial hashing, explored vector
+              fields and noise-based motion, and
+              discovered how simple rules can create
+              complex patterns.
+
+            </p>
+
+          </section>
+
+
+          {/* Image Collage */}
+
+          <section className="border-t border-gray-900/10 dark:border-white/10 pt-10">
+
+            <h2 className={`${sectionTitle} mb-4`}>
+
+              Image Collage
+
+            </h2>
+
+            <p className={`${paragraph} max-w-4xl mb-6`}>
+
+              An animated collage experimenting with
+              image manipulation and different visual
+              filters.
+
+            </p>
+
+
+            <Artwork
+              src={imageCollageGif}
+              title="Image Collage"
+              caption="Animated image collage with visual filters."
+            />
+
+
+            <h3 className="text-lg md:text-xl font-semibold mt-6 mb-2">
+
+              What I Learned
+
+            </h3>
+
+            <p className={`${paragraph} max-w-4xl`}>
+
+              I deepened my understanding of recursion
+              and mathematical modeling of nature while
+              exploring the balance between control
+              and randomness in generative artwork.
+
+            </p>
+
+          </section>
+
+        </div>
+
+
+        {/* Bottom Navigation */}
+
+        <ProjectNavigation />
+
+      </div>
+
+    </main>
+
+  );
+
+}
+
+export default P5jsPage;
