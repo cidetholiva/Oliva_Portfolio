@@ -4,7 +4,7 @@ import {
   GraphicDesignPage as ExistingGraphicDesignPage,
 } from './GraphicDesignPageBase';
 
-import { StudioAPage } from './StudioAPage(2)';
+import { StudioAPage } from './StudioAPage';
 import { MICAPage } from './MICAPage';
 
 export function GraphicDesignPage() {

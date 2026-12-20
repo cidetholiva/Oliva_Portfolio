@@ -3,7 +3,7 @@ import {
   GraphicDesignPage as ExistingGraphicDesignPage,
 } from './GraphicDesignPageBase';
 
-import { StudioAPage } from './StudioAPage(2)';
+import { StudioAPage } from './StudioAPage';
 
 export function GraphicDesignPage() {
   const [params] = useSearchParams();
