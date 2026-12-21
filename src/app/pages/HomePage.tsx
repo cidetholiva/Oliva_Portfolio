@@ -76,7 +76,7 @@ export function HomePage({
             rel="noreferrer"
             className="hover:text-rose-500 transition-colors"
           >
-            Icon credits
+        
           </a>
         </div>
 
