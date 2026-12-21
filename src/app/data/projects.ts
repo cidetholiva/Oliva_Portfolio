@@ -28,7 +28,9 @@ export type GraphicDesignProject = ArchiveProject & {
 const cdn =
   'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/';
 
-/* OPTIMIZED THUMBNAILS */
+/* ==============================
+   OPTIMIZED THUMBNAILS
+============================== */
 
 const existingCovers = import.meta.glob(
   '../assets/archive/*.webp',
@@ -50,7 +52,9 @@ const cover = (id: string, original: string) =>
 const currentCover = (id: string, original: string) =>
   localThumbnail(id) ?? `${cdn}${original}`;
 
-/* GRAPHIC DESIGN CLIENTS */
+/* ==============================
+   GRAPHIC DESIGN CLIENTS
+============================== */
 
 type ClientDefinition = {
   id: string;
@@ -71,6 +75,7 @@ const clients: ClientDefinition[] = [
     years: [2026],
     coverImage: `${cdn}fdb81927-c9cb-4097-ab34-91bdf9e8402a_rw_3840.jpg?h=b3a550e938f8b6332826e4c1428f8b12`,
   },
+
   {
     id: 'studio-a',
     title: 'Studio A',
@@ -80,6 +85,7 @@ const clients: ClientDefinition[] = [
     years: [2026],
     coverImage: `${cdn}b94c8779-6a82-481d-9b6e-14614ade7719_rw_1920.png?h=358d83342e51b8eb2cf7c1120a371ff4`,
   },
+
   {
     id: 'colorstack',
     title: 'ColorStack',
@@ -89,6 +95,7 @@ const clients: ClientDefinition[] = [
     coverImage: `${cdn}f17ce181-b367-4ab3-a969-8d77ff360523_rw_1200.jpeg?h=db83b7c31783f50be1cab07f8ef7b46f`,
     link: '/project/colorstack',
   },
+
   {
     id: 'risucon',
     title: 'RisuCon',
@@ -98,6 +105,7 @@ const clients: ClientDefinition[] = [
     coverImage: `${cdn}8fce9947-93e3-4602-84f6-d5cf52fa96ff_rw_1200.jpeg?h=767befb44486299154ef64af82f45195`,
     link: '/project/risucon',
   },
+
   {
     id: 'dj-kobra',
     title: 'DJ Kobra × Looney’s',
@@ -107,6 +115,7 @@ const clients: ClientDefinition[] = [
     coverImage: `${cdn}b54c1475-cd98-4634-99d8-6d404fac56ee_rw_1200.jpeg?h=abf8788cc069087b83d4462a81dfe6b8`,
     link: '/project/dj-kobra',
   },
+
   {
     id: 'hope-center',
     title: 'Hope Center',
@@ -116,6 +125,7 @@ const clients: ClientDefinition[] = [
     coverImage: `${cdn}34cb76a7-f29f-4a57-b798-0f1aa6fbe6b7_rw_1200.jpeg?h=17459b71b2640333c9525a49cd92c0fc`,
     link: '/project/hope-center',
   },
+
   {
     id: 'jb-pac',
     title: 'JB Pac',
@@ -125,6 +135,7 @@ const clients: ClientDefinition[] = [
     coverImage: `${cdn}fdd291f8-5d46-4404-9e8c-4f64748a4664_rw_600.png?h=af70197f0fe04186264cf2d57af44849`,
     link: '/project/jb-pac',
   },
+
   {
     id: 'astro-tv-nani-fc',
     title: 'AstroTV & Nani FC',
@@ -134,6 +145,7 @@ const clients: ClientDefinition[] = [
     coverImage: `${cdn}62a0a03a-4aaf-458e-9638-1e76a84ff511_rw_1200.jpeg?h=e7561b8259efb5d75790fc1705c99d9e`,
     link: '/project/astro-tv-nani-fc',
   },
+
   {
     id: 'servpro',
     title: 'ServPro',
@@ -143,6 +155,7 @@ const clients: ClientDefinition[] = [
     coverImage: `${cdn}27c86f9a-257d-4396-8b18-0264c41f4e5d_rw_600.png?h=c4fd6d7b4b2cef8fc9cfafe8d2f9293e`,
     link: '/project/servpro',
   },
+
   {
     id: 'principal-gallery',
     title: 'Principle Gallery',
@@ -152,6 +165,7 @@ const clients: ClientDefinition[] = [
     coverImage: `${cdn}fcc2c301-709d-4abd-bb66-ff1bb3b9c001_rw_1200.jpg?h=43c56cbaaa28b32e6e76213d9bdee685`,
     link: '/project/principle-gallery',
   },
+
   {
     id: 'waverly-street-gallery',
     title: 'Waverly Street Gallery',
@@ -161,6 +175,7 @@ const clients: ClientDefinition[] = [
     coverImage: `${cdn}0ad475cf-b134-4e2c-ac23-6c33f6f91b39_rw_1200.png?h=3c4a3d36e2bb0b0a2f638a8c0b1d803c`,
     link: '/project/waverly-street-gallery',
   },
+
   {
     id: 'new-orleans-drawing-group',
     title: 'New Orleans Drawing Group',
@@ -170,6 +185,7 @@ const clients: ClientDefinition[] = [
     coverImage: `${cdn}902bac1f-cde6-49d1-8688-2c3b97d1e090_rw_1200.png?h=6370cdcc176e2c925ec0cdcab989fc05`,
     link: '/project/new-orleans-drawing-group',
   },
+
   {
     id: 'terpzone',
     title: 'TerpZone',
@@ -181,7 +197,9 @@ const clients: ClientDefinition[] = [
   },
 ];
 
-/* GRAPHIC DESIGN ARTWORK */
+/* ==============================
+   GRAPHIC DESIGN ARTWORK
+============================== */
 
 const clientImages = import.meta.glob(
   '../assets/graphic-design/*/*.{png,jpg,jpeg,webp,gif,avif}',
@@ -212,7 +230,9 @@ for (const [path, url] of Object.entries(clientImages)) {
   }
 }
 
-/* TEMPORARY COVER IMAGES */
+/* ==============================
+   TEMPORARY COVER IMAGES
+============================== */
 
 function placeholderCover(title: string) {
 
@@ -248,7 +268,9 @@ function placeholderCover(title: string) {
   return `data:image/svg+xml,${encodeURIComponent(artwork)}`;
 }
 
-/* GRAPHIC DESIGN PROJECTS */
+/* ==============================
+   GRAPHIC DESIGN PROJECTS
+============================== */
 
 export const graphicDesignProjects: GraphicDesignProject[] =
   clients.map((client): GraphicDesignProject => {
@@ -309,9 +331,11 @@ export const graphicDesignProjects: GraphicDesignProject[] =
 
   });
 
-/* ALL PORTFOLIO PROJECTS */
+/* ==============================
+   ALL PORTFOLIO PROJECTS
+============================== */
 
-export const archiveProjects: ArchiveProject[] = [
+const originalArchiveProjects: ArchiveProject[] = [
 
   /* PRODUCT & UX/UI DESIGN */
 
@@ -327,15 +351,18 @@ export const archiveProjects: ArchiveProject[] = [
     ),
 
     link: '/project/majordecisions',
+
     categories: [
       'Product & UX/UI Design',
       'Full-Stack Development',
     ],
+
     tags: [
       'Product Design',
       'UX Research',
       'Full-Stack',
     ],
+
     years: [2025],
   },
 
@@ -351,13 +378,16 @@ export const archiveProjects: ArchiveProject[] = [
     ),
 
     link: '/project/techtopia',
+
     categories: ['Product & UX/UI Design'],
+
     tags: [
       'Product Design',
       'Game Design',
       'UI/UX',
       'Education',
     ],
+
     years: [2026],
   },
 
@@ -373,16 +403,19 @@ export const archiveProjects: ArchiveProject[] = [
     ),
 
     link: '/project/clarity',
+
     categories: [
       'Product & UX/UI Design',
       'Full-Stack Development',
       'Data & AI',
     ],
+
     tags: [
       'Product Design',
       'Frontend Development',
       'AI',
     ],
+
     years: [2026],
   },
 
@@ -398,16 +431,19 @@ export const archiveProjects: ArchiveProject[] = [
     ),
 
     link: '/project/convers8',
+
     categories: [
       'Product & UX/UI Design',
       'Full-Stack Development',
       'Data & AI',
     ],
+
     tags: [
       'Interaction Design',
       'Conversational AI',
       'Frontend',
     ],
+
     years: [2025],
   },
 
@@ -423,12 +459,15 @@ export const archiveProjects: ArchiveProject[] = [
     ),
 
     link: '/project/iconsultancy',
+
     categories: ['Product & UX/UI Design'],
+
     tags: [
       'UX Research',
       'Accessibility',
       'Information Architecture',
     ],
+
     years: [2025],
   },
 
@@ -441,12 +480,15 @@ export const archiveProjects: ArchiveProject[] = [
     image: `${cdn}2729e43e-a294-40c4-a628-f0a98a2b5921_rw_1200.jpeg?h=930bead9e8746492199359523defd5f6`,
 
     link: '/project/snaplens',
+
     categories: ['Immersive Media & Games'],
+
     tags: [
       'AR',
       'Body Tracking',
       '3D Animation',
     ],
+
     years: [],
   },
 
@@ -462,12 +504,15 @@ export const archiveProjects: ArchiveProject[] = [
     ),
 
     link: '/project/trustfund',
+
     categories: ['Product & UX/UI Design'],
+
     tags: [
       'Product Design',
       'Fintech',
       'Mobile Design',
     ],
+
     years: [2024],
   },
 
@@ -483,12 +528,15 @@ export const archiveProjects: ArchiveProject[] = [
     ),
 
     link: '/project/touchdowntravels',
+
     categories: ['Product & UX/UI Design'],
+
     tags: [
       'Product Design',
       'UX Research',
       'Mobile Design',
     ],
+
     years: [2024],
   },
 
@@ -506,15 +554,18 @@ export const archiveProjects: ArchiveProject[] = [
     ),
 
     link: '/project/lightmotion',
+
     categories: [
       'Immersive Media & Games',
       'Product & UX/UI Design',
     ],
+
     tags: [
       'AR',
       'Interaction Design',
       'Fitness',
     ],
+
     years: [2025],
   },
 
@@ -527,12 +578,15 @@ export const archiveProjects: ArchiveProject[] = [
     image: `${cdn}0158a42b-7598-4ecd-946c-201dbfff7585_rw_1200.png?h=c1b0aef12d3084338a13d26f9893c416`,
 
     link: '/project/vrmeditation',
+
     categories: ['Immersive Media & Games'],
+
     tags: [
       'VR',
       'Unity',
       'Adventure',
     ],
+
     years: [2024],
   },
 
@@ -548,12 +602,15 @@ export const archiveProjects: ArchiveProject[] = [
     ),
 
     link: '/project/arcityexplorer',
+
     categories: ['Immersive Media & Games'],
+
     tags: [
       'Unity',
       'Game Design',
       'Survival',
     ],
+
     years: [2024],
   },
 
@@ -568,12 +625,15 @@ export const archiveProjects: ArchiveProject[] = [
     image: `${cdn}c4e69114-81bb-4226-991d-d962f4842a3e_rw_1200.gif?h=45daf048328c1bc76d19f0e52338d13a`,
 
     link: '/creative-coding/animation',
+
     categories: ['Animation & Art'],
+
     tags: [
       '2D Animation',
       'Mixed Media',
       'Visual Storytelling',
     ],
+
     years: [],
   },
 
@@ -586,12 +646,15 @@ export const archiveProjects: ArchiveProject[] = [
     image: `${cdn}eb6d3add-890a-4a03-8178-2b3ae0f937b2_rw_1200.gif?h=22b72e661e123999685089c6e20fce30`,
 
     link: '/creative-coding/what-was-that',
+
     categories: ['Animation & Art'],
+
     tags: [
       '2D Animation',
       'Character Design',
       'Sound Design',
     ],
+
     years: [],
   },
 
@@ -609,12 +672,15 @@ export const archiveProjects: ArchiveProject[] = [
     ),
 
     link: '/data-analytics/beats',
+
     categories: ['Data & AI'],
+
     tags: [
       'SQL',
       'Python',
       'Tableau',
     ],
+
     years: [],
   },
 
@@ -630,12 +696,15 @@ export const archiveProjects: ArchiveProject[] = [
     ),
 
     link: '/data-analytics/academic',
+
     categories: ['Data & AI'],
+
     tags: [
       'R',
       'Machine Learning',
       'Statistics',
     ],
+
     years: [],
   },
 
@@ -650,12 +719,15 @@ export const archiveProjects: ArchiveProject[] = [
     image: `${cdn}5bcd33f0-b1a5-4b24-8130-9a2cffa93e8d_rw_600.png?h=bc7a9926ac8f119b93a5db82b18a9aea`,
 
     link: '/creative-coding/visual-art',
+
     categories: ['Animation & Art'],
+
     tags: [
       'Drawing',
       'Color Theory',
       'Composition',
     ],
+
     years: [2023],
   },
 
@@ -668,11 +740,15 @@ export const archiveProjects: ArchiveProject[] = [
     image: `${cdn}f24c8985-892e-4655-b846-32b520e4eb43.png?h=c76dcfd24110d613007a0e8e6769a9e9`,
 
     link: '/creative-coding/p5js',
+
     categories: ['Animation & Art'],
+
     tags: [
-      'p5.js',
       'Creative Coding',
+      'Generative Art',
+      'Interactive Experiences',
     ],
+
     years: [],
   },
 
@@ -687,12 +763,15 @@ export const archiveProjects: ArchiveProject[] = [
     image: `${cdn}3599a712-6cf2-4009-9f03-ed7284b7f967_rw_1200.gif?h=90abbf92f98c610e19a52a245751e50a`,
 
     link: '/project/dreamscape',
+
     categories: ['Immersive Media & Games'],
+
     tags: [
       'VR',
       'Unity',
       'Escape Room',
     ],
+
     years: [2025],
   },
 
@@ -701,3 +780,22 @@ export const archiveProjects: ArchiveProject[] = [
   ...graphicDesignProjects,
 
 ];
+
+/* ==============================
+   OPTIMIZED ARCHIVE EXPORT
+
+   Use local WebP thumbnails
+   when available.
+
+   Preserve original GIFs.
+   Fall back to original images.
+============================== */
+
+export const archiveProjects: ArchiveProject[] =
+  originalArchiveProjects.map(project => ({
+    ...project,
+
+    image: /\.(gif)(?:\?|$)/i.test(project.image)
+      ? project.image
+      : localThumbnail(project.id) ?? project.image,
+  }));

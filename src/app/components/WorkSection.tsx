@@ -11,7 +11,10 @@ import {
 import { WorkGrid } from './WorkGrid';
 import { ProjectArchive } from './ProjectArchive';
 import { ProjectTimeline } from './ProjectTimeline';
-import { useWorkPreference } from './ProjectNavigation';
+import {
+  useWorkPreference,
+  WORK_RESET_EVENT,
+} from './ProjectNavigation';
 
 import './work-archive.css';
 
@@ -174,6 +177,28 @@ export function WorkSection() {
   // This also works with React Strict Mode's extra render.
   useEffect(() => {
     hasMountedWorkSection = true;
+  }, []);
+
+  // Reset when Home or the navigation logo is clicked.
+  useEffect(() => {
+    const handleHomeReset = () => {
+      setView('Archive');
+      setCategory(defaultCategory);
+      setYear('all');
+      setSelection('');
+    };
+
+    window.addEventListener(
+      WORK_RESET_EVENT,
+      handleHomeReset
+    );
+
+    return () => {
+      window.removeEventListener(
+        WORK_RESET_EVENT,
+        handleHomeReset
+      );
+    };
   }, []);
 
   const projects = useMemo(() => {

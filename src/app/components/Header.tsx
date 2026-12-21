@@ -12,6 +12,8 @@ import {
   useNavigate,
 } from 'react-router-dom';
 
+import { resetWorkPreferences } from './ProjectNavigation';
+
 interface HeaderProps {
   isDarkMode: boolean;
   toggleDarkMode: () => void;
@@ -64,6 +66,11 @@ export function Header({
   /* Navigate without reloading the website */
 
   const scrollToSection = (sectionId: string) => {
+
+    // Only Home resets the Work section.
+    if (sectionId === 'home') {
+      resetWorkPreferences();
+    }
 
     if (isHomePage) {
 
@@ -121,10 +128,25 @@ export function Header({
 
           <Link
             to="/"
-            onClick={() => {
+            onClick={(event) => {
+
+              if (
+                event.defaultPrevented ||
+                event.button !== 0 ||
+                event.metaKey ||
+                event.ctrlKey ||
+                event.shiftKey ||
+                event.altKey
+              ) {
+                return;
+              }
+
               if (isHomePage) {
                 scrollToSection('home');
+              } else {
+                resetWorkPreferences();
               }
+
             }}
             className="text-2xl font-semibold bg-gradient-to-r from-rose-500 to-pink-500 bg-clip-text text-transparent hover:opacity-80 transition-opacity"
           >

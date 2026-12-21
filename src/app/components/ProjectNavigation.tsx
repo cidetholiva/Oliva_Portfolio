@@ -6,6 +6,22 @@ import { archiveProjects } from '../data/projects';
 
 const prefix = 'oliva-work:';
 
+/* Reset Work Preferences */
+
+export const WORK_RESET_EVENT = 'oliva-work:reset';
+
+export function resetWorkPreferences() {
+  try {
+    ['view', 'category', 'year', 'selection'].forEach(key => {
+      sessionStorage.removeItem(prefix + key);
+    });
+  } catch {
+    // Continue normally if storage is unavailable.
+  }
+
+  window.dispatchEvent(new Event(WORK_RESET_EVENT));
+}
+
 /* Read Saved Preferences */
 
 export function readWorkPreference<T>(
