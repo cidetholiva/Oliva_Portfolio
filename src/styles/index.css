@@ -1,3 +1,215 @@
+
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+
+/* ==============================
+   LIGHT MODE
+============================== */
+
+:root:not(.dark) {
+  --portfolio-accent: #AB0050;
+  --portfolio-accent-hover: #990049;
+  --portfolio-heading-start: #D91848;
+  --portfolio-heading-end: #CE2580;
+  --portfolio-button-start: #D6004D;
+  --portfolio-button-end: #D32177;
+}
+
+/* Pink text and links */
+
+:root:not(.dark) :is(
+  .text-rose-300,
+  .text-rose-400,
+  .text-rose-500,
+  .text-rose-600,
+  .text-pink-400,
+  .text-pink-500,
+  .text-pink-600
+) {
+  color: var(--portfolio-accent);
+}
+
+/* Hover colors */
+
+:root:not(.dark) :is(
+  [class~="hover:text-rose-400"],
+  [class~="hover:text-rose-500"],
+  [class~="hover:text-rose-600"],
+  [class~="hover:text-pink-500"]
+):hover {
+  color: var(--portfolio-accent-hover);
+}
+
+/* Smaller gradient text */
+
+:root:not(.dark)
+.bg-clip-text.text-transparent[class*="from-rose-"] {
+  background-image: linear-gradient(
+    to right,
+    #AB0050,
+    #A60070
+  );
+}
+
+/* Large gradient headings */
+
+:root:not(.dark)
+:is(h1, h2, h3, .text-4xl, .text-5xl, .text-6xl, .text-7xl).bg-clip-text.text-transparent[class*="from-rose-"] {
+  background-image: linear-gradient(
+    to right,
+    var(--portfolio-heading-start),
+    var(--portfolio-heading-end)
+  );
+}
+
+/* Homepage greeting */
+
+:root:not(.dark) #home h1.bg-clip-text {
+  background-image: linear-gradient(
+    to bottom right,
+    #D91848,
+    #CE2580,
+    #D22A53
+  );
+}
+
+/* Pink gradient buttons */
+
+:root:not(.dark)
+:is(.from-rose-400, .from-rose-500, .from-pink-500).to-pink-500.text-white:not(.bg-clip-text),
+:root:not(.dark)
+:is(button, a).bg-rose-500.text-white,
+:root:not(.dark)
+:is(button, a).bg-pink-500.text-white,
+:root:not(.dark)
+:is(button, a)[class~="hover:from-rose-500"][class~="hover:to-pink-500"][class~="hover:text-white"]:hover {
+  background-image: linear-gradient(
+    to right,
+    var(--portfolio-button-start),
+    var(--portfolio-button-end)
+  );
+  color: #FFFFFF;
+}
+
+/* Work archive colors */
+
+:root:not(.dark) .work-section {
+  --work-accent: #AB0050;
+  --work-chip-text: #A22155;
+}
+
+/* ==============================
+   DARK MODE
+   Strawberry Pink
+============================== */
+
+.dark {
+  --portfolio-accent: #FFC0DA;
+  --portfolio-accent-hover: #FFD0E5;
+  --portfolio-heading-start: #FFD0E5;
+  --portfolio-heading-end: #FFACD0;
+  --portfolio-button-start: #FF59A5;
+  --portfolio-button-end: #FFB8D2;
+  --portfolio-button-text: #191522;
+}
+
+/* All existing pink text and links */
+
+.dark :is(
+  .text-rose-300,
+  .text-rose-400,
+  .text-rose-500,
+  .text-rose-600,
+  .text-pink-300,
+  .text-pink-400,
+  .text-pink-500,
+  .text-pink-600,
+  [class~="dark:text-rose-300"],
+  [class~="dark:text-rose-400"],
+  [class~="dark:text-rose-500"],
+  [class~="dark:text-rose-600"],
+  [class~="dark:text-pink-300"],
+  [class~="dark:text-pink-400"],
+  [class~="dark:text-pink-500"],
+  [class~="dark:text-pink-600"]
+) {
+  color: var(--portfolio-accent);
+}
+
+/* Light pink gradient headings and logo */
+
+.dark .bg-clip-text.text-transparent[class*="from-rose-"],
+.dark .bg-clip-text.text-transparent[class*="from-pink-"] {
+  background-image: linear-gradient(
+    to right,
+    var(--portfolio-heading-start),
+    var(--portfolio-heading-end)
+  );
+
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Homepage greeting */
+
+.dark #home h1.bg-clip-text {
+  background-image: linear-gradient(
+    to bottom right,
+    #FFD0E5,
+    #FFACD0
+  );
+}
+
+/* Pink hover states */
+
+.dark :is(
+  [class~="hover:text-rose-400"],
+  [class~="hover:text-rose-500"],
+  [class~="hover:text-rose-600"],
+  [class~="hover:text-pink-500"],
+  [class~="dark:hover:text-rose-300"],
+  [class~="dark:hover:text-rose-400"],
+  [class~="dark:hover:text-rose-500"]
+):hover {
+  color: var(--portfolio-accent-hover);
+}
+
+/* Group hover text */
+
+.dark .group:hover :is(
+  [class~="group-hover:text-rose-500"],
+  [class~="group-hover:text-rose-600"],
+  [class~="dark:group-hover:text-rose-400"]
+) {
+  color: var(--portfolio-accent-hover);
+}
+
+/* Pink gradient buttons with dark text */
+
+.dark
+:is(.from-rose-400, .from-rose-500, .from-pink-500).to-pink-500.text-white:not(.bg-clip-text),
+.dark
+:is(button, a).bg-rose-500.text-white,
+.dark
+:is(button, a).bg-pink-500.text-white,
+.dark
+:is(button, a)[class~="hover:from-rose-500"][class~="hover:to-pink-500"][class~="hover:text-white"]:hover {
+  background-image: linear-gradient(
+    to right,
+    var(--portfolio-button-start),
+    var(--portfolio-button-end)
+  );
+
+  color: var(--portfolio-button-text);
+}
+
+/* Work archive colors */
+
+.dark .work-section {
+  --work-accent: #FFC0DA;
+  --work-chip-text: #FFD0E5;
+  --work-focus: #FFC0DA;
+}

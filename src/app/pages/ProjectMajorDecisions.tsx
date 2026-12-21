@@ -1,3 +1,4 @@
+
 import { useState, type ReactNode } from 'react';
 import {
   ArrowRight,
@@ -113,7 +114,7 @@ function ZoomImage({
           <button
             type="button"
             aria-label={`Enlarge ${caption}`}
-            className={`group relative block w-full overflow-hidden cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-500 ${frameClass}`}
+            className={`relative block w-full overflow-hidden cursor-zoom-in focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-rose-500 ${frameClass}`}
           >
             <ImageWithFallback
               src={src}
@@ -121,10 +122,6 @@ function ZoomImage({
               loading="lazy"
               className="block w-full h-auto"
             />
-
-            <span className="pointer-events-none absolute inset-x-0 bottom-0 bg-black/75 px-4 py-3 text-left text-sm font-medium text-white opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity">
-              {caption}
-            </span>
           </button>
         </Dialog.Trigger>
 
@@ -174,6 +171,38 @@ function DemoPlayer() {
 
   return (
     <div className="relative aspect-video overflow-hidden rounded-2xl shadow-lg bg-black">
+      <style>{`
+        .major-decisions-video-trigger .major-decisions-video-play,
+        .major-decisions-video-trigger .major-decisions-video-overlay {
+          opacity: 0 !important;
+          pointer-events: none;
+          transition: opacity 0.3s ease;
+        }
+
+        .major-decisions-video-trigger:hover .major-decisions-video-play,
+        .major-decisions-video-trigger:focus-visible .major-decisions-video-play {
+          opacity: 1 !important;
+        }
+
+        .major-decisions-video-trigger:hover .major-decisions-video-overlay,
+        .major-decisions-video-trigger:focus-visible .major-decisions-video-overlay {
+          opacity: 0.45 !important;
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+          .major-decisions-video-trigger .major-decisions-video-play {
+            opacity: 1 !important;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .major-decisions-video-trigger .major-decisions-video-play,
+          .major-decisions-video-trigger .major-decisions-video-overlay {
+            transition: none;
+          }
+        }
+      `}</style>
+
       {playing ? (
         <iframe
           src={`https://www.youtube.com/embed/${videoId}?autoplay=1&playsinline=1`}
@@ -187,7 +216,7 @@ function DemoPlayer() {
           type="button"
           aria-label="Play Major Decisions demo video"
           onClick={() => setPlaying(true)}
-          className="group relative block w-full h-full overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-rose-500"
+          className="major-decisions-video-trigger group relative block w-full h-full overflow-hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-rose-500"
         >
           <ImageWithFallback
             src={images.hero}
@@ -196,9 +225,15 @@ function DemoPlayer() {
             loading="eager"
           />
 
-          <span className="absolute inset-0 bg-black/25 group-hover:bg-black/45 transition-colors" />
+          <span
+            aria-hidden="true"
+            className="major-decisions-video-overlay absolute inset-0 bg-black"
+          />
 
-          <span className="absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-xl shadow-rose-500/30 transition-transform group-hover:scale-110 group-focus-visible:scale-110">
+          <span
+            aria-hidden="true"
+            className="major-decisions-video-play absolute left-1/2 top-1/2 flex h-24 w-24 -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center gap-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 text-white shadow-xl shadow-rose-500/30"
+          >
             <Play
               size={25}
               fill="currentColor"
@@ -699,7 +734,7 @@ export function ProjectMajorDecisions() {
             </div>
           </Section>
 
-          {/* FINAL DEPLOYED SITE — NO IMAGE CONTAINER */}
+          {/* FINAL DEPLOYED SITE */}
 
           <section className={`border-t ${divider} pt-8 md:pt-10 space-y-6`}>
             <div className="flex flex-wrap items-center gap-4">
