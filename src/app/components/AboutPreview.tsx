@@ -43,12 +43,12 @@ export function AboutPreview() {
             <div className="space-y-6 text-base md:text-lg leading-relaxed text-gray-700 dark:text-gray-300">
 
               <p>
-                Hi! I'm Cideth Oliva,a first-gen college graduate from UMD currently pursuing my Master's in Information Systems & AI. I love
-                exploring the creative and technical sides of tech,
-                with a particular interest in accessibility, inclusive
-                design, and representation. I'm currently a Product
-                Management and UI/UX Extern at BeReal and am looking
-                for opportunities in product, design, and development.
+               Hi! I'm Cideth Oliva, a first-gen college graduate from UMD pursuing 
+               my Master's in Information Systems & AI. I love exploring the creative 
+               and technical sides of tech, with interests in accessibility, inclusive 
+               design, media, and entertainment. I'm currently a Product Management 
+               and UI/UX Extern at BeReal and am looking for opportunities in product, 
+               design, and development.
               </p>
 
               <p>
