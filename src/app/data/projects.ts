@@ -367,31 +367,6 @@ const originalArchiveProjects: ArchiveProject[] = [
   },
 
   {
-    id: 'techtopia',
-    title: 'Techtopia',
-    description:
-      'A game-based learning platform designed to help Tech Turn Up students stay connected and continue building skills after summer programming.',
-
-    image: currentCover(
-      'techtopia',
-      '9265c082-0826-4b80-bbb6-74fea65a9225_rw_1920.png?h=b3a8b494bc1998aee0d8689035beb9a5'
-    ),
-
-    link: '/project/techtopia',
-
-    categories: ['Product & UX/UI Design'],
-
-    tags: [
-      'Product Design',
-      'Game Design',
-      'UI/UX',
-      'Education',
-    ],
-
-    years: [2026],
-  },
-
-  {
     id: 'clarity',
     title: 'CLARITY – CTIS, Inc.',
     description:
@@ -417,6 +392,78 @@ const originalArchiveProjects: ArchiveProject[] = [
     ],
 
     years: [2026],
+  },
+
+  {
+    id: 'iconsultancy',
+    title: 'iConsultancy',
+    description:
+      'A user-centered website redesign that helps students and partners understand UMD’s iConsultancy program and get involved.',
+
+    image: currentCover(
+      'iconsultancy',
+      '6fb5b607-08dd-4641-b8ef-71720519ab91_rw_1200.png?h=1cd997c6d1c2e76f9eb5c56eaa68607c'
+    ),
+
+    link: '/project/iconsultancy',
+
+    categories: ['Product & UX/UI Design'],
+
+    tags: [
+      'UX Research',
+      'Accessibility',
+      'Information Architecture',
+    ],
+
+    years: [2025],
+  },
+
+  {
+    id: 'touchdowntravels',
+    title: 'Touchdown Travels',
+    description:
+      'A mobile travel planning and booking concept that brings trip research, itineraries, and reservations together.',
+
+    image: cover(
+      'touchdowntravels',
+      'e047b9b8-732d-42e0-af84-98fa429fc583_rw_1920.png?h=1b3f873a19ad72f028edd25692310ac5'
+    ),
+
+    link: '/project/touchdowntravels',
+
+    categories: ['Product & UX/UI Design'],
+
+    tags: [
+      'Product Design',
+      'UX Research',
+      'Mobile Design',
+    ],
+
+    years: [2024],
+  },
+
+  {
+    id: 'trustfund',
+    title: 'TrustFund',
+    description:
+      'A mobile finance prototype that helps parents and teens communicate about spending, requests, and financial responsibility.',
+
+    image: cover(
+      'trustfund',
+      'bf4ee631-41bc-48c9-bced-7d5c5ed0b95c_rw_1200.png?h=826194631606971fa860f873d01c06a6'
+    ),
+
+    link: '/project/trustfund',
+
+    categories: ['Product & UX/UI Design'],
+
+    tags: [
+      'Product Design',
+      'Fintech',
+      'Mobile Design',
+    ],
+
+    years: [2024],
   },
 
   {
@@ -448,28 +495,31 @@ const originalArchiveProjects: ArchiveProject[] = [
   },
 
   {
-    id: 'iconsultancy',
-    title: 'iConsultancy',
+    id: 'techtopia',
+    title: 'Techtopia',
     description:
-      'A user-centered website redesign that helps students and partners understand UMD’s iConsultancy program and get involved.',
+      'A game-based learning platform designed to help Tech Turn Up students stay connected and continue building skills after summer programming.',
 
-    image: cover(
-      'iconsultancy',
-      'b00a0584-3aae-4810-9f07-2ebbb22c4e2a_rw_1200.png?h=d739c57573dc5536b879c1dd1788ca55'
+    image: currentCover(
+      'techtopia',
+      '9265c082-0826-4b80-bbb6-74fea65a9225_rw_1920.png?h=b3a8b494bc1998aee0d8689035beb9a5'
     ),
 
-    link: '/project/iconsultancy',
+    link: '/project/techtopia',
 
     categories: ['Product & UX/UI Design'],
 
     tags: [
-      'UX Research',
-      'Accessibility',
-      'Information Architecture',
+      'Product Design',
+      'Game Design',
+      'UI/UX',
+      'Education',
     ],
 
-    years: [2025],
+    years: [2026],
   },
+
+  /* IMMERSIVE MEDIA & GAMES */
 
   {
     id: 'snaplens',
@@ -493,56 +543,6 @@ const originalArchiveProjects: ArchiveProject[] = [
   },
 
   {
-    id: 'trustfund',
-    title: 'TrustFund',
-    description:
-      'A mobile finance prototype that helps parents and teens communicate about spending, requests, and financial responsibility.',
-
-    image: cover(
-      'trustfund',
-      'bf4ee631-41bc-48c9-bced-7d5c5ed0b95c_rw_1200.png?h=826194631606971fa860f873d01c06a6'
-    ),
-
-    link: '/project/trustfund',
-
-    categories: ['Product & UX/UI Design'],
-
-    tags: [
-      'Product Design',
-      'Fintech',
-      'Mobile Design',
-    ],
-
-    years: [2024],
-  },
-
-  {
-    id: 'touchdowntravels',
-    title: 'Touchdown Travels',
-    description:
-      'A mobile travel planning and booking concept that brings trip research, itineraries, and reservations together.',
-
-    image: cover(
-      'touchdowntravels',
-      'e047b9b8-732d-42e0-af84-98fa429fc583_rw_1920.png?h=1b3f873a19ad72f028edd25692310ac5'
-    ),
-
-    link: '/project/touchdowntravels',
-
-    categories: ['Product & UX/UI Design'],
-
-    tags: [
-      'Product Design',
-      'UX Research',
-      'Mobile Design',
-    ],
-
-    years: [2024],
-  },
-
-  /* IMMERSIVE MEDIA & GAMES */
-
-  {
     id: 'lightmotion',
     title: 'Gymify AR',
     description:
@@ -555,10 +555,7 @@ const originalArchiveProjects: ArchiveProject[] = [
 
     link: '/project/lightmotion',
 
-    categories: [
-      'Immersive Media & Games',
-      'Product & UX/UI Design',
-    ],
+    categories: ['Immersive Media & Games'],
 
     tags: [
       'AR',
