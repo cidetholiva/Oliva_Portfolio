@@ -8,11 +8,11 @@ interface ResumeProps {
 
 // Google Doc used for PDF downloads
 const RESUME_PDF_URL =
-  'https://docs.google.com/document/d/1xGQziYeI23h2fZ1fwrmuwXId6FZhpIOp/export?format=pdf';
+   'https://docs.google.com/document/d/1xGQziYeI23h2fZ1fwrmuwXId6FZhpIOp/export?format=pdf';
 
 // Resume image displayed in popup
 const RESUME_IMAGE_URL =
-  'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/29db98e8-1642-472d-aa11-e09a539531f9_rw_1200.png?h=291d74ddf0365895986a57803a7e3cbb';
+  'https://cdn.myportfolio.com/9ad4e767-db52-4662-a159-aed2a549175d/a993f720-c894-4f7b-9f17-ac1623fa6c12_rw_1200.png?h=e36c0e3c729c9fc2f05b049a86ffff66';
 
 export function Resume({ isVisible, onClose }: ResumeProps) {
   if (!isVisible) return null;
